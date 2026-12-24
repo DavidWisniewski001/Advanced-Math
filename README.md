@@ -7,6 +7,7 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 | Complex analysis | [`complex-analysis`](complex-analysis) | Complex numbers and roots, holomorphic functions, power series, Cauchy's theorem and formula, singularities, residues, the argument principle, the logarithm, conformal maps, steady heat, fluid flow and AC circuits. Each lesson has a figure to experiment with, tasks, and a problem whose numbers you can change |
 | Fourier analysis | [`fourier-analysis`](fourier-analysis) | Simple swings, plucked strings, Fourier coefficients, partial sums and the Gibbs overshoot, kernels, Parseval's identity, heat on a ring, the Fourier transform, samples and the fast Fourier transform, equidistribution and the isoperimetric problem. Ten lessons with 11 labs and 20 problems whose numbers you can change |
 | Laplace transforms | [`laplace-transforms`](laplace-transforms) | The transform as a weighed area with its shift rules, resonance, an L–C circuit and its spring twin, a relay that shorts out its own resistor, switching on a transformer, heat along a bar and the submarine cable, a mass struck at regular intervals, and an iron beam under load. Eight machines with 36 sliders, working that follows your numbers, and 20 questions, six of them on circuit analysis |
+| Differential equations | [`differential-equations`](differential-equations) | Slope fields, a mixing tank, solving by hand, numerical methods, springs and RLC circuits, resonance, Laplace transforms, phase planes, chaos, power series, heat and waves, and practice. Twelve chapters with three working machines and 14 kinds of problem whose numbers change every time |
 
 ![The complex analysis lesson: a bed of coloured pins showing the size and angle of a function](complex-analysis/preview.png)
 
@@ -14,12 +15,14 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 
 ![The Laplace transforms lesson: an air-cored transformer with a sliding coil, beside sliders for each quantity](laplace-transforms/preview.png)
 
+![The differential equations lesson: a weight on a spring whose pen draws the solution on moving paper](differential-equations/preview.png)
+
 ## Open a lesson
 
 - **Online:** in this repository's settings, open **Pages** and publish from the `main` branch, root folder. The home page then lists every lesson.
 - **On your computer:** the pages need a small web server. In this folder, run `python3 -m http.server`, then open `http://localhost:8000`. Opening `index.html` by double-clicking won't work.
 
-The lessons need an internet connection for the fonts. The first two also need it for KaTeX, which draws their formulas.
+The complex analysis, Fourier analysis and Laplace transforms lessons need an internet connection for the fonts. The first two also need it for KaTeX, which draws their formulas. The differential equations lesson carries its own copies and works offline, and you can open its `index.html` by double-clicking.
 
 ## Languages
 
@@ -31,21 +34,21 @@ Pick a language from the menu at the top of the page. The choice is remembered. 
 
 **Tagalog.** Libreng interactive na mga aralin sa matematika na gumagana sa browser. Piliin ang wika sa menu sa itaas.
 
-To correct a translation, edit `lang-es.js`, `lang-pt.js` or `lang-tl.js` in the lesson's folder. The English text is on the left and the translation is on the right. Leave `{0}`, `{{t}}`, `<b>` and anything between `$` signs as they are. The translations were written by an AI and haven't been checked by native speakers yet, so corrections are welcome.
+To correct a translation, edit `lang-es.js`, `lang-pt.js` or `lang-tl.js` in the lesson's folder. The English text is on the left and the translation is on the right. In the differential equations lesson the files are `lang/es.js`, `lang/pt.js` and `lang/tl.js`, with the English line above its translation. Leave `{0}`, `{{t}}`, `<b>`, `<strong>` and anything between `$` signs as they are. The translations were written by an AI and haven't been checked by native speakers yet, so corrections are welcome.
 
 ## Promotional videos and pictures
 
-The Fourier analysis and Laplace transforms lessons each have a set in every language, in [`fourier-analysis/promo`](fourier-analysis/promo) and [`laplace-transforms/promo`](laplace-transforms/promo). File names end in `en`, `es`, `pt` or `tl`.
+The Fourier analysis, Laplace transforms and differential equations lessons each have a set in every language, in [`fourier-analysis/promo`](fourier-analysis/promo), [`laplace-transforms/promo`](laplace-transforms/promo) and [`differential-equations/promo`](differential-equations/promo). File names end in `en`, `es`, `pt` or `tl`.
 
 | Files | Size | Use |
 |---|---|---|
-| `videos/*-wide-*.mp4` | 1920 × 1080, 41 seconds | YouTube, Facebook, a web page |
-| `videos/*-tall-*.mp4` | 1080 × 1920, 41 seconds | Reels, TikTok, Shorts |
-| `pictures/square-*.png` | 1080 × 1080, three designs for Fourier and five for Laplace | Instagram and Facebook posts |
+| `videos/*-wide-*.mp4` | 1920 × 1080, about 40 seconds | YouTube, Facebook, a web page |
+| `videos/*-tall-*.mp4` | 1080 × 1920, about 40 seconds | Reels, TikTok, Shorts |
+| `pictures/square-*.png` | 1080 × 1080, five designs for Laplace and three for each of the others | Instagram and Facebook posts |
 | `pictures/story-*.png` | 1080 × 1920 | Stories |
 | `pictures/share-*.png` | 1200 × 630 | Link previews |
 
-The music was made for the videos from each lesson's own waves, so there is no licence to clear.
+The music was made for the videos, so there is no licence to clear.
 
 ## Add a lesson
 
@@ -64,5 +67,7 @@ The Fourier analysis lesson follows chapters 1 to 5 and 7 of E. M. Stein and R. 
 The Laplace transforms lesson follows worked problems from chapters 1 to 4, 7 and 8 of N. W. McLachlan, *Laplace Transforms and Their Applications to Differential Equations* (Dover, 2014 reprint of the 1962 revision), with section numbers for further reading. It keeps the book's p-multiplied transform and explains how to convert to the usual one. The iron beam is an added problem that isn't in the book. The wording and figures are original. The book is not included here.
 
 To change the English text of that lesson, edit `laplace-transforms/source/lesson.mjs` and run `source/build.mjs`, which rewrites `index.html`. Then change the matching left-hand text in the three `lang-*.js` files.
+
+The differential equations lesson covers the topics of a standard first course and doesn't follow one book. Its explanations, problems and figures are original. It includes [KaTeX](differential-equations/vendor/katex-license.txt) (MIT) and the [Archivo](differential-equations/vendor/archivo-license.txt) typeface (SIL Open Font License).
 
 The isometric figures use the Anatomy kit, under the MIT licence in [`iso-kit-license.txt`](complex-analysis/iso-kit-license.txt).
