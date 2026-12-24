@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Advanced math</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=STIX+Two+Text:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd60a,#3b3300);--ink:light-dark(#17150f,#f0eee6);--rule:light-dark(#17150f,#e5d88f)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:860px;margin:auto;padding:28px 20px 60px}h1,h2{font-family:"STIX Two Text",Georgia,serif;line-height:1.1;margin:0}h1{font-size:clamp(36px,6vw,52px);margin:48px 0 28px}h2{font-size:28px;margin-bottom:6px}
+select{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink)}
+ul{list-style:none;margin:0;padding:0}li{border-top:2px solid var(--rule)}li a{display:block;padding:20px 0;color:inherit;text-decoration:none}li a:hover h2{text-decoration:underline;text-underline-offset:4px}p{margin:0;max-width:60ch}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body><main>
+<select id="lang" aria-label="Language / Idioma / Wika"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="tl">Tagalog</option></select>
+<h1 id="title">Advanced math</h1><ul id="list"></ul>
+</main>
+<script type="module">
+import { LESSONS } from "./lessons.js";
+const TITLE = { en: "Advanced math", es: "Matemáticas avanzadas", pt: "Matemática avançada", tl: "Advanced na matematika" };
+const KEY = "advanced-math-lang", menu = document.getElementById("lang");
+let lang = null;
+try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem(KEY); } catch {}
+if (!TITLE[lang]) { const n = navigator.language.toLowerCase(); lang = n.startsWith("es") ? "es" : n.startsWith("pt") ? "pt" : /^(fil|tl)/.test(n) ? "tl" : "en"; }
+function draw() {
+  document.documentElement.lang = menu.value = lang;
+  document.title = document.getElementById("title").textContent = TITLE[lang];
+  document.getElementById("list").innerHTML = LESSONS.map((l) => `<li><a href="${l.folder}/?lang=${lang}"><h2>${l.name[lang]}</h2><p>${l.about[lang]}</p></a></li>`).join("");
+}
+menu.addEventListener("change", () => { lang = menu.value; try { localStorage.setItem(KEY, lang); } catch {} draw(); });
+draw();
+</script></body></html>
