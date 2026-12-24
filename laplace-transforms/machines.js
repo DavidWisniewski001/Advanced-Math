@@ -284,6 +284,81 @@ function figHam(s) {
     },
   };
 }
-const FIGS = { area: figArea, osc: figOsc, lc: figLC, tr: figTr, bar: figBar, ham: figHam };
+
+// Flat faces for shapes that tilt or bend, using the kit's own fills.
+const face = (pts, P, shade, lit) => `<path d="${poly(pts, P)}" style="fill:${lit ? `var(--anatomy-lit-${shade === "top" ? "top" : "shade"})` : `var(--anatomy-${shade === "top" ? "top" : "shade-" + shade})`};stroke:var(--anatomy-${lit ? "lit" : "mid"});stroke-width:var(--anatomy-weight);stroke-linejoin:round"/>`;
+
+// ---------- 7. Relay that shorts out a resistor ----------
+function figRelay(s) {
+  const B = { x: -164, y: -84, w: 328, d: 168, r: 8 };
+  const P = k.fitProjection([...k.boxCorners(B, -17, 0), [20, -40, 96], [110, -40, 96]], W0, 380, { pad: 18, azimuth: 56 });
+  const Y = -30, HX = 24, HZ = 78, CX = 66, D = [10, 48];
+  const wire = (pts) => Ln(k.onTop(pts, 0, P), { tone: "hi" }) + screwsOn([pts[0], pts[pts.length - 1]].map(([x, y]) => [x, y, 0]), P, 1.3);
+  const cell = (x, y) => S(k.cylinder(x, y, 9, 4, 30, P, 36, 0.7), { tone: "mid", inner: Ln(k.sideArc(x, y, 9, 10, P, 24) + k.sideArc(x, y, 9, 28, P, 24), { tone: "lo" }) }) + S(k.cylinder(x, y, 2.6, 34, 3, P, 20), { tone: "mid" });
+  const RF = G.frameAlong([-92, 48, 13], [1, 0, 0]);
+  const stat = bench(B, P, { ruler: false, plateAt: [-60, -66] }) +
+    wire([[-124, -22], [-124, 18]]) + wire([[-124, 58], [-124, 68], [-96, 68], [-96, 54]]) + wire([[-50, 48], [-14, 48]]) + wire([[34, 48], [66, 48], [66, 0]]) + wire([[66, -58], [66, -72], [-124, -72], [-124, -58]]) +
+    wire([[-96, 68], [-96, 76], [118, 76], [118, 0]]) + wire([[-32, 48], [-32, 14], [98, 14], [98, 2]]) +
+    box(-142, -56, 36, 34, 0, 4, P, { tone: "mid" }, 3, 0.6) + cell(-132, -39) + cell(-114, -39) + Ln(k.segment([-132, -39, 37], [-114, -39, 37], P), { tone: "hi" }) + screwsOn([[-132, -39, 37], [-114, -39, 37]], P, 1.3) +
+    box(16, Y - 26, 114, 52, 0, 6, P, { tone: "mid" }, 3, 0.7) + screwsOn([[21, Y - 21, 6], [21, Y + 21, 6], [125, Y - 21, 6], [125, Y + 21, 6]], P) +
+    box(HX - 6, Y - 14, 9, 28, 6, HZ - 6, P, { tone: "mid" }, 1, 0.5) + screwsOn([[HX - 1.5, Y - 9, HZ], [HX - 1.5, Y + 9, HZ]], P);
+  const coil = () => {
+    const o = [S(k.cylinder(CX, Y, 24, 6, 3, P, 56, 0.5), { tone: "mid" })], arcs = [];
+    for (let z = 11.4; z < 58; z += 2.6) arcs.push(k.sideArc(CX, Y, 19, z, P, 36));
+    o.push(S(k.cylinder(CX, Y, 19, 9, 50, P, 56), { tone: "hi", lit: true, inner: Ln(arcs.join(""), { tone: "lit" }) }), S(k.cylinder(CX, Y, 24, 59, 3, P, 56, 0.5), { tone: "mid" }), Ln(k.ring(CX, Y, 20, 62, P, 48), { tone: "lo" }), S(k.cylinder(CX, Y, 8, 62, 7, P, 36, 0.6), { tone: "hi" }));
+    return o.join("");
+  };
+  const block = box(98, Y - 16, 26, 32, 6, 34, P, { tone: "mid" }, 2, 0.6) + Ln(k.sideSeam({ x: 98, y: Y - 16, w: 26, d: 32, r: 2 }, 14, P, 3), { tone: "lo" }) + S(k.cylinder(111, Y, 5, 40, 24, P, 28), { tone: "mid", inner: Ln(k.sideArc(111, Y, 5, 46, P, 16), { tone: "lo" }) }) + S(k.cylinder(111, Y, 3.4, 64, 2.6, P, 24, 0.4), { tone: "hi" });
+  const front = box(-134, 18, 20, 40, 0, 4, P, { tone: "mid" }, 2, 0.6) + screwsOn([[-131, 21, 4], [-117, 21, 4], [-117, 55, 4]], P) + box(-128, 23, 8, 5, 4, 8, P, { tone: "mid" }, 1, 0.3) +
+    box(-98, 40, 6, 16, 0, 12, P, { tone: "mid" }, 1, 0.3) + S(G.disc(0, 38, 7.5, RF, P), { tone: "mid", inner: Ln([5, 12, 19, 26, 33].map((q) => G.arcOf(RF, q, 7.5, P)).join(""), { tone: "mid" }) }) + box(-54, 40, 6, 16, 0, 12, P, { tone: "mid" }, 1, 0.3) + screwsOn([[-51, 48, 12]], P) + dialBody(D[0], D[1], 22, 0, P, 9);
+  return {
+    h: 380, layers: ["base", "relay", "arm", "front", "blade", "needle"], timed: true, T: 0.2,
+    draw(L, t) {
+      if (this.key !== JSON.stringify(s)) {
+        this.m = M.relay(s); this.key = JSON.stringify(s); this.full = [5, 10, 20, 50, 100].find((q) => q >= this.m.end) || 200;
+        L.base(stat); L.relay(coil() + block); L.front(front);
+      }
+      const shut = t >= this.m.t1, a = shut ? 0 : 0.2, th = 5, len = 98, c = Math.cos(a), q = Math.sin(a), y0 = Y - 11, y1 = Y + 11;
+      const at = (u, v) => [HX - 4 + u * c - v * q, HZ - 9 + u * q + v * c]; // hinged at the head of the post
+      const [A, C1, C2, E] = [at(3, 0), at(len, 0), at(len, th), at(3, th)], pt = ([x, z], y) => [x, y, z];
+      L.arm(face([pt(A, y1), pt(C1, y1), pt(C2, y1), pt(E, y1)], P, 2) + face([pt(C1, y0), pt(C1, y1), pt(C2, y1), pt(C2, y0)], P, 0) + face([pt(E, y0), pt(C2, y0), pt(C2, y1), pt(E, y1)], P, "top") +
+        screwsOn([pt(at(10, th), Y - 6), pt(at(10, th), Y + 6), pt(at(len - 8, th), Y)], P, 0.9) + disc([HX - 1, y0 - 3, HZ - 6.5], [0, 1, 0], 28, 3.4, P, { tone: "hi" }));
+      const b = t <= 0 ? 0.95 : 0, tip = [-124, 26 + 26 * Math.cos(b), 9 + 26 * Math.sin(b)];
+      L.blade(disc([-124, 26, 9], [0, Math.cos(b), Math.sin(b)], 26, 1.6, P, { tone: "hi" }) + box(-128, 48, 8, 5, 4, 6, P, { tone: "mid" }, 1, 0.3) + disc(tip, [0, Math.cos(b), Math.sin(b)], 8, 2.8, P, { tone: "hi" }));
+      L.needle(needleOf(D[0], D[1], 22, 9, this.m.I(t) / this.full, P));
+    },
+  };
+}
+
+// ---------- 8. Iron beam ----------
+function figBeam(s) {
+  const B = { x: -160, y: -56, w: 320, d: 128, r: 8 };
+  const P = k.fitProjection([...k.boxCorners(B, -17, 0), [-130, 0, 128], [140, 0, 128]], W0, 370, { pad: 20, azimuth: 60 });
+  const X0 = -132, Z = 92, FW = 13, FT = 4, WEB = 19, BOT = -WEB - FT * 2, D = [118, 44], n = 56;
+  const support = (x, roller) => box(x - 12, -22, 24, 44, 0, 6, P, { tone: "mid" }, 3, 0.7) + screwsOn([[x - 8, -17, 6], [x + 8, -17, 6], [x - 8, 17, 6], [x + 8, 17, 6]], P) + box(x - 8, -16, 16, 32, 6, Z + BOT - 16, P, { tone: "mid" }, 2, 0.6) + box(x - 9, -17, 18, 34, Z + BOT - 10, 3, P, { tone: "mid" }, 1, 0.3) +
+    (roller ? disc([x, -15, Z + BOT - 3.5], [0, 1, 0], 30, 3.5, P, { tone: "hi" }) : box(x - 3, -15, 6, 30, Z + BOT - 7, 7, P, { tone: "hi" }, 0.6, 0.2));
+  const base = bench(B, P, { plateAt: [-146, 24] });
+  return {
+    h: 370, layers: ["base", "under", "beam", "over", "needle"],
+    draw(L) {
+      const m = M.beam(s), len = 60 + 24 * s.l, X = (x) => X0 + (x / s.l) * len, scale = Math.min(26 / Math.max(m.max, 1e-6), 2.2), zAt = (x) => Z - m.y(x) * scale;
+      this.scale = scale; this.full = [2, 5, 10, 20, 50, 100, 200, 500].find((q) => q >= m.max) || 1000;
+      const xs = Array.from({ length: n + 1 }, (_, i) => (s.l * i) / n), hang = X(m.c), zc = zAt(m.c), discs = Math.round(s.W / 5);
+      L.base(base + dialBody(D[0], D[1], 20, 0, P, 9));
+      const rod = (y) => S(k.cylinder(hang, y, 1.5, 16, zc - 14, P, 14), { tone: "mid", crease: "none" });
+      const mass = []; for (let i = 0; i < discs; i++) mass.push(S(k.cylinder(hang, 0, 14, 16 + i * 3.4, 3, P, 44, 0.4), { tone: "hi", lit: true }));
+      L.under(support(X(0), false) + support(X(s.l), true) + (s.W ? `<g class="cause">${box(hang - 17, -21, 34, 42, 12, 4, P, { tone: "hi" }, 3, 0.5)}${rod(-18)}${mass.join("")}</g>` : ""));
+      const line = (dz, y) => xs.map((x) => [X(x), y, zAt(x) + dz]), strip = (za, zb, y) => [...line(za, y), ...line(zb, y).reverse()], flat = (dz, ya, yb) => [...line(dz, ya), ...line(dz, yb).reverse()];
+      const e = X(s.l), sec = [[-FW, 0], [FW, 0], [FW, -FT], [2, -FT], [2, -FT - WEB], [FW, -FT - WEB], [FW, BOT], [-FW, BOT], [-FW, -FT - WEB], [-2, -FT - WEB], [-2, -FT], [-FW, -FT]].map(([y, z]) => [e, y, zAt(s.l) + z]);
+      L.beam(face(flat(-FT - WEB, 2, FW), P, "top", true) + face(strip(-FT, -FT - WEB, 2), P, 1, true) + face(strip(-FT - WEB, BOT, FW), P, 2, true) + face(flat(0, -FW, FW), P, "top", true) + face(strip(0, -FT, FW), P, 2, true) + face(sec, P, 0, true));
+      const bricks = [], hb = s.w * 1.3;
+      if (s.w) for (let i = 0; i < 16; i++) { const x = (s.l * (i + 0.5)) / 16; if (!s.W || Math.abs(X(x) - hang) > 5 + len / 32) bricks.push([X(x), S(k.slabOf({ x: X(x) - len / 32 + 0.8, y: -8, w: len / 16 - 1.6, d: 16, r: 0.8 }, zAt(x), 2 + hb, P, 2, 0.3), { tone: "hi", lit: true })]); }
+      const saddle = s.W ? box(hang - 5, -21, 10, 42, zc, 5, P, { tone: "hi" }, 1.4, 0.5) + rod(18) + screwsOn([[hang, -18, zc + 5], [hang, 18, zc + 5]], P, 1) : "", put = (f) => bricks.filter(f).map((b) => b[1]).join("");
+      L.over(`<g class="cause">${put((b) => b[0] < hang)}${saddle}${put((b) => b[0] >= hang)}</g>`);
+      L.needle(needleOf(D[0], D[1], 20, 9, m.max / this.full, P));
+    },
+  };
+}
+const FIGS = { relay: figRelay, beam: figBeam, area: figArea, osc: figOsc, lc: figLC, tr: figTr, bar: figBar, ham: figHam };
 
 export { FIGS };

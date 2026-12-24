@@ -6,7 +6,7 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 |---|---|---|
 | Complex analysis | [`complex-analysis`](complex-analysis) | Complex numbers and roots, holomorphic functions, power series, Cauchy's theorem and formula, singularities, residues, the argument principle, the logarithm, conformal maps, steady heat, fluid flow and AC circuits. Each lesson has a figure to experiment with, tasks, and a problem whose numbers you can change |
 | Fourier analysis | [`fourier-analysis`](fourier-analysis) | Simple swings, plucked strings, Fourier coefficients, partial sums and the Gibbs overshoot, kernels, Parseval's identity, heat on a ring, the Fourier transform, samples and the fast Fourier transform, equidistribution and the isoperimetric problem. Ten lessons with 11 labs and 20 problems whose numbers you can change |
-| Laplace transforms | [`laplace-transforms`](laplace-transforms) | The transform as a weighed area with its shift rules, resonance, an L–C circuit and its spring twin, switching on a transformer, heat along a bar and the submarine cable, and a mass struck at regular intervals. Six machines with 26 sliders, working that follows your numbers, and 12 questions |
+| Laplace transforms | [`laplace-transforms`](laplace-transforms) | The transform as a weighed area with its shift rules, resonance, an L–C circuit and its spring twin, a relay that shorts out its own resistor, switching on a transformer, heat along a bar and the submarine cable, a mass struck at regular intervals, and an iron beam under load. Eight machines with 36 sliders, working that follows your numbers, and 20 questions, six of them on circuit analysis |
 
 ![The complex analysis lesson: a bed of coloured pins showing the size and angle of a function](complex-analysis/preview.png)
 
@@ -41,7 +41,7 @@ The Fourier analysis and Laplace transforms lessons each have a set in every lan
 |---|---|---|
 | `videos/*-wide-*.mp4` | 1920 × 1080, 41 seconds | YouTube, Facebook, a web page |
 | `videos/*-tall-*.mp4` | 1080 × 1920, 41 seconds | Reels, TikTok, Shorts |
-| `pictures/square-*.png` | 1080 × 1080, three designs | Instagram and Facebook posts |
+| `pictures/square-*.png` | 1080 × 1080, three designs for Fourier and five for Laplace | Instagram and Facebook posts |
 | `pictures/story-*.png` | 1080 × 1920 | Stories |
 | `pictures/share-*.png` | 1200 × 630 | Link previews |
 
@@ -61,7 +61,7 @@ The complex analysis lesson follows chapters 1 to 3 and the start of chapter 8 o
 
 The Fourier analysis lesson follows chapters 1 to 5 and 7 of E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction* (Princeton University Press, 2003), with page numbers for further reading. The explanations, problem wording and figures are original.
 
-The Laplace transforms lesson follows worked problems from chapters 1 to 4 and 7 of N. W. McLachlan, *Laplace Transforms and Their Applications to Differential Equations* (Dover, 2014 reprint of the 1962 revision), with section numbers for further reading. It keeps the book's p-multiplied transform and explains how to convert to the usual one. The wording and figures are original. The book is not included here.
+The Laplace transforms lesson follows worked problems from chapters 1 to 4, 7 and 8 of N. W. McLachlan, *Laplace Transforms and Their Applications to Differential Equations* (Dover, 2014 reprint of the 1962 revision), with section numbers for further reading. It keeps the book's p-multiplied transform and explains how to convert to the usual one. The iron beam is an added problem that isn't in the book. The wording and figures are original. The book is not included here.
 
 To change the English text of that lesson, edit `laplace-transforms/source/lesson.mjs` and run `source/build.mjs`, which rewrites `index.html`. Then change the matching left-hand text in the three `lang-*.js` files.
 

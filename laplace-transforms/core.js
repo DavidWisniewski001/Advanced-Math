@@ -64,6 +64,28 @@ const M = {
     for (let n = 1; n <= N; n++) sum += Math.sin((2 * Math.PI * n * t) / s.h) / n;
     return (s.A / s.m) * (t / s.h + 0.5 + sum / Math.PI);
   },
+  // Section 8·5, problem 28. A relay shorts out the series resistor r once the current reaches I0.
+  relay(s) {
+    const slow = s.L / (s.R + s.r), fast = s.L / s.R, first = s.E / (s.R + s.r), last = s.E / s.R, pulls = first > s.I0 * (1 + 1e-9);
+    const t1 = pulls ? -slow * Math.log(1 - s.I0 / first) : Infinity, end = pulls ? last : first, goal = 0.95 * end;
+    const I = (t) => (t <= 0 ? 0 : t < t1 ? first * (1 - Math.exp(-t / slow)) : last - (last - s.I0) * Math.exp(-(t - t1) / fast));
+    const t95 = goal <= s.I0 || !pulls ? -slow * Math.log(1 - goal / first) : t1 + fast * Math.log((last - s.I0) / (last - goal));
+    return { first, last, end, pulls, t1, t95, I };
+  },
+  // Simply supported beam: point load W (kN) at c·l, spread load w (kN/m), span l (m), I (cm⁴), E of wrought iron.
+  EIRON: 190, // GPa, typical
+  beam(s) {
+    const EI = M.EIRON * 1e6 * s.I * 1e-8, l = s.l, c = s.c * s.l; // kN·m²
+    const part = (W, w) => {
+      const RA = (w * l) / 2 + (W * (l - c)) / l, y3 = -RA / EI, y1 = -((y3 * l * l) / 6 + (w * l ** 3) / (24 * EI) + (W * (l - c) ** 3) / (6 * EI * l));
+      return { RA, y1, y3, y: (x) => 1000 * (y1 * x + (y3 * x ** 3) / 6 + (w * x ** 4) / (24 * EI) + (x > c ? (W * (x - c) ** 3) / (6 * EI) : 0)) }; // mm, downwards
+    };
+    const all = part(s.W, s.w), M_ = (x) => all.RA * x - (s.w * x * x) / 2 - (x > c ? s.W * (x - c) : 0);
+    let best = 0, at = l / 2, top = 0, topAt = c;
+    for (let i = 0; i <= 2000; i++) { const x = (l * i) / 2000, v = all.y(x), m = M_(x); if (v > best) { best = v; at = x; } if (m > top) { top = m; topAt = x; } }
+    if (M_(c) > top) { top = M_(c); topAt = c; }
+    return { ...all, EI, c, RB: s.W + s.w * l - all.RA, point: part(s.W, 0).y, spread: part(0, s.w).y, M: M_, max: best, at, top, topAt };
+  },
 };
 
 export { M };

@@ -36,6 +36,18 @@ import { T, useLang, firstLang, LANG_KEY } from "./i18n.js";
       say(s, t) { const m = M.tr(s), on = t > 0; return { I2: num(on ? m.I2(t) : 0), I1: num(on ? m.I1(t) : 0), pk: num(Math.abs(m.I2(m.peak)), 2), tp: num(m.peak, 2), a: num(m.a, 2), b: num(m.b, 2), c: num(m.c, 2), al: num(m.al, 2) }; },
       plot: (s) => { const m = M.tr(s), g = (f) => range(0, 1, 500).map((q) => 3 * q * q).map((t) => [t, f(t)]); return { x: [0, 3], lines: [{ c: "cause", w: 1.6, pts: g(m.I1) }, { c: "answer", pts: g(m.I2) }] }; },
     },
+    relay: {
+      say(s, t) {
+        const m = M.relay(s);
+        return { I: num(m.I(t), 2), t95: num(m.t95), first: num(m.first, 2), end: num(m.end, 2), t1: m.pulls ? num(m.t1, 4) + " s" : "∞", state: m.pulls ? (t >= m.t1 ? T("Contact closed") : T("Contact open")) : T("The relay never pulls in"),
+          msg: m.pulls ? "" : T("The circuit can supply only {0} A, which is not enough to pull the relay in.", num(m.first, 2)) };
+      },
+      plot(s) { const m = M.relay(s), f = (g) => range(0, 1, 700).map((q) => 0.2 * q * q).map((t) => [t, g(t)]); return { x: [0, 0.2], lines: [{ c: "soft", w: 1.4, dash: "6 5", pts: [[0, 0.95 * m.end], [0.2, 0.95 * m.end]] }, { c: "cause", w: 1.6, pts: f((t) => m.first * (1 - Math.exp((-t * (s.R + s.r)) / s.L))) }, { c: "answer", pts: f(m.I) }] }; },
+    },
+    beam: {
+      say(s, t, f) { const m = M.beam(s); return { max: num(m.max, 1), at: num(m.at, 2), RA: num(m.RA, 1), RB: num(m.RB, 1), full: f.full, slope: num(1000 * m.y1, 2).replace(/^−(?=0\.00$)/, ""), mx: num(m.topAt, 2), mm: num(m.top, 1), times: Math.max(1, Math.round((f.scale * s.l * 1000) / (60 + 24 * s.l))) }; },
+      plot(s) { const m = M.beam(s), g = (f) => curve((x) => -f(x), 0, s.l, 240); return { x: [0, s.l], xname: "x (m)", at: m.max ? m.at : null, lines: [{ c: "start", w: 1.6, pts: g(m.spread) }, { c: "cause", w: 1.6, pts: g(m.point) }, { c: "answer", pts: g(m.y) }] }; },
+    },
     bar: {
       say(s, t) {
         const u = s.x / (2 * Math.sqrt(s.k * Math.max(t, 1e-9))), half = (s.x / (2 * 0.4769363)) ** 2 / s.k;
@@ -83,7 +95,7 @@ import { T, useLang, firstLang, LANG_KEY } from "./i18n.js";
       const [a, b] = [main[i - 1], main[i]], y = b[0] === a[0] ? b[1] : a[1] + ((b[1] - a[1]) * (Math.min(x, b[0]) - a[0])) / (b[0] - a[0]);
       g.innerHTML = `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width=".8"/><circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--answer)" stroke="var(--bg)" stroke-width="2"/>`;
     };
-    svg._cur(spec.at ?? now);
+    svg._at = spec.at; svg._cur(spec.at ?? now);
   }
 
   const units = $$(".unit").map((el) => {
@@ -108,8 +120,8 @@ import { T, useLang, firstLang, LANG_KEY } from "./i18n.js";
       fig.draw(L, u.t);
       const v = lesson.say(s, u.t, fig);
       live.forEach((q) => { const x = String(v[q.dataset.v] ?? ""); if (q.textContent !== x) q.textContent = x; });
-      if (clock) { clock.value = u.t; clock.style.setProperty("--f", ((u.t - time.from) / (time.T - time.from)) * 100 + "%"); const w = num(Math.max(0, u.t), time.T > 100 ? 0 : time.T > 5 ? 1 : 2) + " " + time.unit; clock.nextElementSibling.textContent = w; clock.setAttribute("aria-valuetext", w); }
-      if (lesson.live) drawPlot(plot, lesson.plot(s, u.t), u.t); else plot._cur?.(clock ? u.t : null);
+      if (clock) { clock.value = u.t; clock.style.setProperty("--f", ((u.t - time.from) / (time.T - time.from)) * 100 + "%"); const w = num(Math.max(0, u.t), time.T > 100 ? 0 : time.T > 5 ? 1 : time.T > 1 ? 2 : 3) + " " + time.unit; clock.nextElementSibling.textContent = w; clock.setAttribute("aria-valuetext", w); }
+      if (lesson.live) drawPlot(plot, lesson.plot(s, u.t), u.t); else plot._cur?.(clock ? u.t : plot._at ?? null);
     };
     u.all = () => { take(); el.dataset.as = s.as || ""; $$("[data-kind]", el).forEach((k) => (k.hidden = k.dataset.kind !== s.kind)); fig.draw(L, u.t); drawPlot(plot, lesson.plot(s, u.t), clock ? u.t : null); u.frame(); };
     const first = inputs.map((i) => (i.type === "radio" ? i.checked : i.value));
