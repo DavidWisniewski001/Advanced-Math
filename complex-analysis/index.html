@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Complex analysis interactive lesson</title>
-<meta name="claude:search" content="An interactive course on the core of complex analysis, following Stein and Shakarchi's textbook. Learners type or drag numbers in eleven lessons and see each cause and its effect with the working, from complex numbers and holomorphic functions to Cauchy's theorem, residues, the argument principle, the logarithm and conformal maps. Three isometric machines carry the big ideas: a bed of coloured pins, a clamp-meter bench and a spiral stair. Each lesson ends with check questions. In English, Spanish, Portuguese and Tagalog. Yellow and blue page.">
+<meta name="claude:search" content="An interactive course on the core of complex analysis, drawing on textbooks by Stein and Shakarchi and by Zill and Shanahan. Learners type or drag numbers in fifteen lessons and see each cause and its effect with the working, from complex numbers and holomorphic functions to Cauchy's theorem, residues, the argument principle, the logarithm, conformal maps, heat, fluid flow and AC circuits. Each lesson has a problem whose numbers can be changed, with a graph of how the answer responds. Three isometric machines carry the big ideas: a bed of coloured pins, a clamp-meter bench and a spiral stair. Each lesson ends with check questions. In English, Spanish, Portuguese and Tagalog. Yellow and blue page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=STIX+Two+Text:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -44,20 +44,24 @@ nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;p
 .pic{display:flex;flex-direction:column}.pic>*{width:100%}.res{order:9;margin-top:14px}.num .res{margin:0 0 16px}@media(min-width:901px){.pic{position:sticky;top:64px}.pic dl{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.pic dl>div:last-child:nth-child(odd){grid-column:auto}#stair{max-width:500px;margin:auto}}
 .eq{white-space:nowrap;font-size:1.12em;margin:.9em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .fig{margin:0}.plane{position:relative}.plane svg{display:block;width:100%;background:var(--card);border-radius:3px}.plane h3{font:600 16px/1.3 "Source Sans 3",sans-serif;margin:0 0 6px}.plane text{font:500 14px "Source Sans 3",sans-serif;fill:var(--soft)}.plane text.b{font-weight:700;fill:var(--ink)}
-.gr{stroke:var(--grid);fill:none}.ax{stroke:var(--soft);fill:none}.r{stroke:var(--red);fill:none;stroke-width:3;stroke-linejoin:round}.bl{stroke:var(--blue);fill:none;stroke-width:2.5;stroke-linejoin:round}.k{stroke:var(--ink);fill:none;stroke-width:2.5}.th{stroke-width:1.2}.da{stroke-dasharray:5 5}.fr{fill:var(--red);stroke:none}.fb{fill:var(--blue);stroke:none}.fk{fill:var(--ink);stroke:none}.sh{fill:var(--red);opacity:.13;stroke:none}.shb{fill:var(--blue);opacity:.14;stroke:none}
+.gr{stroke:var(--grid);fill:none}.ax{stroke:var(--soft);fill:none}.r{stroke:var(--red);fill:none;stroke-width:3;stroke-linejoin:round}.bl{stroke:var(--blue);fill:none;stroke-width:2.5;stroke-linejoin:round}.k{stroke:var(--ink);fill:none;stroke-width:2.5}.th{stroke-width:1.2}.da{stroke-dasharray:5 5}.fr{fill:var(--red);stroke:none}.fb{fill:var(--blue);stroke:none}.fk{fill:var(--ink);stroke:none}.cyl{fill:var(--rule);stroke:var(--ink);stroke-width:2}.sh{fill:var(--red);opacity:.13;stroke:none}.shb{fill:var(--blue);opacity:.14;stroke:none}
 .h{cursor:grab;touch-action:none;outline:none}.h circle.t{fill:transparent}.h circle.v{stroke:var(--card);stroke-width:2.5}.h:focus-visible circle.t{stroke:var(--blue);stroke-width:3}.h text{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-height:44px;padding:6px 8px;border:1px solid var(--soft);border-radius:3px;background:var(--card);color:var(--ink)}
 .ct{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;font-weight:600;margin-top:8px}.ct input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--fill)}
 .fld{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px;font-weight:600}.fld>b{min-width:3.2em;display:flex;align-items:center;gap:6px;fill:none}.fld>.fr::before,.fld>.fb::before,.fld>.fk::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}.fld>b.fr::before{background:var(--red)}.fld>b.fb::before{background:var(--blue)}.fld span{white-space:nowrap}.ins button{padding:9px 13px}
 .cause{margin:0;padding:11px 14px;background:var(--fill);color:var(--onfill);border-radius:3px 3px 0 0;max-width:none}.num .cause{min-height:3.9em}.cause>span:not(.lim){opacity:.85}[hidden]{display:none!important}
 .reset{margin-top:12px}.reset:disabled{opacity:.45;cursor:default}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:var(--rule);border:1px solid var(--rule);border-top:0}dl>div{background:var(--card);padding:8px 14px}dl>div:last-child:nth-child(odd){grid-column:1/-1}dt{font-size:15px;color:var(--soft);line-height:1.3}dd{margin:0;font-weight:700;font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}dl small{font-size:14px;color:var(--soft);display:block;min-height:1.5em;font-variant-numeric:tabular-nums}.hot dd,.hot small{color:var(--red)}.hot{box-shadow:inset 0 0 0 2px var(--red)}.blue .lab{--card2:var(--card)}
-.say{margin:12px 0 0;font-weight:600;min-height:3.1em;max-width:none}
+.say:empty{display:none}.say{margin:12px 0 0;font-weight:600;min-height:3.1em;max-width:none}
 .steps{margin:10px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}.steps li{padding:7px 0;border-top:1px solid var(--rule);line-height:1.45;overflow-wrap:anywhere}.steps b.z{color:var(--blue)}.steps b.r{color:var(--red)}.blue .steps b.z{color:#ffd60a}
 .bars{display:flex;align-items:flex-end;gap:2px;height:72px;margin-top:4px}.bars i{flex:1;background:var(--blue);min-height:1px}.tb{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600;margin-top:5px}.tb i{height:14px;border-radius:2px}.tb span:last-child{text-align:right}
 .goals{margin-top:18px}.goals ul{margin:0;padding:0;list-style:none}.goals li{padding:9px 0 9px 32px;border-top:1px solid var(--rule);position:relative}.goals li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--soft);border-radius:50%}.goals .got::before{background:var(--ok);border-color:var(--ok)}.goals .got b{color:var(--ok)}
 .quiz{margin-top:34px;padding-top:22px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 36px}.quiz p{font-weight:600;font-size:18px}.opts{display:grid;gap:7px}.opts button{text-align:left;font-weight:500;line-height:1.35}.opts .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.opts .no{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}.why{margin-top:10px;max-width:66ch}.quiz .why{font-weight:400;font-size:17px}.good{color:var(--ok)}.miss{color:var(--bad)}
 .five{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px;margin-top:34px}.five p{margin:0}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.two>div:first-child{columns:1}.in{padding:38px 16px}}@media(max-width:900px) and (min-height:640px) and (orientation:portrait){.pic{position:sticky;top:49px;z-index:2;background:var(--bg);margin:0 -16px;padding:8px 16px;box-shadow:0 1px 0 var(--rule)}.pic .row{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px}.pic .row button{flex:none}.pic .iso{max-width:420px;margin:auto}#stair{max-width:320px}}@media(max-width:560px){.eq{font-size:.98em}.wide{gap:8px}#f-bench .fld input{width:3.6em}#f-bench .fld>b{min-width:0}#f-bench .fld{gap:6px 8px}.plane h3{font-size:15px}}
+.prob{margin-top:34px;padding-top:22px;border-top:2px solid var(--ink)}.ask{grid-column:1/-1}.ask h3{margin-bottom:6px}.ask p{font-size:19px;max-width:80ch}.ask b{font-variant-numeric:tabular-nums}
+.guess{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:14px 0 0}.guess label{font-weight:600;font-size:15px}.guess input{display:block;margin-top:3px;width:7em}.guess .main{background:var(--fill);color:var(--onfill);border-color:var(--fill)}.guess[hidden]{display:none}.told{font-weight:600;margin:10px 0 0;min-height:1.6em}
+.curve{margin-top:14px}.curve svg{display:block;width:100%;background:var(--card);border-radius:3px;touch-action:pan-y;cursor:ew-resize}.curve text{font:500 14px "Source Sans 3",sans-serif;fill:var(--soft)}.curve .row{margin:0 0 8px}.curve button{min-height:38px;padding:6px 11px;font-size:15px}.curve p{font-weight:600;margin:0 0 6px}
+.dots circle{fill:var(--red)}.quiz h3{grid-column:1/-1;margin:0}
 </style>
 
 <section class="lesson" id="numbers"><div class="in"><header><h2>Multiplying means turning and stretching</h2><p class="ref">Chapter 1, section 1, pages 1–5</p></header>
@@ -69,6 +73,14 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>So multiplying by $w$ does one thing to the whole plane: it turns it by $\arg w$ and scales it by $|w|$. Multiplying by $i$ is a quarter turn. This is the phasor arithmetic of AC circuits, where $j$ takes the place of $i$.</p>
 <p>The conjugate $\bar z = x - iy$ is the mirror image in the real axis, and $z\bar z = |z|^2$.</p>
 </div><div class="fig" id="f-numbers"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="roots"><div class="in"><header><h2>Every number has n roots, on a regular polygon</h2><p class="ref">Zill and Shanahan, section 1.4, pages 23–28</p></header>
+<div class="two"><div>
+<p>To solve $w^n = z$, undo the multiplication rule. The length of $w$ must be the ordinary $n$th root of $|z|$, and $n$ copies of its angle must add up to the angle of $z$, give or take full turns:</p>
+<div class="eq">$w_k=\sqrt[n]{r}\;e^{i(\theta+2\pi k)/n},\qquad k=0,1,\dots,n-1$</div>
+<p>A full turn shared among $n$ copies moves each one by $360°/n$. So there are exactly $n$ roots, equally spaced on one circle, and for $n\ge2$ they add up to 0.</p>
+<p>The roots of 1 are the <b>roots of unity</b>. Three of them, 120° apart, are the phasors of a balanced three-phase supply, which is why those sum to zero.</p>
+</div><div class="fig" id="f-roots"></div></div><div class="quiz"></div></div></section>
 
 <section class="lesson" id="derivative"><div class="in"><header><h2>The derivative must agree from every direction</h2><p class="ref">Chapter 1, section 2.2, pages 8–13</p></header>
 <div class="two"><div>
@@ -174,9 +186,35 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>The <b>Riemann mapping theorem</b> (page 224) says that every simply connected region, other than the empty set and the whole plane, can be mapped conformally onto the disc.</p>
 </div><div class="fig" id="f-maps"></div></div><div class="quiz"></div></div></section>
 
+<section class="lesson yellow" id="heat"><div class="in"><header><h2>Steady heat is a weighted average of the edge</h2><p class="ref">Zill and Shanahan, sections 3.3 and 7.4, pages 159–164 and 420–428</p></header>
+<div class="two"><div>
+<p>The real part of a holomorphic function satisfies <b>Laplace’s equation</b>, so it is <b>harmonic</b>:</p>
+<div class="eq">$\dfrac{\partial^2\varphi}{\partial x^2}+\dfrac{\partial^2\varphi}{\partial y^2}=0$</div>
+<p>Steady temperature obeys the same equation. So does electric potential where there is no charge. Fix the values on the edge of a disc and the inside is settled, by Poisson’s formula:</p>
+<div class="eq">$\varphi(z)=\dfrac1{2\pi}\int_{-\pi}^{\pi}\varphi(e^{it})\,\dfrac{1-|z|^2}{|e^{it}-z|^2}\,dt$</div>
+<p>It is an average of the edge in which nearby points count more. At the centre all count equally. An average can’t beat its largest value, so the hottest spot is always on the edge.</p>
+</div><div class="fig" id="f-heat"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="flow"><div class="in"><header><h2>One function describes a whole flow</h2><p class="ref">Zill and Shanahan, sections 5.6 and 7.5, pages 284–296 and 437–442</p></header>
+<div class="two"><div>
+<p>For an ideal fluid with no swirl, take a holomorphic $\Omega=\varphi+i\psi$, the <b>complex potential</b>. The fluid moves along the lines where $\psi$ is constant, and its velocity is the conjugate of the derivative:</p>
+<div class="eq">$v=\overline{\Omega'(z)}$</div>
+<p>A stream of speed $U$ past a cylinder of radius $a$, with clockwise circulation $\Gamma$ added by spin, is</p>
+<div class="eq">$\Omega(z)=U\Bigl(z+\dfrac{a^2}{z}\Bigr)+\dfrac{i\Gamma}{2\pi}\log z$</div>
+<p>Spin speeds the fluid up over the top and slows it underneath. Faster fluid has lower pressure, so the cylinder is pushed up, with lift $\rho U\Gamma$ per unit length. The $\log$ is the one from the spiral stair: the circulation is what you pick up in one lap.</p>
+</div><div class="fig" id="f-flow"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="circuit"><div class="in"><header><h2>An AC circuit is one complex division</h2><p class="ref">Zill and Shanahan, section 1.6, pages 40–42</p></header>
+<div class="two"><div>
+<p>Write a sine wave as a turning arrow, $\operatorname{Im}(V e^{j\omega t})$. Differentiating multiplies it by $j\omega$ and integrating divides by $j\omega$. So the differential equation of a series $RLC$ circuit becomes algebra:</p>
+<div class="eq">$I=\dfrac{V}{Z},\qquad Z=R+j\Bigl(\omega L-\dfrac1{\omega C}\Bigr)$</div>
+<p>The length of the <b>impedance</b> $Z$ limits the current. Its angle is how far the current lags the voltage. The coil pushes $Z$ up the imaginary axis and the capacitor pulls it down.</p>
+<p>They cancel at <b>resonance</b>, $\omega=1/\sqrt{LC}$. There $Z=R$, the current is at its greatest and the power factor is 1.</p>
+</div><div class="fig" id="f-circuit"></div></div><div class="quiz"></div></div></section>
+
 <style>.chain{list-style:none;margin:22px 0 0;padding:0}.chain li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 36px;padding:14px 0;border-top:1px solid var(--rule)}.chain b{font:600 21px/1.2 "STIX Two Text",Georgia,serif}.chain a{text-decoration-thickness:1px;text-underline-offset:3px}@media(max-width:700px){.chain li{grid-template-columns:minmax(0,1fr)}}.score{font:700 44px/1 "STIX Two Text",Georgia,serif;margin:0 0 6px}.next{margin-top:56px}</style>
 <section class="blue" id="summary"><div class="in"><h2>One assumption, and everything it forces</h2>
-<p class="score" id="score"></p><p><b id="tasks"></b> <button type="button" id="reset">Clear my progress</button> <span id="wiped" role="status"></span></p>
+<p class="score" id="score"></p><p><b id="tasks"></b> <b id="solved"></b> <button type="button" id="reset">Clear my progress</button> <span id="wiped" role="status"></span></p>
 <ol class="chain">
 <li><b><a href="#derivative">One complex derivative</a></b><span>The same limit from every direction. This is the only assumption.</span></li>
 <li><b><a href="#cauchy">Loops integrate to zero</a></b><span>Goursat’s triangles, then primitives in a disc, then every closed curve in the disc.</span></li>
@@ -186,8 +224,8 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <li><b><a href="#argument">Zeros and poles can be counted</a></b><span>Use the residue formula on $f'/f$.</span></li>
 <li><b><a href="#maps">Regions can be reshaped</a></b><span>Angles survive, so problems move to the disc and back.</span></li>
 </ol>
-<h2 class="next">Where the book goes from here</h2>
-<p>These lessons cover chapters 1–3 and the opening of chapter 8. The rest of the book builds on them:</p>
+<h2 class="next">Where to go from here</h2>
+<p>These lessons cover chapters 1–3 of Stein and Shakarchi and the opening of chapter 8. The rest of that book builds on them:</p>
 <ol class="chain">
 <li><b>4. The Fourier transform</b><span>Shift a contour up or down to see how fast a transform decays. Leads to Poisson summation and Paley–Wiener.</span></li>
 <li><b>5. Entire functions</b><span>Rebuild a function from its zeros: Jensen’s formula, infinite products, Hadamard’s factorisation.</span></li>
@@ -196,7 +234,7 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <li><b>9–10. Elliptic and theta functions</b><span>Functions with two periods, and the number of ways to write an integer as two or four squares.</span></li>
 </ol></div></section>
 </main>
-<footer><div class="in" id="foot" style="padding-top:22px;padding-bottom:22px;font-size:15px;color:var(--soft)"><p data-tx style="max-width:none">Page numbers refer to E. M. Stein and R. Shakarchi, Complex Analysis, Princeton University Press, 2003. Explanations and figures are original to this lesson. Answers and tasks are saved in this browser only. Isometric figures use the Anatomy kit (MIT licence, see iso-kit-license.txt).</p></div></footer>
+<footer><div class="in" id="foot" style="padding-top:22px;padding-bottom:22px;font-size:15px;color:var(--soft)"><p data-tx style="max-width:none">Page numbers refer to E. M. Stein and R. Shakarchi, Complex Analysis, Princeton University Press, 2003. Pages marked Zill and Shanahan refer to D. G. Zill and P. D. Shanahan, A First Course in Complex Analysis with Applications, Jones and Bartlett, 2003. Explanations, problems and figures are original to this lesson. Answers, tasks and problems are saved in this browser only. Isometric figures use the Anatomy kit (MIT licence, see iso-kit-license.txt).</p></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
 <script type="module" src="app.js"></script>
 </body></html>

@@ -39,6 +39,9 @@ for (const n of ["pointerdown", "keydown"]) addEventListener(n, () => gesture++,
 
 export const DONE = { key: "complex-analysis-goals", all: 0, set: {} };
 try { DONE.set = JSON.parse(localStorage.getItem(DONE.key)) || {}; } catch {}
+export const SOLVED = { key: "complex-analysis-problems", all: 0, set: {} };
+try { SOLVED.set = JSON.parse(localStorage.getItem(SOLVED.key)) || {}; } catch {}
+SOLVED.save = () => { try { localStorage.setItem(SOLVED.key, JSON.stringify(SOLVED.set)); } catch {} dispatchEvent(new Event("goals")); };
 DONE.save = () => { try { localStorage.setItem(DONE.key, JSON.stringify(DONE.set)); } catch {} dispatchEvent(new Event("goals")); };
 const esc = (t) => String(t).replace(/"/g, "&quot;");
 
@@ -51,12 +54,12 @@ export function lab(host) {
   const res = document.createElement("div"); res.className = "res"; res.innerHTML = `<p class="cause"></p><dl></dl>`;
   const [why, dl] = res.children, wide = matchMedia("(min-width: 901px)"), place = () => (wide.matches ? pic.append(res) : side.prepend(res));
   wide.addEventListener("change", place); place();
-  const L = { pic, ins, id: host.id, inits: [], picks: [] }, now = new Map(), syncs = [];
+  const L = { pic, ins, num: side, reset, id: host.id, inits: [], picks: [] }, now = new Map(), syncs = [];
   let base = new Map(), cause = null, mine = -1, goals = [], quiet = false, last = [[]];
+  // Change numbers without it counting as something the learner did.
+  L.still = (change) => { quiet = true; change(); cause = null; L.show(...last); quiet = false; };
   reset.addEventListener("click", () => {
-    quiet = true;
-    L.picks.forEach((f) => f()); [...L.inits].forEach((f) => f());
-    cause = null; L.show(...last); quiet = false;
+    L.still(() => { L.picks.forEach((f) => f()); [...L.inits].forEach((f) => f()); });
     ins.querySelector("input,button")?.focus({ preventScroll: true }); reset.disabled = true;
   });
   // Say so when a typed value could not be used as it is.
@@ -132,7 +135,7 @@ export function lab(host) {
 export const near = (a, b, t = 0.05) => (Array.isArray(a) ? Math.hypot(a[0] - b[0], a[1] - b[1]) : Math.abs(a - b)) <= t;
 
 // A square-scaled plane: x = [from, to], y = [from, to]. draw(p) returns SVG markup.
-export function plane(L, host, { title, x, y, step = 1, axes = true, handles = {}, draw, onDrag, label, under = false }) {
+export function plane(L, host, { title, x, y, step = 1, axes = true, typed = true, handles = {}, draw, onDrag, label, under = false }) {
   host.classList.add("plane");
   host.innerHTML = `${title ? `<h3>${tex(title)}</h3>` : ""}<svg role="group" aria-label="${label}"><g></g><g></g></svg>`;
   const svg = host.querySelector("svg"), [back, top] = svg.children;
@@ -166,16 +169,16 @@ export function plane(L, host, { title, x, y, step = 1, axes = true, handles = {
     g.innerHTML = `<circle class="t" r="22"/><circle class="v ${h.cls ?? "fr"}" r="8"/><text x="12" y="-9">${h.label ?? ""}</text>`;
     top.append(g); h.g = g;
     const move = (z) => {
-      const old = cx(h.p);
+      const old = (h.say ?? cx)(h.p);
       h.p = [Math.min(x[1], Math.max(x[0], z[0])), Math.min(y[1], Math.max(y[0], z[1]))];
       if (h.fix) h.p = h.fix(h.p);
-      L.touch(h.word ?? h.label, old, cx(h.p));
+      L.touch(h.word ?? h.label, old, (h.say ?? cx)(h.p));
       S[host.id + name] = h.p;
       p.draw(); onDrag?.(name, h.p);
     };
     h.move = move;
     L.inits.push(() => move(first));
-    L.point(h.word ?? h.label, h.cls ?? "fr", () => h.p, move);
+    if (typed && h.typed !== false) L.point(h.word ?? h.label, h.cls ?? "fr", () => h.p, move);
     let grab = null;
     g.addEventListener("pointerdown", (e) => { g.setPointerCapture(e.pointerId); const b = svg.getBoundingClientRect(), [a, c] = p.at(h.p); grab = [e.clientX - b.left - a, e.clientY - b.top - c]; e.preventDefault(); g.focus({ preventScroll: true }); });
     g.addEventListener("pointermove", (e) => {
@@ -200,7 +203,7 @@ export function plane(L, host, { title, x, y, step = 1, axes = true, handles = {
       h.g.setAttribute("transform", `translate(${a.toFixed(1)} ${b.toFixed(1)})`);
       const t = h.g.lastChild, flip = a > p.W - 60;
       t.setAttribute("x", flip ? -12 : 12); t.setAttribute("text-anchor", flip ? "end" : "start"); t.setAttribute("y", b < 26 ? 24 : -9);
-      h.g.setAttribute("aria-label", tx`${h.name ?? h.label ?? name}, at ${cx(h.p)}. Arrow keys move it.`);
+      h.g.setAttribute("aria-label", tx`${h.name ?? h.label ?? name}, at ${(h.say ?? cx)(h.p)}. Arrow keys move it.`);
     }
   };
   const seen = new ResizeObserver(() => {

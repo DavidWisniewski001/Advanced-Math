@@ -1,6 +1,8 @@
 import { tx, I18N } from "./i18n.js";
-import { tex, DONE } from "./core.js";
+import { tex, DONE, SOLVED } from "./core.js";
 import * as planes from "./planes.js";
+import { roots, heat, flow, circuit } from "./applied.js";
+import { problems } from "./problems.js";
 import { pinBed, bench, stair } from "./machines.js";
 
 // q: question, a: options with the right one first, w: why.
@@ -8,6 +10,10 @@ const QUIZ = {
   numbers: [
     { q: "$|z| = 2$ with angle 30°, and $|w| = 3$ with angle 45°. What is $zw$?", a: ["Length 6, angle 75°", "Length 5, angle 75°", "Length 6, angle 1350°", "Length 5, angle 15°"], w: "Lengths multiply and angles add." },
     { q: "What does multiplying by $-i$ do to the plane?", a: ["Turns it 90° clockwise", "Turns it 90° anticlockwise", "Reflects it in the real axis", "Turns it by 180°"], w: "$-i$ has length 1 and angle −90°, so it only turns." },
+  ],
+  roots: [
+    { q: "How far apart are the angles of the five fifth roots of a number?", a: ["72°", "36°", "60°", "It depends on the number"], w: "They share a full turn equally, and $360°/5=72°$. The number only decides where the first one sits." },
+    { q: "What do the six sixth roots of 1 add up to?", a: ["0", "1", "6", "$i$"], w: "They are evenly spread round the circle, so they balance." },
   ],
   derivative: [
     { q: "Why isn’t $f(z)=\\bar z$ holomorphic?", a: ["The quotient $\\bar h/h$ depends on the angle of $h$", "Its parts $u$ and $v$ are not differentiable", "It is not continuous at the origin", "Its derivative is unbounded for large $z$"], w: "For real $h$ the quotient is 1, and for imaginary $h$ it is −1. As a map of the real plane it is perfectly smooth." },
@@ -49,8 +55,20 @@ const QUIZ = {
     { q: "Where does $F(z)=\\dfrac{i-z}{i+z}$ send the point $i$?", a: ["To the centre of the disc", "To $1$", "To $-1$", "To infinity"], w: "The numerator is 0 at $z=i$." },
     { q: "Where does $f(z)=z^2$ fail to keep angles?", a: ["Only at $z=0$", "Along the real axis", "On the unit circle", "Nowhere"], w: "$f'(z)=2z$ is zero only at the origin, where angles double." },
   ],
+  heat: [
+    { q: "Half the edge of a disc is held at 100° and the other half at 20°. What is the temperature at the centre?", a: ["60°", "50°", "80°", "It depends on which half"], w: "The centre is the plain average of the edge." },
+    { q: "Where is the hottest point of a plate in steady state, with no heat source inside?", a: ["On its edge", "At its centre", "Halfway out", "It can be anywhere"], w: "Every inside value is an average of edge values, so none can exceed the largest of them." },
+  ],
+  flow: [
+    { q: "With no spin, how fast is the fluid at the very top of the cylinder?", a: ["Twice the stream speed", "The same as the stream", "Half the stream speed", "Not moving"], w: "At $z=ia$, $\\Omega'(z)=U(1-a^2/z^2)=2U$." },
+    { q: "What is special about the front and back points of the cylinder when there is no spin?", a: ["The fluid is at rest there", "The fluid is fastest there", "The pressure is lowest there", "The flow reverses there"], w: "$\\Omega'(z)=U(1-a^2/z^2)$ is zero at $z=\\pm a$. These are the stagnation points." },
+  ],
+  circuit: [
+    { q: "At resonance, a series $RLC$ circuit behaves like", a: ["a resistor alone", "a coil alone", "a capacitor alone", "an open circuit"], w: "$\\omega L$ and $1/(\\omega C)$ cancel, which leaves $Z=R$." },
+    { q: "The frequency is far below resonance. The current", a: ["leads the voltage", "lags the voltage", "is in step with the voltage", "is at its greatest"], w: "At low frequency $1/(\\omega C)$ wins, so $Z$ has a negative angle and the current runs ahead." },
+  ],
 };
-const NAMES = { numbers: "Numbers", derivative: "Derivative", series: "Series", paths: "Paths", cauchy: "Cauchy", formula: "Formula", singularities: "Singularities", residues: "Residues", argument: "Argument", logarithm: "Logarithm", maps: "Maps", summary: "Summary" };
+const NAMES = { numbers: "Numbers", roots: "Roots", derivative: "Derivative", series: "Series", paths: "Paths", cauchy: "Cauchy", formula: "Formula", singularities: "Singularities", residues: "Residues", argument: "Argument", logarithm: "Logarithm", maps: "Maps", heat: "Heat", flow: "Flow", circuit: "Circuits", summary: "Summary" };
 
 const main = document.querySelector("main"), nav = document.getElementById("nav"), foot = document.getElementById("foot");
 const source = { main: main.innerHTML, foot: foot.innerHTML };
@@ -73,18 +91,19 @@ function tally() {
   try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
   document.getElementById("score").textContent = tx`${Object.values(saved).filter((v) => v === 0).length} of ${total} questions right`;
   document.getElementById("tasks").textContent = tx`${Object.keys(DONE.set).length} of ${DONE.all} tasks done.`;
+  document.getElementById("solved").textContent = tx`${Object.keys(SOLVED.set).length} of ${SOLVED.all} problems solved.`;
   for (const a of nav.children) { const id = a.hash.slice(1); a.classList.toggle("done", !!QUIZ[id] && QUIZ[id].every((_, i) => saved[id + i] === 0)); }
 }
 function quiz() {
   for (const [id, list] of Object.entries(QUIZ)) {
     const box = document.querySelector(`#${id} .quiz`);
-    box.innerHTML = list.map((q, i) => {
+    box.innerHTML = `<h3>${tx("Quick checks")}</h3>` + list.map((q, i) => {
       // Fixed shuffle per question, so the right answer moves about but stays put between visits.
       const seed = (id.length * 7 + i * 5 + id.charCodeAt(1)) % 4, order = [0, 1, 2, 3].map((n) => (n + seed) % 4);
       return `<div data-q="${id + i}"><p>${tex(tx(q.q))}</p><div class="opts">${order.map((n) => `<button type="button" data-n="${n}">${tex(tx(q.a[n]))}</button>`).join("")}</div><p class="why" role="status"></p></div>`;
     }).join("");
     list.forEach((q, i) => {
-      const el = box.children[i], key = id + i;
+      const el = box.children[i + 1], key = id + i;
       const show = () => {
         const v = saved[key];
         el.querySelectorAll("button").forEach((b) => { b.className = v === undefined ? "" : +b.dataset.n === v ? (v ? "no" : "yes") : ""; });
@@ -103,17 +122,17 @@ function render(again) {
   document.title = tx(tx("Complex analysis interactive lesson"));
   words(main); words(foot.parentNode);
   nav.innerHTML = Object.entries(NAMES).map(([id, n]) => `<a href="#${id}">${tx(n)}</a>`).join("");
-  DONE.all = 0;
+  DONE.all = SOLVED.all = 0;
   quiz();
-  for (const start of [pinBed, planes.numbers, planes.derivative, planes.series, planes.paths, planes.cauchy, planes.formula, planes.singularities, bench, planes.semicircle, planes.argument, stair, planes.maps]) {
+  for (const start of [pinBed, planes.numbers, planes.derivative, planes.series, planes.paths, planes.cauchy, planes.formula, planes.singularities, bench, planes.semicircle, planes.argument, stair, planes.maps, roots, heat, flow, circuit, problems]) {
     try { start(); } catch (error) { console.error(start.name, error); }
   }
   // Clearing can be taken back until the page is left.
   const wipe = document.getElementById("reset"), said = document.getElementById("wiped");
   const wipeText = () => { wipe.textContent = kept ? tx("Undo") : tx("Clear my progress"); said.textContent = kept ? tx("Progress cleared.") : ""; };
   wipe.addEventListener("click", () => {
-    if (kept) { saved = { ...kept[0], ...saved }; DONE.set = { ...kept[1], ...DONE.set }; kept = null; } else { kept = [saved, DONE.set]; saved = {}; DONE.set = {}; }
-    wipeText(); quiz(); DONE.save();
+    if (kept) { saved = { ...kept[0], ...saved }; DONE.set = { ...kept[1], ...DONE.set }; SOLVED.set = { ...kept[2], ...SOLVED.set }; kept = null; } else { kept = [saved, DONE.set, SOLVED.set]; saved = {}; DONE.set = {}; SOLVED.set = {}; }
+    wipeText(); quiz(); DONE.save(); SOLVED.save();
   });
   wipeText(); tally();
   spy?.disconnect();

@@ -4,7 +4,7 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 
 | Lesson | Folder | What it covers |
 |---|---|---|
-| Complex analysis | [`complex-analysis`](complex-analysis) | Complex numbers, holomorphic functions, power series, Cauchy's theorem and formula, singularities, residues, the argument principle, the logarithm and conformal maps |
+| Complex analysis | [`complex-analysis`](complex-analysis) | Complex numbers and roots, holomorphic functions, power series, Cauchy's theorem and formula, singularities, residues, the argument principle, the logarithm, conformal maps, steady heat, fluid flow and AC circuits. Each lesson has a figure to experiment with, tasks, and a problem whose numbers you can change |
 
 ![The complex analysis lesson: a bed of coloured pins showing the size and angle of a function](complex-analysis/preview.png)
 
@@ -37,6 +37,6 @@ Lessons don't share files, so a new one can't break an old one. To share the lan
 
 ## Sources and credits
 
-The complex analysis lesson follows chapters 1 to 3 and the start of chapter 8 of E. M. Stein and R. Shakarchi, *Complex Analysis* (Princeton University Press, 2003), and gives page numbers for further reading. The explanations and figures are original. The book is not included here.
+The complex analysis lesson follows chapters 1 to 3 and the start of chapter 8 of E. M. Stein and R. Shakarchi, *Complex Analysis* (Princeton University Press, 2003), and the applied sections of D. G. Zill and P. D. Shanahan, *A First Course in Complex Analysis with Applications* (Jones and Bartlett, 2003). It gives page numbers for further reading. The explanations, problems and figures are original. The books are not included here.
 
 The isometric figures use the Anatomy kit, under the MIT licence in [`iso-kit-license.txt`](complex-analysis/iso-kit-license.txt).
