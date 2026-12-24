@@ -10,4 +10,14 @@ export const LESSONS = [
       tl: "Labinlimang aralin, mula sa mga complex number hanggang sa mga residue, init, daloy ng fluid at AC circuit. Magpalit ng numero at tingnan ang epekto.",
     },
   },
+  {
+    folder: "fourier-analysis",
+    name: { en: "Fourier analysis", es: "Análisis de Fourier", pt: "Análise de Fourier", tl: "Fourier analysis" },
+    about: {
+      en: "Ten lessons for beginners, from one swinging mass to plucked strings, heat, the Fourier transform and samples. Change a number and see what follows.",
+      es: "Diez lecciones para principiantes, de una masa que oscila a las cuerdas pulsadas, el calor, la transformada de Fourier y las muestras. Cambia un número y mira qué ocurre.",
+      pt: "Dez lições para iniciantes, de uma massa que oscila às cordas dedilhadas, ao calor, à transformada de Fourier e às amostras. Mude um número e veja o que acontece.",
+      tl: "Sampung aralin para sa mga baguhan, mula sa isang umuugoy na mass hanggang sa kinalabit na kuwerdas, init, Fourier transform at mga sample. Magpalit ng numero at tingnan ang epekto.",
+    },
+  },
 ];
