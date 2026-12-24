@@ -20,4 +20,14 @@ export const LESSONS = [
       tl: "Sampung aralin para sa mga baguhan, mula sa isang umuugoy na mass hanggang sa kinalabit na kuwerdas, init, Fourier transform at mga sample. Magpalit ng numero at tingnan ang epekto.",
     },
   },
+  {
+    folder: "laplace-transforms",
+    name: { en: "Laplace transforms", es: "Transformadas de Laplace", pt: "Transformadas de Laplace", tl: "Laplace transforms" },
+    about: {
+      en: "Six worked problems built as machines: a shaken spring, an L–C circuit, a transformer, a heated bar, hammer blows and the transform itself. Change a number and see what follows.",
+      es: "Seis problemas resueltos convertidos en máquinas: un resorte sacudido, un circuito L–C, un transformador, una barra caliente, martillazos y la propia transformada. Cambia un número y mira qué ocurre.",
+      pt: "Seis problemas resolvidos em forma de máquinas: uma mola sacudida, um circuito L–C, um transformador, uma barra aquecida, marteladas e a própria transformada. Mude um número e veja o que acontece.",
+      tl: "Anim na nalutas na problem na ginawang makina: inaalog na spring, L–C circuit, transformer, pinainit na bar, mga palo ng martilyo at ang transform mismo. Magpalit ng numero at tingnan ang epekto.",
+    },
+  },
 ];
