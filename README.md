@@ -8,6 +8,7 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 | Fourier analysis | [`fourier-analysis`](fourier-analysis) | Simple swings, plucked strings, Fourier coefficients, partial sums and the Gibbs overshoot, kernels, Parseval's identity, heat on a ring, the Fourier transform, samples and the fast Fourier transform, equidistribution and the isoperimetric problem. Ten lessons with 11 labs and 20 problems whose numbers you can change |
 | Laplace transforms | [`laplace-transforms`](laplace-transforms) | The transform as a weighed area with its shift rules, resonance, an L–C circuit and its spring twin, a relay that shorts out its own resistor, switching on a transformer, heat along a bar and the submarine cable, a mass struck at regular intervals, and an iron beam under load. Eight machines with 36 sliders, working that follows your numbers, and 20 questions, six of them on circuit analysis |
 | Differential equations | [`differential-equations`](differential-equations) | Slope fields, first-order models, solving by hand, numerical methods, springs and RLC circuits, variable coefficients, resonance, higher-order equations, Laplace transforms, phase planes, matrix methods, chaos, power series and Bessel functions, heat and waves, eigenvalue problems, existence and stability, and practice. Seventeen chapters with four working machines and 24 kinds of problem whose numbers change every time |
+| Linear algebra for differential equations | [`linear-algebra-differential-equations`](linear-algebra-differential-equations) | Systems written as matrices, eigenvalues and eigenvectors, complex eigenvalues and stability, companion matrices and damping, constant sources in a resistor network, the matrix exponential, and coupled masses on springs. Seven machines built from the book's problems, with 34 sliders, working that follows your numbers, and a prediction and a question for each |
 
 ![The complex analysis lesson: a bed of coloured pins showing the size and angle of a function](complex-analysis/preview.png)
 
@@ -17,12 +18,14 @@ Free interactive math lessons that run in a web browser, in English, Spanish, Po
 
 ![The differential equations lesson: a weight on a spring whose pen draws the solution on moving paper](differential-equations/preview.png)
 
+![The linear algebra lesson: two masses between three springs, beside sliders for each quantity](linear-algebra-differential-equations/preview.png)
+
 ## Open a lesson
 
 - **Online:** in this repository's settings, open **Pages** and publish from the `main` branch, root folder. The home page then lists every lesson.
 - **On your computer:** the pages need a small web server. In this folder, run `python3 -m http.server`, then open `http://localhost:8000`. Opening `index.html` by double-clicking won't work.
 
-The complex analysis, Fourier analysis and Laplace transforms lessons need an internet connection for the fonts. The first two also need it for KaTeX, which draws their formulas. The differential equations lesson carries its own copies and works offline, and you can open its `index.html` by double-clicking.
+The complex analysis, Fourier analysis and Laplace transforms lessons need an internet connection for the fonts. The first two also need it for KaTeX, which draws their formulas. The differential equations lesson carries its own copies and works offline, and you can open its `index.html` by double-clicking. The linear algebra lesson also opens by double-clicking, and uses other fonts when it is offline.
 
 ## Languages
 
@@ -38,7 +41,7 @@ To correct a translation, edit `lang-es.js`, `lang-pt.js` or `lang-tl.js` in the
 
 ## Promotional videos and pictures
 
-Every lesson has a set in each language, in [`complex-analysis/promo`](complex-analysis/promo), [`fourier-analysis/promo`](fourier-analysis/promo), [`laplace-transforms/promo`](laplace-transforms/promo) and [`differential-equations/promo`](differential-equations/promo). File names end in `en`, `es`, `pt` or `tl`.
+Every lesson except linear algebra has a set in each language, in [`complex-analysis/promo`](complex-analysis/promo), [`fourier-analysis/promo`](fourier-analysis/promo), [`laplace-transforms/promo`](laplace-transforms/promo) and [`differential-equations/promo`](differential-equations/promo). File names end in `en`, `es`, `pt` or `tl`.
 
 | Files | Size | Use |
 |---|---|---|
@@ -69,5 +72,7 @@ The Laplace transforms lesson follows worked problems from chapters 1 to 4, 7 an
 To change the English text of that lesson, edit `laplace-transforms/source/lesson.mjs` and run `source/build.mjs`, which rewrites `index.html`. Then change the matching left-hand text in the three `lang-*.js` files.
 
 The differential equations lesson covers the topics of a standard first course and doesn't follow one book. Its explanations, problems and figures are original. It includes [KaTeX](differential-equations/vendor/katex-license.txt) (MIT) and the [Archivo](differential-equations/vendor/archivo-license.txt) typeface (SIL Open Font License).
+
+The linear algebra lesson follows examples and problems from chapter 6 and section 7.5 of G. Strang, *Differential Equations and Linear Algebra* (Wellesley-Cambridge Press, 2014), with page numbers. The tanks and the capacitors are additions and are marked as such. The wording and figures are original. The book is not included here. To check the maths, run `node linear-algebra-differential-equations/tests/check-model.mjs`. If you change an English sentence in `strings.js`, change the matching left-hand text in the three `lang-*.js` files too.
 
 The isometric figures use the Anatomy kit, under the MIT licence in [`iso-kit-license.txt`](complex-analysis/iso-kit-license.txt).

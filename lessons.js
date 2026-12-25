@@ -40,4 +40,14 @@ export const LESSONS = [
       tl: "Labimpitong kabanata, mula sa mga slope field at tangkeng panghalo hanggang sa mga spring, circuit, Laplace transform, matrix method, chaos at init. Magpalit ng numero at tingnan ang epekto.",
     },
   },
+  {
+    folder: "linear-algebra-differential-equations",
+    name: { en: "Linear algebra for differential equations", es: "Álgebra lineal para ecuaciones diferenciales", pt: "Álgebra linear para equações diferenciais", tl: "Linear algebra para sa differential equations" },
+    about: {
+      en: "Seven machines that solve systems with matrices, from two rooms and leaking tanks to a pen plotter, a resistor network and two masses on springs. Change a number and see what follows.",
+      es: "Siete máquinas que resuelven sistemas con matrices, de dos salas y tanques que pierden agua a un trazador, una red de resistencias y dos masas con resortes. Cambia un número y mira qué ocurre.",
+      pt: "Sete máquinas que resolvem sistemas com matrizes, de duas salas e tanques que vazam a um traçador, uma rede de resistores e duas massas em molas. Mude um número e veja o que acontece.",
+      tl: "Pitong makina na lumulutas ng mga system gamit ang matrix, mula sa dalawang kuwarto at tumatagas na tangke hanggang sa pen plotter, resistor network at dalawang mass sa mga spring. Magpalit ng numero at tingnan ang epekto.",
+    },
+  },
 ];
