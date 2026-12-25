@@ -170,3 +170,52 @@ export function heatRing(host) {
     needle.setAttribute('d', k.lineOnTop([-6 * Math.sin(a), 6 * Math.cos(a)], [22 * Math.sin(a), -22 * Math.cos(a)], Z + DZ + .2, P));
   };
 }
+
+/* 4. Hot plate: pins on a disc; height and colour are temperature. */
+export function hotPlate(host) {
+  const Z = 12, H = 70, RINGS = [[0, 1], [19, 8], [37, 16], [55, 24], [73, 32], [91, 44]], RM = 91;
+  const P = k.fitProjection([...Array.from({ length: 24 }, (_, i) => [118 * Math.cos(i / 24 * TAU), 118 * Math.sin(i / 24 * TAU), -8]), [-64, -64, 88], [64, 64, 0]], 640, 430, { pad: 12, azimuth: 45, elevation: 40 });
+  const out = [`<path class="iso-halo" d="${k.cylinder(0, 0, 116, -10, 8, P, 72).fill}"/>`];
+  const legs = [0, 1, 2, 3, 4, 5].map(i => [102 * Math.cos(i / 6 * TAU + .3), 102 * Math.sin(i / 6 * TAU + .3)]).sort((a, b) => a[0] + a[1] - b[0] - b[1]);
+  for (const [x, y] of legs) out.push(S(k.cylinder(x, y, 7, -10, 6, P, 24), { tone: 'mid' }));
+  out.push(S(k.cylinder(0, 0, 116, -4, 10, P, 96, 1), { tone: 'mid', inner: L(k.sideArc(0, 0, 116, 0, P, 60), { tone: 'faint' }) }));
+  const tk = k.radialTicks(0, 0, 113, 48, 12, 6, [3, 6], P, -Math.PI / 4); out.push(L(k.ring(0, 0, 113, 6, P, 96) + k.ring(0, 0, 107, 6, P, 96), { tone: 'lo' }), L(tk.minor), L(tk.major, { tone: 'hi' }));
+  out.push(S(k.cylinder(0, 0, 102, 6, 6, P, 90, .6), { tone: 'mid' }), ...[28, 46, 64, 82].map(r => L(k.ring(0, 0, r, Z, P, 72), { tone: 'faint' })));
+  const pins = []; RINGS.forEach(([R, n], j) => { for (let i = 0; i < n; i++) { const a = i / n * TAU; pins.push({ id: j + '_' + i, x: R * Math.cos(a - Math.PI * .75), y: R * Math.sin(a - Math.PI * .75), r: R / RM, a }); } });
+  pins.sort((a, b) => k.depthOf([a.x, a.y, 0], P) - k.depthOf([b.x, b.y, 0], P)); out.push(pins.map(p => dyn('p' + p.id)).join(''), dynLine('mark', 'lit', 'style="stroke-width:2.4"'));
+  const get = mount(host, 640, 430, 'A round metal plate covered with pins. The height and colour of each pin show the temperature at that point. The outer ring of pins is held at fixed temperatures and the inside has settled.', out.join(''));
+  const el = pins.map(p => [p, get('p' + p.id)]), mark = get('mark');
+  return function draw({ u, r, th }) {
+    for (const [p, e] of el) { const v = Math.max(0, Math.min(1, u(p.r, p.a))); e.innerHTML = S(k.cylinder(p.x, p.y, p.r > .99 ? 4 : 5, Z, 3 + H * v, P, 14), { tone: 'hi' }); e.style.setProperty('--hp', (v * 100).toFixed(1) + '%'); e.setAttribute('class', 'rod'); }
+    const a = th - Math.PI * .75, z = Z + 3 + H * Math.max(0, Math.min(1, u(r, th))); mark.setAttribute('d', k.ring(RM * r * Math.cos(a), RM * r * Math.sin(a), 8, z, P, 28) + poly([[RM * r * Math.cos(a), RM * r * Math.sin(a), z], [RM * r * Math.cos(a), RM * r * Math.sin(a), z + 24]], P));
+  };
+}
+
+/* 5. X-ray scanner: fixed source and detector, the object turns between them. */
+export function scanner(host) {
+  const K = 9, NR = 25, BASE = { x: -118, y: -74, w: 236, d: 148, r: 10 }, TZ = 10, RZ = TZ + 12, YS = Array.from({ length: NR }, (_, i) => -45 + 90 * i / (NR - 1));
+  const P = k.fitProjection([...k.boxCorners(BASE, -20, 0), [-96, -50, 60], [-96, 50, 60], [100, 0, 36]], 660, 400, { pad: 6, azimuth: 40, elevation: 33 });
+  const out = [base(BASE, -14, 14, P)];
+  // detector wall at the back with its row of reading rods
+  out.push(slab(-108, -58, 26, 116, 0, 38, P, { r: 2, bevel: .8, tone: 'mid' }));
+  out.push(D(k.pointsAt([[-104, -54, 38], [-104, 54, 38], [-86, -54, 38], [-86, 54, 38]], P)), L(k.planOutline({ x: -101, y: -50, w: 12, d: 100, r: 2 }, 38, P), { tone: 'lo' }));
+  out.push(slab(-82, -50, 3, 100, RZ - 5, 10, P, { r: .5, tone: 'lo' }));
+  for (let i = 0; i < NR; i++) out.push(dyn('d' + i));
+  // turntable
+  out.push(S(k.cylinder(0, 0, 58, 0, 4, P, 72, .6), { tone: 'mid' }), S(k.cylinder(0, 0, 52, 4, TZ - 4, P, 72, .6), { tone: 'hi', inner: L(k.knurl(0, 0, 52, 4.6, 7.4, 110, P), { tone: 'lo' }) }), L(k.ring(0, 0, 47, TZ, P, 64), { tone: 'lo' }));
+  out.push(dynLine('tick', 'mid'), dynLine('back', 'lit', 'style="stroke-width:1.1;opacity:.75"'), dyn('obj'), dynLine('front', 'lit', 'style="stroke-width:1.1;opacity:.9"'));
+  // source block in front
+  out.push(slab(84, -54, 22, 108, 0, 28, P, { r: 3, bevel: .8, tone: 'hi' }), L(k.planOutline({ x: 88, y: -48, w: 14, d: 96, r: 2 }, 28, P), { tone: 'lo' }), D(k.pointsAt([[95, -44, 28], [95, 44, 28]], P)));
+  out.push(slab(89, -14, 12, 28, 28, 5, P, { r: 2, tone: 'mid' }), S(k.cylinder(95, 0, 3, 33, 4, P, 20), { tone: 'hi', lit: true }));
+  const get = mount(host, 660, 400, 'An X-ray scanner on a bench. A row of parallel beams leaves the source block, crosses two round posts on a turntable and reaches a detector wall. A row of rods on the detector rises where more of the beam was absorbed.', out.join(''));
+  const g = Object.fromEntries(['tick', 'back', 'front', 'obj'].map(i => [i, get(i)])), rods = YS.map((_, i) => get('d' + i));
+  return function draw({ th, posts, read }) {
+    const pos = posts.map(p => ({ ...p, X: K * (-p.x * Math.sin(th) + p.y * Math.cos(th)), Y: K * (p.x * Math.cos(th) + p.y * Math.sin(th)), R: K * p.r })).sort((a, b) => k.depthOf([a.X, a.Y, 0], P) - k.depthOf([b.X, b.Y, 0], P));
+    let bk = '', fr = '', tk = '';
+    for (const y of YS) { let far = -79, near = 84; const hit = pos.filter(p => Math.abs(y - p.Y) < p.R).map(p => [p.X - Math.sqrt(p.R ** 2 - (y - p.Y) ** 2), p.X + Math.sqrt(p.R ** 2 - (y - p.Y) ** 2)]); const end = hit.length ? Math.max(...hit.map(h => h[1])) : -79; bk += poly([[-79, y, RZ], [84, y, RZ]], P); fr += poly([[end, y, RZ], [84, y, RZ]], P); }
+    for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + th; tk += poly([[47 * Math.cos(a), 47 * Math.sin(a), TZ], [51.4 * Math.cos(a), 51.4 * Math.sin(a), TZ]], P); }
+    g.back.setAttribute('d', bk); g.front.setAttribute('d', fr); g.tick.setAttribute('d', tk);
+    g.obj.innerHTML = pos.map(p => S(k.cylinder(p.X, p.Y, p.R, TZ, p.h, P, 48, .7), { tone: 'hi' }) + L(k.ring(p.X, p.Y, p.R * .72, TZ + p.h, P, 36), { tone: 'lo' }) + D(k.pointsAt([[p.X, p.Y, TZ + p.h]], P))).join('');
+    rods.forEach((e, i) => { const v = read(YS[i] / K); e.innerHTML = S(k.cylinder(-95, YS[i], 1.7, 38, 1.5 + 17 * v, P, 12), { tone: 'hi', lit: v > .01 }); });
+  };
+}

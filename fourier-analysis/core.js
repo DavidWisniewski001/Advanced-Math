@@ -34,6 +34,13 @@ export function chart(host, o) {
   s += `<g clip-path="url(#${id})">${o.body(X, Y, w, h - b)}</g></svg>`;
   host.innerHTML = s;
 }
+// A picture made of pixels: p.paint(ctx, width, height, state) on a canvas as wide as its box.
+function paintOn(host, p, s) {
+  const w = Math.max(260, host.clientWidth || 600), h = Math.round(w * p.ratio), d = Math.min(2, devicePixelRatio || 1); let c = host.firstChild;
+  if (!c) { c = document.createElement('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T(p.aria)); c.style.cssText = 'display:block;width:100%'; host.append(c); }
+  if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); p.paint(g, w, h, s);
+}
 export const curve = (X, Y, fn, a, b, cls, m = 500) => { let d = ''; for (let i = 0; i <= m; i++) { const x = a + (b - a) * i / m, y = fn(x); d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); } return `<path class="${cls}" d="${d}"/>`; };
 export const area = (X, Y, fn, a, b, sg, cls, m = 600) => { let d = `M${X(a)} ${Y(0)}`; for (let i = 0; i <= m; i++) { const x = a + (b - a) * i / m, y = fn(x); d += `L${X(x).toFixed(1)} ${Y(sg > 0 ? Math.max(0, y) : Math.min(0, y)).toFixed(1)}`; } return `<path class="${cls}" d="${d}L${X(b)} ${Y(0)}Z"/>`; };
 export const bar = (X, Y, x, y, w, cls) => `<rect class="${cls}" x="${X(x) - w / 2}" width="${w}" y="${Math.min(Y(0), Y(y))}" height="${Math.max(0, Math.abs(Y(y) - Y(0)))}"/>`;
@@ -60,7 +67,7 @@ export function lab(id, L) {
   const s = { ...L.init, ...(live[id] || {}) }, start = { ...L.init };
   const cid = (k, x = '') => `${id}-${k}${x}`;
   host.className = 'lab';
-  host.innerHTML = `<div class="left"><div class="pic">${(L.pics || []).map((p, i) => `<figure${p.wide ? ' class="wide"' : ''}>${p.t ? `<figcaption id="${cid('cap', i)}">${tx(p.t)}</figcaption>` : ''}<div class="${p.iso ? 'iso' : 'plot'}" id="${cid('pic', i)}"${p.drag ? ' data-drag' : ''}></div></figure>`).join('')}</div><div class="work"><h3>${T('The same calculation, with your numbers')}</h3><ol id="${cid('work')}"></ol></div></div>
+  host.innerHTML = `${L.predict ? `<div class="predict" id="${cid('pre')}"><h3>${T('Predict first')}</h3><p>${tx(L.predict.q)}</p><div class="row">${L.predict.o.map((o, i) => `<button type="button" data-i="${i}">${tx(o)}</button>`).join('')}</div><p class="fb" role="status"></p></div>` : ''}<div class="left"><div class="pic">${(L.pics || []).map((p, i) => `<figure${p.wide ? ' class="wide"' : ''}>${p.t ? `<figcaption id="${cid('cap', i)}">${tx(p.t)}</figcaption>` : ''}<div class="${p.iso ? 'iso' : 'plot'}" id="${cid('pic', i)}"${p.drag ? ' data-drag' : ''}></div></figure>`).join('')}</div><div class="work"><h3>${T('The same calculation, with your numbers')}</h3><ol id="${cid('work')}"></ol></div></div>
   <div class="right"><div class="num"><h3>${T('Change the numbers')}</h3><div class="ctls">${L.controls.map(c => c.opts
     ? `<div class="pick" id="${cid(c.k, '-w')}" role="group" aria-label="${esc(T(c.name).replace(/\$/g, ''))}"><span>${tx(c.name)}</span><div class="row">${c.opts.map(([v, t]) => `<button type="button" data-k="${c.k}" data-v="${v}">${tx(t)}</button>`).join('')}</div></div>`
     : `<div class="ct" id="${cid(c.k, '-w')}"><label for="${cid(c.k)}">${tx(c.name)}</label><input type="number" id="${cid(c.k, '-n')}" aria-label="${esc(T(c.name).replace(/\$/g, ''))}, ${T('exact value')}" min="${c.min}" max="${c.max}" step="${c.step}" inputmode="decimal"><input type="range" id="${cid(c.k)}" min="${c.log ? 0 : c.min}" max="${c.log ? 1000 : c.max}" step="${c.log ? 1 : c.step}"></div>`).join('')}</div>
@@ -72,7 +79,7 @@ export function lab(id, L) {
   let before = null, bkey = '', stamp = 0, touched = false, machine = null, raf = 0, last = 0, seen = false;
   const toR = (c, v) => c.log ? 1000 * Math.log(v / c.min) / Math.log(c.max / c.min) : v, fromR = (c, r) => c.log ? c.min * (c.max / c.min) ** (r / 1000) : +r;
   const snap = c => c.step ? +(Math.round(c.v / c.step) * c.step).toFixed(8) : c.v;
-  function pics() { (L.pics || []).forEach((p, i) => { const h = el('pic' + i); if (p.iso) { machine ||= p.iso(h); machine(p.state(s)); } else chart(h, p.chart(s)); if (p.cap) el('cap' + i).innerHTML = tx(p.cap(s)); }); }
+  function pics() { (L.pics || []).forEach((p, i) => { const h = el('pic' + i); if (p.iso) { machine ||= p.iso(h); machine(p.state(s)); } else if (p.paint) paintOn(h, p, s); else chart(h, p.chart(s)); if (p.cap) el('cap' + i).innerHTML = tx(p.cap(s)); }); }
   function render(light) {
     pics(); const v = L.calc(s);
     for (const c of L.controls) {
@@ -100,6 +107,7 @@ export function lab(id, L) {
     el(c.k + '-n').addEventListener('blur', () => render());
   }
   (L.pics || []).forEach((p, i) => { if (!p.drag) return; const h = el('pic' + i), go = e => { const r = h.getBoundingClientRect(), c = L.controls.find(c => c.k === p.drag); c.v = h._x(e.clientX - r.left); set(c.k, Math.min(c.max, Math.max(c.min, snap(c)))); }; h.addEventListener('pointerdown', e => { h.setPointerCapture(e.pointerId); go(e); }); h.addEventListener('pointermove', e => { if (h.hasPointerCapture(e.pointerId)) go(e); }); });
+  if (L.predict) { const b = el('pre'); b.onclick = e => { const x = e.target.closest('button'); if (!x) return; b.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); const ok = +x.dataset.i === L.predict.a; $('.fb', b).className = 'fb ' + (ok ? 'good' : 'miss'); $('.fb', b).innerHTML = T(ok ? 'Correct.' : 'Not quite.') + ' ' + tx(L.predict.why); }; }
   el('reset').onclick = () => { Object.assign(s, start); before = null; bkey = ''; delete live[id]; el('cause').textContent = T('Back to the starting numbers.'); render(); };
   (L.acts || []).forEach((a, i) => el('act' + i).onclick = () => a.go(s, (k, v) => set(k, v)));
   const tick = t => { const dt = last ? Math.min((t - last) / 1000, 1 / 20) : 1 / 60; last = t; L.play.step(s, dt); render(true); if (s.playing && seen) raf = requestAnimationFrame(tick); else { raf = 0; render(); } };

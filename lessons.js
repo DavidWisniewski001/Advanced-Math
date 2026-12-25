@@ -14,10 +14,10 @@ export const LESSONS = [
     folder: "fourier-analysis",
     name: { en: "Fourier analysis", es: "Análisis de Fourier", pt: "Análise de Fourier", tl: "Fourier analysis" },
     about: {
-      en: "Ten lessons for beginners, from one swinging mass to plucked strings, heat, the Fourier transform and samples. Change a number and see what follows.",
-      es: "Diez lecciones para principiantes, de una masa que oscila a las cuerdas pulsadas, el calor, la transformada de Fourier y las muestras. Cambia un número y mira qué ocurre.",
-      pt: "Dez lições para iniciantes, de uma massa que oscila às cordas dedilhadas, ao calor, à transformada de Fourier e às amostras. Mude um número e veja o que acontece.",
-      tl: "Sampung aralin para sa mga baguhan, mula sa isang umuugoy na mass hanggang sa kinalabit na kuwerdas, init, Fourier transform at mga sample. Magpalit ng numero at tingnan ang epekto.",
+      en: "16 lessons for beginners, from one swinging mass to plucked strings, heat, the Fourier transform, X-ray scans and primes. Change a number and see what follows.",
+      es: "16 lecciones para principiantes, de una masa que oscila a las cuerdas pulsadas, el calor, la transformada de Fourier, los rayos X y los números primos. Cambia un número y mira qué ocurre.",
+      pt: "16 lições para iniciantes, de uma massa que oscila às cordas dedilhadas, ao calor, à transformada de Fourier, aos raios X e aos números primos. Mude um número e veja o que acontece.",
+      tl: "16 na aralin para sa mga baguhan, mula sa isang umuugoy na mass hanggang sa kinalabit na kuwerdas, init, Fourier transform, X-ray scan at mga prime. Magpalit ng numero at tingnan ang epekto.",
     },
   },
   {
