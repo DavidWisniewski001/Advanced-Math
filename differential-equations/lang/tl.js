@@ -2238,4 +2238,54 @@ I18N.tl = {
     "bawat {0} tulak",
   "The roots differ by {0}, yet here the root {1} still gives a second series, {2}. It is infinite at {3}. For {4} the two are {5} and {6}, each divided by {7} and scaled.":
     "{0} ang pagitan ng mga root, pero dito ay may ikalawang series pa rin mula sa root na {1}, ang {2}. Infinite ito sa {3}. Para sa {4}, ang dalawa ay {5} at {6}, bawat isa ay hinati sa {7} at naka-scale.",
+  "Slopes":
+    "Slope",
+  "Models":
+    "Modelo",
+  "By hand":
+    "Sa papel",
+  "Numerical":
+    "Numerical",
+  "Springs":
+    "Spring",
+  "Variable":
+    "Variable",
+  "Resonance":
+    "Resonance",
+  "Higher order":
+    "Higher order",
+  "Laplace":
+    "Laplace",
+  "Systems":
+    "System",
+  "Matrices":
+    "Matrix",
+  "Series":
+    "Series",
+  "Heat":
+    "Init",
+  "Existence":
+    "Existence",
+  "Start":
+    "Simula",
+  "Differential equations":
+    "Differential equations",
+  "No damping: the swing never dies.":
+    "Walang damping: hindi namamatay ang pag-indayog.",
+  "Light damping: it swings while it fades.":
+    "Mahinang damping: umiindayog habang humihina.",
+  "Heavy damping: it creeps back without swinging.":
+    "Malakas na damping: dahan-dahang bumabalik nang hindi umiindayog.",
+  "Critical damping: the fastest return without a swing.":
+    "Critical damping: ang pinakamabilis na pagbalik nang hindi umiindayog.",
+  "A differential equation says how fast something changes. Its solution is the whole motion. This one is Newton's law for a weight on a spring, and the pen draws the solution as it happens.":
+    "Sinasabi ng differential equation kung gaano kabilis nagbabago ang isang bagay. Ang solusyon nito ay ang buong galaw. Ito ang batas ni Newton para sa pabigat sa spring, at iginuguhit ng panulat ang solusyon habang nangyayari ito.",
+  "Change a number and the motion follows. Every chapter below works the same way.":
+    "Magpalit ng numero at susunod ang galaw. Ganito rin gumagana ang bawat kabanata sa ibaba.",
+  "Every chapter, by level":
+    "Lahat ng kabanata, ayon sa antas",
+  "The chapters build on each other, but you can start anywhere.":
+    "Magkakaugnay ang mga kabanata, pero puwede kang magsimula kahit saan.",
+  "Explanations, problems and figures are original to this lesson. Your progress is kept in this browser only. Isometric figures use the Anatomy kit (MIT license, see iso-kit-license.txt).":
+    "Orihinal sa araling ito ang mga paliwanag, problema at larawan. Sa browser na ito lang nakatago ang progreso mo. Gumagamit ng Anatomy kit ang mga isometric na larawan (lisensiyang MIT, tingnan ang iso-kit-license.txt).",
 };

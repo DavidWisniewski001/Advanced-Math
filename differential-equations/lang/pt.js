@@ -2238,4 +2238,54 @@ I18N.pt = {
     "a cada {0} empurrões",
   "The roots differ by {0}, yet here the root {1} still gives a second series, {2}. It is infinite at {3}. For {4} the two are {5} and {6}, each divided by {7} and scaled.":
     "As raízes diferem por {0}, mas aqui a raiz {1} ainda dá uma segunda série, {2}. Ela é infinita em {3}. Para {4} as duas são {5} e {6}, cada uma dividida por {7} e em escala.",
+  "Slopes":
+    "Inclinações",
+  "Models":
+    "Modelos",
+  "By hand":
+    "À mão",
+  "Numerical":
+    "Numéricos",
+  "Springs":
+    "Molas",
+  "Variable":
+    "Variáveis",
+  "Resonance":
+    "Ressonância",
+  "Higher order":
+    "Ordem superior",
+  "Laplace":
+    "Laplace",
+  "Systems":
+    "Sistemas",
+  "Matrices":
+    "Matrizes",
+  "Series":
+    "Séries",
+  "Heat":
+    "Calor",
+  "Existence":
+    "Existência",
+  "Start":
+    "Início",
+  "Differential equations":
+    "Equações diferenciais",
+  "No damping: the swing never dies.":
+    "Sem amortecimento: a oscilação nunca se apaga.",
+  "Light damping: it swings while it fades.":
+    "Pouco amortecimento: oscila enquanto se apaga.",
+  "Heavy damping: it creeps back without swinging.":
+    "Muito amortecimento: volta devagar, sem oscilar.",
+  "Critical damping: the fastest return without a swing.":
+    "Amortecimento crítico: a volta mais rápida sem oscilar.",
+  "A differential equation says how fast something changes. Its solution is the whole motion. This one is Newton's law for a weight on a spring, and the pen draws the solution as it happens.":
+    "Uma equação diferencial diz com que rapidez algo muda. Sua solução é o movimento inteiro. Esta é a lei de Newton para um peso em uma mola, e a caneta desenha a solução enquanto ela acontece.",
+  "Change a number and the motion follows. Every chapter below works the same way.":
+    "Mude um número e o movimento acompanha. Todos os capítulos abaixo funcionam do mesmo jeito.",
+  "Every chapter, by level":
+    "Todos os capítulos, por nível",
+  "The chapters build on each other, but you can start anywhere.":
+    "Cada capítulo se apoia nos anteriores, mas você pode começar por onde quiser.",
+  "Explanations, problems and figures are original to this lesson. Your progress is kept in this browser only. Isometric figures use the Anatomy kit (MIT license, see iso-kit-license.txt).":
+    "As explicações, os problemas e as figuras são originais desta lição. Seu progresso fica guardado só neste navegador. As figuras isométricas usam o kit Anatomy (licença MIT, veja iso-kit-license.txt).",
 };
