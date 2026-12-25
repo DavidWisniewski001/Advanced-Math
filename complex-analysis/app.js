@@ -3,6 +3,8 @@ import { tex, DONE, SOLVED } from "./core.js";
 import * as planes from "./planes.js";
 import { roots, heat, flow, circuit } from "./applied.js";
 import { problems } from "./problems.js";
+import { LABS } from "./chapters.js";
+import { QUIZ_MORE, NAMES_MORE } from "./problems2.js";
 import { pinBed, bench, stair } from "./machines.js";
 
 // q: question, a: options with the right one first, w: why.
@@ -70,6 +72,9 @@ const QUIZ = {
 };
 const NAMES = { numbers: "Numbers", roots: "Roots", derivative: "Derivative", series: "Series", paths: "Paths", cauchy: "Cauchy", formula: "Formula", singularities: "Singularities", residues: "Residues", argument: "Argument", logarithm: "Logarithm", maps: "Maps", heat: "Heat", flow: "Flow", circuit: "Circuits", summary: "Summary" };
 
+Object.assign(QUIZ, QUIZ_MORE); Object.assign(NAMES, NAMES_MORE);
+// The menu follows the order of the lessons on the page.
+const ORDER = [...document.querySelectorAll("main .lesson"), document.getElementById("summary")].map((s) => s.id);
 const main = document.querySelector("main"), nav = document.getElementById("nav"), foot = document.getElementById("foot");
 const source = { main: main.innerHTML, foot: foot.innerHTML };
 const KEY = "complex-analysis-answers";
@@ -121,10 +126,11 @@ function render(again) {
   if (again) { main.innerHTML = source.main; foot.innerHTML = source.foot; }
   document.title = tx(tx("Complex analysis interactive lesson"));
   words(main); words(foot.parentNode);
-  nav.innerHTML = Object.entries(NAMES).map(([id, n]) => `<a href="#${id}">${tx(n)}</a>`).join("");
+  nav.innerHTML = ORDER.map((id) => `<a href="#${id}">${tx(NAMES[id])}</a>`).join("");
+  main.querySelectorAll("[data-n]").forEach((a) => (a.textContent = tx(NAMES[a.dataset.n])));
   DONE.all = SOLVED.all = 0;
   quiz();
-  for (const start of [pinBed, planes.numbers, planes.derivative, planes.series, planes.paths, planes.cauchy, planes.formula, planes.singularities, bench, planes.semicircle, planes.argument, stair, planes.maps, roots, heat, flow, circuit, problems]) {
+  for (const start of [pinBed, planes.numbers, planes.derivative, planes.series, planes.paths, planes.cauchy, planes.formula, planes.singularities, bench, planes.semicircle, planes.argument, stair, planes.maps, roots, heat, flow, circuit, ...LABS, problems]) {
     try { start(); } catch (error) { console.error(start.name, error); }
   }
   // Clearing can be taken back until the page is left.

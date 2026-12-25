@@ -3,6 +3,7 @@
 import { tx } from "./i18n.js";
 import { C, TAU, num, cx, lab, near, plane, tex, SOLVED, S } from "./core.js";
 import { bar, nthRoots, share, heatmap, rimArc, streamlines, flowSpeed, rlc, impedance } from "./applied.js";
+import { MORE } from "./problems2.js";
 const RAD = Math.PI / 180, r_ = (t) => `<b class="r">${t}</b>`, minus = (t) => t.replace(/(^|[\s(>×])-(?=\d)/g, "$1−"), b_ = (t) => `<b>${minus(String(t))}</b>`, f3 = (v) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en") : String(+v.toFixed(Math.abs(v) >= 100 ? 1 : 3)).replace("-", "−"));
 const arc = (p, a, b, r, cls, c = [0, 0]) => p.line(Array.from({ length: 41 }, (_, i) => C.add(c, C.cis(a + ((b - a) * i) / 40, r))), cls);
 const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180, fact = (n) => (n < 2 ? 1 : n * fact(n - 1));
@@ -166,7 +167,7 @@ function curve(host, P, get, set) {
     for (const b of row.children) b.setAttribute("aria-pressed", b.dataset.k === key);
     row.hidden = keys.length < 2;
     const W = Math.round(svg.clientWidth); if (!W) return;
-    const H = 170, [, , lo, hi, step, , unit = ""] = P.params.find((q) => q[0] === key), p = get(), whole = step >= 1 && hi - lo <= 12, f = (v) => P.graph[1]({ ...p, [key]: v });
+    const H = 170, [, , lo, hi, step, , unit = ""] = P.params.find((q) => q[0] === key), p = get(), whole = step >= 1 && (hi - lo <= 12 || P.whole), f = (v) => P.graph[1]({ ...p, [key]: v });
     const xs = whole ? Array.from({ length: hi - lo + 1 }, (_, i) => lo + i) : Array.from({ length: 221 }, (_, i) => lo + ((hi - lo) * i) / 220), ys = xs.map(f), here = f(p[key]);
     const ok = ys.filter(Number.isFinite).sort((a, b) => a - b); let a = ok[Math.floor(ok.length * (whole ? 0 : 0.02))] ?? 0, b = ok[Math.min(ok.length - 1, Math.floor(ok.length * (whole ? 1 : 0.96)))] ?? 1;
     if (Number.isFinite(here)) { a = Math.min(a, here); b = Math.max(b, here); }
@@ -178,7 +179,7 @@ function curve(host, P, get, set) {
     ys.forEach((y, i) => { const jump = i && Math.abs(y - ys[i - 1]) > (b - a) * 0.45; if (!Number.isFinite(y) || y > b + 40 * pad || y < a - 40 * pad) { pen = false; return; } d += `${pen && !(jump && !whole) ? "L" : "M"}${X(xs[i]).toFixed(1)} ${Math.max(-20, Math.min(H + 20, Y(y))).toFixed(1)}`; pen = true; });
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
     svg.innerHTML = `<path class="gr" d="M48 ${Y(a + pad)}H${W - 16}M48 ${Y(b - pad)}H${W - 16}"/>${a < 0 && b > 0 ? `<path class="ax" d="M48 ${Y(0)}H${W - 16}"/>` : ""}<text x="42" y="${Y(a + pad) + 5}" text-anchor="end">${mark(a + pad)}</text><text x="42" y="${Y(b - pad) + 5}" text-anchor="end">${mark(b - pad)}</text><text x="48" y="${H - 8}">${minus(String(lo))}${unit}</text><text x="${W - 16}" y="${H - 8}" text-anchor="end">${hi}${unit}</text>` +
-      (whole ? xs.map((x, i) => `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="4" class="fb"/>`).join("") : "") + `<path class="bl" d="${d}"${whole ? ' opacity=".35"' : ""}/><path class="r th da" d="M${X(p[key])} 8V${H - 26}"/>` + (Number.isFinite(here) ? `<circle cx="${X(p[key])}" cy="${Y(here)}" r="7" class="fr"/>` : "") + `<text class="b" x="${X(p[key])}" y="${H - 8}" text-anchor="middle" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:6px">${minus(String(+p[key].toFixed(2)))}${unit}</text>`;
+      (whole ? xs.map((x, i) => `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="${hi - lo > 12 ? 2 : 4}" class="fb"/>`).join("") : "") + `<path class="bl" d="${d}"${whole ? ' opacity=".35"' : ""}/><path class="r th da" d="M${X(p[key])} 8V${H - 26}"/>` + (Number.isFinite(here) ? `<circle cx="${X(p[key])}" cy="${Y(here)}" r="7" class="fr"/>` : "") + `<text class="b" x="${X(p[key])}" y="${H - 8}" text-anchor="middle" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:6px">${minus(String(+p[key].toFixed(2)))}${unit}</text>`;
   }
   let on = false;
   const move = (e) => { const r = svg.getBoundingClientRect(), v = box.lo + ((e.clientX - r.left - 48) / (box.W - 64)) * (box.hi - box.lo); set(key, Math.min(box.hi, Math.max(box.lo, Math.round(v / box.step) * box.step))); };
@@ -190,7 +191,7 @@ function curve(host, P, get, set) {
 }
 
 export function problems() {
-  for (const P of LIST()) {
+  for (const P of [...LIST(), ...MORE()]) {
     const quiz = document.querySelector(`#${P.id} .quiz`), wrapBox = document.createElement("div"), host = document.createElement("div");
     wrapBox.className = "prob"; host.className = "fig"; host.id = "q-" + P.id; wrapBox.append(host); quiz.before(wrapBox);
     const L = lab(host), get = {}, ask = document.createElement("div"), form = document.createElement("form"), told = document.createElement("p"), graph = document.createElement("div");
@@ -202,7 +203,7 @@ export function problems() {
     const paint = () => {
       if (!ready) return;
       const p = now(), a = P.answer(p), on = !!S[sk], shown = (i) => (!on ? "?" : Number.isFinite(a[i]) ? f3(a[i]) + (P.fields[i][1] === "°" ? "°" : P.fields[i][1] ? " " + P.fields[i][1] : "") : tx("undefined"));
-      ask.innerHTML = `<h3>${tx("Problem")}</h3><p>${tex(P.ask(p))}</p>`;
+      ask.innerHTML = `<h3>${tx("Problem")}</h3>${P.ref ? `<p class="src">${tx(P.ref)}</p>` : ""}<p>${tex(P.ask(p))}</p>`;
       if (P.paint) spot.innerHTML = P.paint(p); else pl.draw();
       L.show(P.fields.map(([label], i) => [label, shown(i)]), "", on ? P.steps(p, a).map(minus) : []);
       form.hidden = on; graph.hidden = !on; again.hidden = !on; if (on) cur();
@@ -220,7 +221,7 @@ export function problems() {
       const a = P.answer(now()), g = boxes.map((b) => (b.value.trim() === "" ? NaN : +b.value));
       if (g.some(Number.isNaN)) { told.textContent = tx("Type a number in each box first."); return; }
       if (a.some((v) => !Number.isFinite(v))) { told.textContent = tx("There is no answer with these numbers. Show the working to see why."); return; }
-      const off = g.map((v, i) => { const mod = P.fields[i][2], d = mod ? wrap(v - a[i]) : v - a[i]; return Math.abs(d) <= Math.max(P.tol ?? 0, mod ? 1 : 0.012, Math.abs(a[i]) * 0.01) ? 0 : d; });
+      const off = g.map((v, i) => { const mod = P.fields[i][2], d = mod ? wrap(v - a[i]) : v - a[i]; return Math.abs(d) <= Math.max(P.tol ?? 0, mod ? 1 : P.strict ? 0 : 0.012, Math.abs(a[i]) * 0.01) ? 0 : d; });
       if (off.every((d) => !d)) { told.innerHTML = `<span class="good">${tx("Correct. Now drag along the graph and see how the answer moves.")}</span>`; SOLVED.set[P.id] = 1; SOLVED.save(); guess = null; reveal(); return; }
       guess = g;
       told.innerHTML = `<span class="miss">${off.map((d, i) => (d ? (d > 0 ? tx`${P.fields[i][0]}: too high.` : tx`${P.fields[i][0]}: too low.`) : tx`${P.fields[i][0]}: right.`)).join(" ")}</span>`;

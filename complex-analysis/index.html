@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Complex analysis interactive lesson</title>
-<meta name="claude:search" content="An interactive course on the core of complex analysis, drawing on textbooks by Stein and Shakarchi and by Zill and Shanahan. Learners type or drag numbers in fifteen lessons and see each cause and its effect with the working, from complex numbers and holomorphic functions to Cauchy's theorem, residues, the argument principle, the logarithm, conformal maps, heat, fluid flow and AC circuits. Each lesson has a problem whose numbers can be changed, with a graph of how the answer responds. Three isometric machines carry the big ideas: a bed of coloured pins, a clamp-meter bench and a spiral stair. Each lesson ends with check questions. In English, Spanish, Portuguese and Tagalog. Yellow and blue page.">
+<meta name="claude:search" content="An interactive course on the core of complex analysis, drawing on textbooks by Stein and Shakarchi and by Zill and Shanahan. Learners type or drag numbers in 33 lessons that cover every chapter of both books, and see each cause and its effect with the working, from complex numbers and holomorphic functions to Cauchy's theorem, residues, the argument principle, the logarithm, conformal maps, Fourier and Laplace transforms, gamma, zeta and the prime number theorem, elliptic and theta functions, heat, fluid flow and AC circuits. Each lesson has a problem whose numbers can be changed, with a graph of how the answer responds. Three isometric machines carry the big ideas: a bed of coloured pins, a clamp-meter bench and a spiral stair. Each lesson ends with check questions. In English, Spanish, Portuguese and Tagalog. Yellow and blue page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=STIX+Two+Text:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -64,6 +64,11 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 .dots circle{fill:var(--red)}.quiz h3{grid-column:1/-1;margin:0}
 </style>
 
+<style>.chain{list-style:none;margin:22px 0 0;padding:0}.chain li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 36px;padding:14px 0;border-top:1px solid var(--rule)}.chain b{font:600 21px/1.2 "STIX Two Text",Georgia,serif}.chain a{text-decoration-thickness:1px;text-underline-offset:3px}@media(max-width:700px){.chain li{grid-template-columns:minmax(0,1fr)}}.score{font:700 44px/1 "STIX Two Text",Georgia,serif;margin:0 0 6px}.next{margin-top:56px}.cov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px;margin-top:26px}.cov .chain{margin-top:8px}.cov .chain li{padding:10px 0}.cov .chain b{font-size:18px}.go{display:flex;flex-wrap:wrap;gap:2px 16px}.go a{padding:3px 0}@media(max-width:900px){.cov{grid-template-columns:minmax(0,1fr)}}.tbs{display:grid;gap:4px;padding:14px;background:var(--card);border-radius:3px}.tbs .tb{margin:0;grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}.ask .src{font:400 15px "Source Sans 3",sans-serif;color:var(--soft);margin:0 0 6px}</style>
+<section id="chapters"><div class="in"><h2>Every chapter, and where it is</h2>
+<p>The lessons run in the order the ideas depend on each other, so chapters of the two books are mixed. Start anywhere.</p>
+<div class="cov"><div><h3>Stein and Shakarchi</h3><ol class="chain"><li><b data-tx>1. Preliminaries to complex analysis</b><span class="go"><a href="#numbers" data-n="numbers"></a> <a href="#derivative" data-n="derivative"></a> <a href="#series" data-n="series"></a> <a href="#paths" data-n="paths"></a></span></li><li><b data-tx>2. Cauchy’s theorem</b><span class="go"><a href="#cauchy" data-n="cauchy"></a> <a href="#formula" data-n="formula"></a> <a href="#trigint" data-n="trigint"></a></span></li><li><b data-tx>3. Meromorphic functions and the logarithm</b><span class="go"><a href="#singularities" data-n="singularities"></a> <a href="#residues" data-n="residues"></a> <a href="#argument" data-n="argument"></a> <a href="#logarithm" data-n="logarithm"></a> <a href="#harmonic" data-n="harmonic"></a></span></li><li><b data-tx>4. The Fourier transform</b><span class="go"><a href="#fourier" data-n="fourier"></a></span></li><li><b data-tx>5. Entire functions</b><span class="go"><a href="#entire" data-n="entire"></a></span></li><li><b data-tx>6. The gamma and zeta functions</b><span class="go"><a href="#gamma" data-n="gamma"></a> <a href="#zeta" data-n="zeta"></a></span></li><li><b data-tx>7. The prime number theorem</b><span class="go"><a href="#zeta" data-n="zeta"></a> <a href="#primes" data-n="primes"></a></span></li><li><b data-tx>8. Conformal mappings</b><span class="go"><a href="#maps" data-n="maps"></a> <a href="#mobius" data-n="mobius"></a> <a href="#polygons" data-n="polygons"></a></span></li><li><b data-tx>9. Elliptic functions</b><span class="go"><a href="#elliptic" data-n="elliptic"></a></span></li><li><b data-tx>10. Theta functions</b><span class="go"><a href="#theta" data-n="theta"></a></span></li><li><b data-tx>A. Asymptotics</b><span class="go"><a href="#asymptotics" data-n="asymptotics"></a></span></li><li><b data-tx>B. Simple connectivity</b><span class="go"><a href="#winding" data-n="winding"></a></span></li></ol></div>
+<div><h3>Zill and Shanahan</h3><ol class="chain"><li><b data-tx>1. Complex numbers and the complex plane</b><span class="go"><a href="#numbers" data-n="numbers"></a> <a href="#roots" data-n="roots"></a> <a href="#circuit" data-n="circuit"></a></span></li><li><b data-tx>2. Complex functions and mappings</b><span class="go"><a href="#mapping" data-n="mapping"></a> <a href="#limits" data-n="limits"></a> <a href="#maps" data-n="maps"></a> <a href="#mobius" data-n="mobius"></a></span></li><li><b data-tx>3. Analytic functions</b><span class="go"><a href="#derivative" data-n="derivative"></a> <a href="#harmonic" data-n="harmonic"></a></span></li><li><b data-tx>4. Elementary functions</b><span class="go"><a href="#logarithm" data-n="logarithm"></a> <a href="#powers" data-n="powers"></a> <a href="#trig" data-n="trig"></a></span></li><li><b data-tx>5. Integration in the complex plane</b><span class="go"><a href="#paths" data-n="paths"></a> <a href="#cauchy" data-n="cauchy"></a> <a href="#formula" data-n="formula"></a> <a href="#flow" data-n="flow"></a></span></li><li><b data-tx>6. Series and residues</b><span class="go"><a href="#series" data-n="series"></a> <a href="#singularities" data-n="singularities"></a> <a href="#residues" data-n="residues"></a> <a href="#trigint" data-n="trigint"></a> <a href="#argument" data-n="argument"></a> <a href="#laplace" data-n="laplace"></a></span></li><li><b data-tx>7. Conformal mappings</b><span class="go"><a href="#maps" data-n="maps"></a> <a href="#mobius" data-n="mobius"></a> <a href="#polygons" data-n="polygons"></a> <a href="#heat" data-n="heat"></a> <a href="#flow" data-n="flow"></a></span></li></ol></div></div></div></section>
 <section class="lesson" id="numbers"><div class="in"><header><h2>Multiplying means turning and stretching</h2><p class="ref">Chapter 1, section 1, pages 1–5</p></header>
 <div class="two"><div>
 <p>A complex number $z = x + iy$ is a point in the plane. It also has a length $|z|$ and an angle $\theta = \arg z$, so</p>
@@ -82,6 +87,16 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>The roots of 1 are the <b>roots of unity</b>. Three of them, 120° apart, are the phasors of a balanced three-phase supply, which is why those sum to zero.</p>
 </div><div class="fig" id="f-roots"></div></div><div class="quiz"></div></div></section>
 
+<section class="lesson" id="mapping"><div class="in"><header><h2>A linear map turns, stretches and shifts</h2><p class="ref">Zill and Shanahan, sections 2.2–2.5, pages 58–107</p></header>
+<div class="two"><div>
+<p>A complex function takes a point of one plane to a point of another. You can’t draw its graph, so draw a shape and the image of that shape.</p><p>The simplest maps are linear, with $a\neq0$:</p><div class="eq">$f(z)=az+b$</div><p>Multiplying by $a$ turns the plane by $\arg a$ and stretches it by $|a|$. Adding $b$ shifts it. The order matters: shifting first gives $a(z+b)=az+ab$.</p><p>Unless $a=1$, one point stays where it is, $z=b/(1-a)$. The whole map is a turn and a stretch about that point. Every holomorphic map looks like this close up, with $f'(z)$ in the place of $a$.</p>
+</div><div class="fig" id="f-mapping"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="limits"><div class="in"><header><h2>A limit must be the same from every direction</h2><p class="ref">Zill and Shanahan, section 2.6, pages 110–131</p></header>
+<div class="two"><div>
+<p>On the real line there are two ways to approach a point. In the plane there are infinitely many. We write</p><div class="eq">$\lim_{z\to z_0}f(z)=L$</div><p>only if $f(z)$ comes close to the same $L$ however $z$ approaches $z_0$.</p><p>So two directions that disagree are enough to show that there is no limit. Here $z/\bar z=e^{2i\theta}$ depends on the angle and not on the distance, so it has no limit at 0.</p><p>A function is <b>continuous</b> at $z_0$ if the limit exists and equals $f(z_0)$. The derivative in the next lesson is a limit of this kind, which is why it asks so much of $f$.</p>
+</div><div class="fig" id="f-limits"></div></div><div class="quiz"></div></div></section>
+
 <section class="lesson" id="derivative"><div class="in"><header><h2>The derivative must agree from every direction</h2><p class="ref">Chapter 1, section 2.2, pages 8–13</p></header>
 <div class="two"><div>
 <p>A function $f$ is <b>holomorphic</b> at $z$ if this limit exists:</p>
@@ -91,6 +106,11 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <div class="eq">$\dfrac{\partial u}{\partial x}=\dfrac{\partial v}{\partial y},\qquad \dfrac{\partial u}{\partial y}=-\dfrac{\partial v}{\partial x}$</div>
 <p>If $u$ and $v$ are continuously differentiable and satisfy these, $f$ is holomorphic (Theorem 2.4). Near a point, such an $f$ acts like multiplication by $f'(z)$: a turn and a stretch.</p>
 </div><div class="fig" id="f-derivative"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="harmonic"><div class="in"><header><h2>Real and imaginary parts cross at right angles</h2><p class="ref">Zill and Shanahan, sections 3.3–3.4, pages 159–171, and Chapter 3, section 7, pages 101–103</p></header>
+<div class="two"><div>
+<p>Write $f=u+iv$ with $f$ holomorphic. Differentiate the Cauchy–Riemann equations once more and both parts satisfy <b>Laplace’s equation</b>:</p><div class="eq">$u_{xx}+u_{yy}=0,\qquad v_{xx}+v_{yy}=0$</div><p>Such functions are called <b>harmonic</b>. Steady temperature, electric potential and ideal flow all obey this equation.</p><p>The curves $u=\text{const}$ and $v=\text{const}$ cross at right angles wherever $f'(z)\neq0$. If $u$ is a potential, the curves of $v$ are the field lines.</p><p>Given $u$ on a region without holes, you can find its partner $v$ by integrating the Cauchy–Riemann equations. It is fixed up to a constant.</p>
+</div><div class="fig" id="f-harmonic"></div></div><div class="quiz"></div></div></section>
 
 <section class="lesson" id="series"><div class="in"><header><h2>A power series works out to the nearest bad point</h2><p class="ref">Chapter 1, section 2.3, pages 14–18, and Chapter 2, Theorem 4.4, page 49</p></header>
 <div class="two"><div>
@@ -120,6 +140,11 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>From there a holomorphic function in a disc has a primitive, which gives the theorem for every closed curve in the disc.</p>
 </div><div class="fig" id="f-cauchy"></div></div><div class="quiz"></div></div></section>
 
+<section class="lesson" id="winding"><div class="in"><header><h2>Holes are what stop a curve from shrinking</h2><p class="ref">Appendix B, pages 344–361</p></header>
+<div class="two"><div>
+<p>Cauchy’s theorem was proved for a disc. Which other regions will do? Count how often a closed curve goes round a point:</p><div class="eq">$W_\gamma(z_0)=\dfrac1{2\pi i}\oint_\gamma\dfrac{dz}{z-z_0}$</div><p>This <b>winding number</b> is always a whole number. It stays constant while $z_0$ moves, until $z_0$ crosses the curve.</p><p>For a bounded region, these say the same thing: every closed curve can be shrunk to a point, the outside is in one piece, and no curve in the region winds round a point outside it. Such a region is <b>simply connected</b>, and Cauchy’s theorem holds in it.</p><p>The Jordan curve theorem adds that a simple closed curve has exactly one inside and one outside. The inside has winding number $\pm1$.</p>
+</div><div class="fig" id="f-winding"></div></div><div class="quiz"></div></div></section>
+
 <section class="lesson" id="formula"><div class="in"><header><h2>The edge of a disc knows everything inside</h2><p class="ref">Chapter 2, section 4, pages 45–53</p></header>
 <div class="two"><div>
 <p>Cauchy’s integral formula recovers $f$ at any inside point from its values on the circle $C$ alone:</p>
@@ -134,6 +159,9 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <div><h3>Every polynomial has a root</h3><p>If a non-constant $P$ had none, $1/P$ would be bounded and holomorphic everywhere, so constant. (Page 50)</p></div>
 <div><h3>Identity theorem</h3><p>Two holomorphic functions on a region that agree on a sequence of distinct points with a limit in the region agree everywhere. That makes analytic continuation unique. (Page 52)</p></div>
 <div><h3>Maximum modulus</h3><p>A non-constant holomorphic $|f|$ has no interior maximum. On the pin bed, peaks away from the edge sit only on singular points. (Chapter 3, page 92)</p></div>
+<div><h3>Morera and limits</h3><p>If $f$ is continuous and integrates to 0 round every triangle, it is holomorphic. So a uniform limit of holomorphic functions is holomorphic too. (Page 53)</p></div>
+<div><h3>Schwarz reflection</h3><p>If $f$ is real on a stretch of the real axis, $f(\bar z)=\overline{f(z)}$ extends it across that stretch. (Page 60)</p></div>
+<div><h3>Runge’s theorem</h3><p>A function holomorphic near a closed bounded set can be approximated there by rational functions, and by polynomials if the outside is in one piece. (Page 61)</p></div>
 </div><div class="quiz"></div></div></section>
 
 <section class="lesson" id="singularities"><div class="in"><header><h2>An isolated bad point behaves in one of three ways</h2><p class="ref">Chapter 3, sections 1 and 3, pages 72–88</p></header>
@@ -159,6 +187,16 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <div class="eq">$\int_{-\infty}^{\infty}\dfrac{dx}{1+x^2}=2\pi i\cdot\operatorname{res}_{i}\dfrac{1}{1+z^2}=2\pi i\cdot\dfrac{1}{2i}=\pi$</div></div>
 <div class="fig" id="f-semicircle"></div></div><div class="quiz"></div></div></section>
 
+<section class="lesson" id="trigint"><div class="in"><header><h2>Turn a real integral into a loop</h2><p class="ref">Zill and Shanahan, section 6.6, pages 352–373, and Chapter 2, section 3, pages 41–45</p></header>
+<div class="two"><div>
+<p>An integral of sines and cosines over a full turn is a loop integral in disguise. Put $z=e^{i\theta}$:</p><div class="eq">$\cos\theta=\tfrac12\Bigl(z+\dfrac1z\Bigr),\qquad d\theta=\dfrac{dz}{iz}$</div><p>The circle encloses some of the poles, and their residues give the answer exactly.</p><p>Other shapes handle other integrals. A large half-circle closes the real line, as in the residue lesson. A path round a branch cut handles $\int_0^\infty x^{\alpha-1}/(x+1)\,dx=\pi/\sin\pi\alpha$. An indented path steps round a pole on the line itself.</p><p>Sums work too. The function $\pi\cot\pi z$ has a pole with residue 1 at every whole number, so a sum of $f(n)$ becomes minus the residues at the poles of $f$.</p>
+</div><div class="fig" id="f-trigint"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="laplace"><div class="in"><header><h2>The poles of a transform are the signal</h2><p class="ref">Zill and Shanahan, section 6.7, pages 374–385</p></header>
+<div class="two"><div>
+<p>The Laplace transform turns a differential equation in time into algebra in $s$. To come back, integrate up a vertical line to the right of every pole:</p><div class="eq">$f(t)=\dfrac1{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}e^{st}F(s)\,ds=\sum\operatorname{Res}\,e^{st}F(s)$</div><p>Closing the line to the left picks up every pole. Each simple pole at $s_1$ contributes a multiple of $e^{s_1t}$.</p><p>So you can read the signal off the picture. The real part of the pole is the rate of growth or decay, and the imaginary part is the frequency. A system whose poles all lie to the left of the imaginary axis is stable.</p>
+</div><div class="fig" id="f-laplace"></div></div><div class="quiz"></div></div></section>
+
 <section class="lesson" id="argument"><div class="in"><header><h2>Count zeros by counting turns</h2><p class="ref">Chapter 3, section 4, pages 89–92</p></header>
 <div class="two"><div>
 <p>Walk $z$ once round a loop and watch $f(z)$. The number of times it winds round 0 tells you what the loop encloses:</p>
@@ -176,6 +214,41 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>To get a single-valued function you need a region where no path circles 0, meaning a <b>simply connected</b> region that leaves out 0. There, a holomorphic branch of the log exists (Theorem 6.1). The <b>principal branch</b> cuts along the negative real axis and keeps $-\pi<\theta<\pi$.</p>
 </div><div class="fig" id="f-stair"></div></div><div class="quiz"></div></div></section>
 
+<section class="lesson" id="powers"><div class="in"><header><h2>A complex power can have infinitely many values</h2><p class="ref">Zill and Shanahan, section 4.2, pages 194–199</p></header>
+<div class="two"><div>
+<p>Powers are defined through the logarithm, so they inherit its many values:</p><div class="eq">$z^\alpha=e^{\alpha\log z},\qquad \log z=\ln|z|+i(\theta+2\pi n)$</div><p>Each step up the spiral stair multiplies the value by $e^{2\pi i\alpha}$. Three things can happen.</p><p>If $\alpha$ is a whole number, the factor is 1 and there is one value. If $\alpha=p/q$ in lowest terms, there are $q$ values, the familiar roots. For any other $\alpha$ there are infinitely many.</p><p>The <b>principal value</b> uses the angle between $-\pi$ and $\pi$. Familiar rules can fail for it: $(z_1z_2)^\alpha$ need not equal $z_1^\alpha z_2^\alpha$.</p>
+</div><div class="fig" id="f-powers"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="trig"><div class="in"><header><h2>Off the real line, sine is unbounded</h2><p class="ref">Zill and Shanahan, sections 4.3–4.4, pages 200–221</p></header>
+<div class="two"><div>
+<p>The exponential function defines the sine and cosine for every complex number:</p><div class="eq">$\sin z=\dfrac{e^{iz}-e^{-iz}}{2i},\qquad \cos z=\dfrac{e^{iz}+e^{-iz}}{2}$</div><p>The usual identities survive, and so does the period $2\pi$. The bound $|\sin x|\le1$ does not. On the imaginary axis the sine turns into a hyperbolic sine, $\sin(iy)=i\sinh y$.</p><p>Horizontal lines map to ellipses and vertical lines to hyperbolas. They all share the focal points $\pm1$, and they cross at right angles.</p><p>So $\sin z=2$ has solutions. Solving for $e^{iz}$ gives the inverse as a logarithm:</p><div class="eq">$\sin^{-1}z=-i\log\bigl(iz+\sqrt{1-z^2}\bigr)$</div>
+</div><div class="fig" id="f-trig"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="fourier"><div class="in"><header><h2>Shift the line and the transform shrinks</h2><p class="ref">Chapter 4, sections 1–3, pages 113–127</p></header>
+<div class="two"><div>
+<p>The Fourier transform is an integral along the real line:</p><div class="eq">$\hat f(\xi)=\int_{-\infty}^{\infty}f(x)\,e^{-2\pi ix\xi}\,dx$</div><p>If $f$ is holomorphic in a strip and decays at both ends, you may slide the line down by $b$. For $\xi>0$ the exponential shrinks by $e^{-2\pi b\xi}$, so</p><div class="eq">$|\hat f(\xi)|\le B\,e^{-2\pi b|\xi|}$</div><p>The first pole you meet sets the limit. A wide strip means fast decay, and the reverse holds too (Theorem 3.1).</p><p>The inversion formula and <b>Poisson’s summation formula</b>, $\sum f(n)=\sum\hat f(n)$, follow from the same shift. The Paley–Wiener theorem is the extreme case: $\hat f$ vanishes outside $[-M,M]$ exactly when $f$ is entire and grows no faster than $e^{2\pi M|z|}$.</p>
+</div><div class="fig" id="f-fourier"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="entire"><div class="in"><header><h2>A function can be rebuilt from its zeros</h2><p class="ref">Chapter 5, pages 134–153</p></header>
+<div class="two"><div>
+<p>A polynomial is a product over its roots. Entire functions with infinitely many zeros can be factored too, for instance</p><div class="eq">$\sin\pi z=\pi z\prod_{n=1}^{\infty}\Bigl(1-\dfrac{z^2}{n^2}\Bigr)$</div><p><b>Jensen’s formula</b> ties zeros to size. If $f(0)\neq0$ and no zero lies on the circle of radius $R$, the average of $\ln|f|$ on it is</p><div class="eq">$\ln|f(0)|+\sum_{|z_k|\lt R}\ln\dfrac{R}{|z_k|}$</div><p>So a function with many zeros must grow fast.</p><p><b>Weierstrass</b> builds an entire function with any given zeros, as long as they run off to infinity. He multiplies each factor by an exponential that makes the product converge. <b>Hadamard</b> shows that a function of finite order is that product, times a power of $z$, times $e^{P(z)}$ with $P$ a polynomial.</p>
+</div><div class="fig" id="f-entire"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="gamma"><div class="in"><header><h2>The factorial, continued to the whole plane</h2><p class="ref">Chapter 6, section 1, pages 160–168</p></header>
+<div class="two"><div>
+<p>For $\operatorname{Re}s>0$ define</p><div class="eq">$\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}\,dt$</div><p>Integrating by parts gives $\Gamma(s+1)=s\,\Gamma(s)$, so $\Gamma(n+1)=n!$.</p><p>Read backwards, $\Gamma(s)=\Gamma(s+1)/s$ makes sense one strip further left. Repeat, and $\Gamma$ is defined everywhere except at $0,-1,-2,\dots$, where it has simple poles. This is <b>analytic continuation</b>, and by the identity theorem it is the only possible one.</p><p>The formula below shows its symmetry. It also shows that $\Gamma$ is never 0:</p><div class="eq">$\Gamma(s)\,\Gamma(1-s)=\dfrac{\pi}{\sin\pi s}$</div>
+</div><div class="fig" id="f-gamma"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="zeta"><div class="in"><header><h2>One sum that knows about every prime</h2><p class="ref">Chapter 6, section 2, pages 168–174, and Chapter 7, section 1, pages 182–188</p></header>
+<div class="two"><div>
+<p>For $\operatorname{Re}s>1$ the sum over whole numbers equals a product over primes, because every whole number factors in one way:</p><div class="eq">$\zeta(s)=\sum_{n=1}^\infty\dfrac1{n^s}=\prod_p\dfrac1{1-p^{-s}}$</div><p>Multiply by a gamma factor and the result is symmetric about the line $\operatorname{Re}s=\tfrac12$:</p><div class="eq">$\xi(s)=\pi^{-s/2}\,\Gamma(s/2)\,\zeta(s)=\xi(1-s)$</div><p>This continues $\zeta$ to the whole plane, with a single pole at $s=1$. It has zeros at $-2,-4,-6,\dots$, and all the others lie in the strip $0\le\operatorname{Re}s\le1$.</p><p>There are none on the edge $\operatorname{Re}s=1$ (Theorem 1.2). Every zero found so far in the strip sits exactly on the middle line. That they all do is the <b>Riemann hypothesis</b>.</p>
+</div><div class="fig" id="f-zeta"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="primes"><div class="in"><header><h2>The zeros of zeta place the primes</h2><p class="ref">Chapter 7, section 2, pages 188–197, and problem 2, page 204</p></header>
+<div class="two"><div>
+<p>Let $\pi(x)$ count the primes up to $x$. The <b>prime number theorem</b> says</p><div class="eq">$\pi(x)\sim\dfrac{x}{\ln x}$</div><p>It is easier to weigh the primes. Let $\psi(x)$ add $\ln p$ for every prime power $p^m\le x$. Then the theorem says $\psi(x)\sim x$.</p><p>The link to $\zeta$ is a residue calculation. Integrate $-\zeta'(s)/\zeta(s)$ against $x^s/s$ and shift the line left. The pole at $s=1$ gives $x$, and each zero $\rho$ gives a wave:</p><div class="eq">$\psi(x)=x-\sum_\rho\dfrac{x^\rho}{\rho}-\ln2\pi-\tfrac12\ln(1-x^{-2})$</div><p>No zeros on $\operatorname{Re}s=1$ means every wave is smaller than $x$. That is the heart of the proof.</p>
+</div><div class="fig" id="f-primes"></div></div><div class="quiz"></div></div></section>
+
 <section class="lesson" id="maps"><div class="in"><header><h2>Holomorphic maps keep angles</h2><p class="ref">Chapter 8, section 1, pages 206–212</p></header>
 <div class="two"><div>
 <p>Where $f'(z)\ne0$, a holomorphic function turns and scales every small arrow at $z$ by the same amount. So curves that cross at a right angle still do afterwards. A holomorphic bijection is called a <b>conformal map</b>, and its inverse is holomorphic too.</p>
@@ -185,6 +258,16 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>The Smith chart is a close relative: $(z-1)/(z+1)$ takes impedances with positive resistance to the unit disc.</p>
 <p>The <b>Riemann mapping theorem</b> (page 224) says that every simply connected region, other than the empty set and the whole plane, can be mapped conformally onto the disc.</p>
 </div><div class="fig" id="f-maps"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="mobius"><div class="in"><header><h2>The disc has its own geometry</h2><p class="ref">Chapter 8, section 2, pages 218–224, and Zill and Shanahan, sections 2.5 and 7.2, pages 100–107 and 399–409</p></header>
+<div class="two"><div>
+<p>A <b>linear fractional</b> map sends circles and lines to circles and lines:</p><div class="eq">$f(z)=\dfrac{az+b}{cz+d},\qquad ad-bc\neq0$</div><p>Three points and their images fix it completely. The map $1/z$ is the basic case: a circle through 0 opens out into a line.</p><p>The <b>Schwarz lemma</b> says that a holomorphic map of the unit disc into itself that fixes 0 can’t increase $|z|$. From this it follows that every holomorphic one-to-one map of the disc onto itself is</p><div class="eq">$f(z)=e^{i\theta}\,\dfrac{a-z}{1-\bar az},\qquad |a|<1$</div><p>These maps look as if they distort the disc, but they preserve the distance $\bigl|\frac{z-w}{1-\bar wz}\bigr|$. They are the rigid motions of a curved geometry.</p>
+</div><div class="fig" id="f-mobius"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="polygons"><div class="in"><header><h2>Any region without holes is a disc in disguise</h2><p class="ref">Chapter 8, sections 3–4, pages 224–248, and Zill and Shanahan, section 7.3, pages 410–419</p></header>
+<div class="two"><div>
+<p>The <b>Riemann mapping theorem</b>: every simply connected region, other than the whole plane, can be mapped to the unit disc by a holomorphic one-to-one map. The proof picks, among all one-to-one maps into the disc, the one that stretches most at a chosen point.</p><p>The theorem gives no formula. For polygons there is one, due to Schwarz and Christoffel. It starts from the upper half-plane:</p><div class="eq">$f(z)=c_1\int_0^z\dfrac{d\zeta}{(\zeta-A_1)^{\beta_1}\cdots(\zeta-A_n)^{\beta_n}}+c_2$</div><p>As $x$ runs along the real line, the direction of $f'$ is constant between the points $A_k$ and jumps by $\pi\beta_k$ at each one. So the line folds into straight edges with inside angles $\pi(1-\beta_k)$.</p><p>With four corners at right angles the integral is an <b>elliptic integral</b>. Its inverse function has two periods, which leads to elliptic functions.</p>
+</div><div class="fig" id="f-polygons"></div></div><div class="quiz"></div></div></section>
 
 <section class="lesson yellow" id="heat"><div class="in"><header><h2>Steady heat is a weighted average of the edge</h2><p class="ref">Zill and Shanahan, sections 3.3 and 7.4, pages 159–164 and 420–428</p></header>
 <div class="two"><div>
@@ -212,7 +295,21 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <p>They cancel at <b>resonance</b>, $\omega=1/\sqrt{LC}$. There $Z=R$, the current is at its greatest and the power factor is 1.</p>
 </div><div class="fig" id="f-circuit"></div></div><div class="quiz"></div></div></section>
 
-<style>.chain{list-style:none;margin:22px 0 0;padding:0}.chain li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 36px;padding:14px 0;border-top:1px solid var(--rule)}.chain b{font:600 21px/1.2 "STIX Two Text",Georgia,serif}.chain a{text-decoration-thickness:1px;text-underline-offset:3px}@media(max-width:700px){.chain li{grid-template-columns:minmax(0,1fr)}}.score{font:700 44px/1 "STIX Two Text",Georgia,serif;margin:0 0 6px}.next{margin-top:56px}</style>
+<section class="lesson" id="elliptic"><div class="in"><header><h2>A function with two periods tiles the plane</h2><p class="ref">Chapter 9, pages 261–278</p></header>
+<div class="two"><div>
+<p>The sine repeats in one direction. An <b>elliptic function</b> repeats in two, with periods 1 and $\tau$, so one parallelogram holds all its values. If it had no poles it would be bounded, and so constant.</p><p>The basic example is the Weierstrass function, with a double pole at every lattice point:</p><div class="eq">$\wp(z)=\dfrac1{z^2}+\sum_{\omega\neq0}\Bigl[\dfrac1{(z+\omega)^2}-\dfrac1{\omega^2}\Bigr]$</div><p>It satisfies a cubic equation, so the points $(\wp,\wp')$ trace an <b>elliptic curve</b>:</p><div class="eq">$(\wp')^2=4(\wp-e_1)(\wp-e_2)(\wp-e_3)$</div><p>Every elliptic function with these periods is a rational function of $\wp$ and $\wp'$. The coefficients of the cubic are <b>Eisenstein series</b>, sums of $1/\omega^4$ and $1/\omega^6$ over the lattice.</p>
+</div><div class="fig" id="f-elliptic"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="theta"><div class="in"><header><h2>Count sums of squares with a theta function</h2><p class="ref">Chapter 10, pages 283–309</p></header>
+<div class="two"><div>
+<p>Put every square in one series. With $q=e^{\pi i\tau}$,</p><div class="eq">$\theta(\tau)=\sum_{n=-\infty}^\infty q^{n^2}$</div><p>Square it, and the coefficient of $q^n$ counts the ways to write $n=a^2+b^2$. A fact about whole numbers becomes a fact about a holomorphic function.</p><p>Theta satisfies $\theta(-1/\tau)=\sqrt{\tau/i}\;\theta(\tau)$. Few functions have this symmetry, and that is enough to identify $\theta^2$ and $\theta^4$ with known series. Comparing coefficients gives</p><div class="eq">$r_2(n)=4\,\bigl(d_1(n)-d_3(n)\bigr)$</div><p>where $d_1$ and $d_3$ count the divisors of $n$ that leave 1 and 3 when divided by 4. For four squares, $r_4(n)$ is 8 times the sum of the divisors not divisible by 4. It is never 0, so every positive whole number is a sum of four squares.</p><p>Products work the same way. The series with coefficients $p(n)$, the number of partitions of $n$, equals $\prod 1/(1-x^k)$.</p>
+</div><div class="fig" id="f-theta"></div></div><div class="quiz"></div></div></section>
+
+<section class="lesson" id="asymptotics"><div class="in"><header><h2>For large n, one small piece of the integral decides</h2><p class="ref">Appendix A, pages 318–343</p></header>
+<div class="two"><div>
+<p>Many exact answers are integrals you can’t simplify. For large $s$ you can still say how big they are:</p><div class="eq">$\int e^{-s\Phi(x)}\,dx\approx e^{-s\Phi(x_0)}\sqrt{\dfrac{2\pi}{s\,\Phi''(x_0)}}$</div><p>Only the neighbourhood of the minimum $x_0$ of $\Phi$ matters, and there the integrand is close to a bell curve. This is <b>Laplace’s method</b>. Applied to the gamma integral it gives <b>Stirling’s formula</b>:</p><div class="eq">$n!\approx\sqrt{2\pi n}\,\Bigl(\dfrac ne\Bigr)^n$</div><p>If the integrand oscillates, first move the contour until the oscillation stops. This gives the behaviour of Bessel functions, which fade like $1/\sqrt s$, and of the Airy function.</p><p>Applied to the partition series, the same idea gives the size of $p(n)$.</p>
+</div><div class="fig" id="f-asymptotics"></div></div><div class="quiz"></div></div></section>
+
 <section class="blue" id="summary"><div class="in"><h2>One assumption, and everything it forces</h2>
 <p class="score" id="score"></p><p><b id="tasks"></b> <b id="solved"></b> <button type="button" id="reset">Clear my progress</button> <span id="wiped" role="status"></span></p>
 <ol class="chain">
@@ -224,14 +321,12 @@ input[type=number]{font:600 16px "Source Sans 3",sans-serif;width:5.4em;min-heig
 <li><b><a href="#argument">Zeros and poles can be counted</a></b><span>Use the residue formula on $f'/f$.</span></li>
 <li><b><a href="#maps">Regions can be reshaped</a></b><span>Angles survive, so problems move to the disc and back.</span></li>
 </ol>
-<h2 class="next">Where to go from here</h2>
-<p>These lessons cover chapters 1–3 of Stein and Shakarchi and the opening of chapter 8. The rest of that book builds on them:</p>
+<h2 class="next">What the later chapters do with it</h2>
 <ol class="chain">
-<li><b>4. The Fourier transform</b><span>Shift a contour up or down to see how fast a transform decays. Leads to Poisson summation and Paley–Wiener.</span></li>
-<li><b>5. Entire functions</b><span>Rebuild a function from its zeros: Jensen’s formula, infinite products, Hadamard’s factorisation.</span></li>
-<li><b>6–7. Gamma, zeta and the prime number theorem</b><span>Continue $\zeta(s)$ past $\operatorname{Re}(s)=1$. Its having no zeros on that line leads to the count of primes.</span></li>
-<li><b>8. Conformal mappings</b><span>The Schwarz lemma, the proof of the Riemann mapping theorem, and maps onto polygons.</span></li>
-<li><b>9–10. Elliptic and theta functions</b><span>Functions with two periods, and the number of ways to write an integer as two or four squares.</span></li>
+<li><b><a href="#fourier">Move the line of integration</a></b><span>Fourier and Laplace transforms, decay, and the poles that stop you.</span></li>
+<li><b><a href="#entire">Let the zeros decide</a></b><span>Products over zeros, then gamma and zeta.</span></li>
+<li><b><a href="#primes">Read whole numbers off a function</a></b><span>Primes from the zeros of zeta, sums of squares from theta.</span></li>
+<li><b><a href="#polygons">Change the shape of a problem</a></b><span>Riemann’s theorem, polygons, and functions with two periods.</span></li>
 </ol></div></section>
 </main>
 <footer><div class="in" id="foot" style="padding-top:22px;padding-bottom:22px;font-size:15px;color:var(--soft)"><p data-tx style="max-width:none">Page numbers refer to E. M. Stein and R. Shakarchi, Complex Analysis, Princeton University Press, 2003. Pages marked Zill and Shanahan refer to D. G. Zill and P. D. Shanahan, A First Course in Complex Analysis with Applications, Jones and Bartlett, 2003. Explanations, problems and figures are original to this lesson. Answers, tasks and problems are saved in this browser only. Isometric figures use the Anatomy kit (MIT licence, see iso-kit-license.txt).</p></div></footer>
