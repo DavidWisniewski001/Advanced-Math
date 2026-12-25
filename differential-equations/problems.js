@@ -47,5 +47,35 @@ const Problems = {
   order: { level: 'Advanced', name: 'Order of a numerical method', make() {
     const [nm, p] = of([["Euler's method", 1], ["Heun's method", 2], ['The classical Runge-Kutta method', 4]]), c = of([2, 4]);
     return { q: `${nm} has a small global error with step $h$. If you use $h/${c}$ instead, by about what factor does the error shrink?`, ask: 'Factor', ans: c ** p, how: `The method has order ${p}, so its global error is proportional to $h^{${p}}$. Dividing $h$ by ${c} divides the error by $${c}^{${p}}=${c ** p}$.` }; } },
+  terminal: { level: 'Beginner', name: 'Terminal speed', make() {
+    const m = of([20, 40, 60, 80, 100]), b = of([5, 10, 16, 20, 25]), v = m * 9.81 / b;
+    return { q: `A body of mass ${m} kg falls with drag force $${b}v$ newtons, where $v$ is in m/s. Use $g=9.81$. What speed does it approach?`, ask: 'Speed in m/s', ans: v, how: `Newton's law is $${m}v'=${m}\\cdot9.81-${b}v$. Set $v'=0$: $v=\\frac{${m}\\cdot9.81}{${b}}=${fx(v)}$ m/s.` }; } },
+  cauchy: { level: 'Intermediate', name: 'Cauchy-Euler exponents', make() {
+    const r1 = ri(1, 4), r2 = r1 - ri(1, 6), b = 1 - r1 - r2, c = r1 * r2;
+    return { q: `Substitute $y=x^r$ into $x^2y''${term(b, "xy'")}${term(c, 'y')}=0$. What is the larger value of $r$?`, ask: 'Larger $r$', ans: r1, how: `The powers cancel and leave $r(r-1)${term(b, 'r')}${c ? sg(c) : ''}=r^2${term(b - 1, 'r')}${c ? sg(c) : ''}=0$. The roots are $${r1}$ and $${r2}$.` }; } },
+  higher: { level: 'Intermediate', name: 'Higher-order equations', make() {
+    const a = ri(1, 3), b = ri(1, 4), t = of([.5, 1]), v = Math.exp(-a * t);
+    return { q: `The equation $(D+${a})(D^2+${b * b})\\,y=0$ is third order. Its solution with $y(0)=1$, $y'(0)=${-a}$, $y''(0)=${a * a}$ contains no sine or cosine. What is $y(${t})$?`, ask: `$y(${t})$, to three decimals`, ans: v, tol: .0016, how: `The roots are $${-a}$ and $\\pm${co(b)}i$, so $y=c_1e^{-${co(a)}t}+c_2\\cos(${co(b)}t)+c_3\\sin(${co(b)}t)$. The starting values are exactly those of $e^{-${co(a)}t}$, so $c_1=1$ and the others are zero. Then $y(${t})=${fx(v, 4)}$.` }; } },
+  annih: { level: 'Intermediate', name: 'Annihilators', make() {
+    const a = ri(1, 4), m = of([0, 1, 2]), r = m === 2 ? [a, a] : m === 1 ? [a, -a] : [-a, -a - 1], S = r[0] + r[1], ops = ['Ae^{AT}', 'Ate^{AT}', 'At^2e^{AT}'].map((s) => `$${s.replace('AT', co(a) + 't')}$`);
+    return { q: `Which trial solution fits $y''${term(-S, "y'")}${term(r[0] * r[1], 'y')}=e^{${co(a)}t}$?`, opts: ops, ans: m, how: `The force is annihilated by $D-${a}$. The left side has the roots $${r[0]}$ and $${r[1]}$, and the number of them equal to $${a}$ is $${m}$. Multiply $Ae^{${co(a)}t}$ by $t$ that many times.` }; } },
+  modes: { level: 'Intermediate', name: 'Coupled modes', make() {
+    const m = ri(1, 3), k = ri(2, 9), c = ri(1, 5), w = Math.sqrt((k + 2 * c) / m);
+    return { q: `Two equal carts of mass $${m}$ are held to the walls by springs of stiffness $${k}$ and joined by a spring of stiffness $${c}$. What is the higher natural frequency?`, ask: 'Frequency in rad/s', ans: w, how: `The matrix is $\\frac1{${m}}\\begin{pmatrix}${k + c}&${-c}\\\\${-c}&${k + c}\\end{pmatrix}$. Its eigenvalues are $${fx(k / m)}$ and $${fx((k + 2 * c) / m)}$. The larger one belongs to the carts moving in opposite directions, and $\\omega=\\sqrt{${fx((k + 2 * c) / m)}}=${fx(w, 3)}$.` }; } },
+  expm: { level: 'Intermediate', name: 'Matrix exponential', make() {
+    const l = -ri(1, 2), b = ri(1, 5), t = of([.5, 1]), v = b * t * Math.exp(l * t);
+    return { q: `Let $A=\\begin{pmatrix}${l}&${b}\\\\0&${l}\\end{pmatrix}$. What is the top right entry of $e^{At}$ at $t=${t}$?`, ask: 'Entry, to three decimals', ans: v, tol: .002, how: `Write $A=${l}I+N$ with $N=\\begin{pmatrix}0&${b}\\\\0&0\\end{pmatrix}$. Since $N^2=0$, $e^{At}=e^{${co(l)}t}(I+Nt)$. The top right entry is $${co(b)}t\\,e^{${co(l)}t}=${fx(v, 4)}$.` }; } },
+  bessel: { level: 'Advanced', name: 'Indicial equation', make() {
+    const r1 = of([1, 2, 3, .5, 1.5]), r2 = r1 - of([.5, 1, 1.5, 2]), p = 1 - r1 - r2, q = r1 * r2;
+    return { q: `Near $x=0$ an equation has $xP\\to${fx(p)}$ and $x^2Q\\to${fx(q)}$. What is the larger root of its indicial equation?`, ask: 'Larger root $r$', ans: r1, how: `The indicial equation is $r(r-1)${term(p, 'r')}${q ? sg(q) : ''}=0$, or $r^2${term(p - 1, 'r')}${q ? sg(q) : ''}=0$. Its roots are $${fx(r1)}$ and $${fx(r2)}$.` }; } },
+  eigen: { level: 'Advanced', name: 'Boundary eigenvalues', make() {
+    const L = of([1, 2, 3, 4]), n = ri(1, 3), free = Math.random() < .5, k = free ? n - .5 : n, v = (k * Math.PI / L) ** 2;
+    return { q: `For $y''+\\lambda y=0$ with $y(0)=0$ and $${free ? "y'" : 'y'}(${L})=0$, what is $\\lambda_{${n}}$?`, ask: `$\\lambda_{${n}}$, to two decimals`, ans: v, how: `$y=\\sin\\sqrt\\lambda\\,x$ fits the left end. The right end needs $\\sqrt\\lambda\\cdot${L}=${fx(k)}\\pi$. So $\\lambda_{${n}}=\\left(\\frac{${fx(k)}\\pi}{${L}}\\right)^2=${fx(v, 3)}$.` }; } },
+  picard: { level: 'Advanced', name: 'Picard iteration', make() {
+    const y0 = ri(1, 4), a = ri(1, 3), v = y0 * (1 + a + a * a / 2);
+    return { q: `Start Picard's method for $y'=${co(a)}y$, $y(0)=${y0}$ from the constant guess $${y0}$. What does the second improvement give at $x=1$?`, ask: 'Value at $x=1$', ans: v, how: `The first improvement is $${y0}+${co(a * y0)}x$. Put it back in the integral: $${y0}+${co(a * y0)}x+${fx(a * a * y0 / 2)}x^2$. At $x=1$ this is $${fx(v)}$.` }; } },
+  unique: { level: 'Advanced', name: 'Checking for uniqueness', make() {
+    const l = [["y'=y^2", 0], ["y'=\\sqrt[3]{y}", 1], ["y'=x\\sin y", 0], ["y'=\\sqrt{|y|}", 1], ["y'=e^{-y}", 0], ["y'=y^{4/5}", 1]], c = of(l);
+    return { q: `Does the theorem promise a unique solution of $${c[0]}$ with $y(0)=0$?`, opts: ['Yes, near the starting point', 'No, the condition fails there'], ans: c[1], how: c[1] ? `The slope $\\partial f/\\partial y$ is infinite at $y=0$, so the Lipschitz condition fails. Besides $y=0$, other solutions leave the axis.` : `Both $f$ and $\\partial f/\\partial y$ are continuous near the starting point, so exactly one solution passes through it.` }; } },
 };
 if (typeof module !== 'undefined') module.exports = { Problems };

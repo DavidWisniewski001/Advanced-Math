@@ -34,10 +34,10 @@ export const LESSONS = [
     folder: "differential-equations",
     name: { en: "Differential equations", es: "Ecuaciones diferenciales", pt: "Equações diferenciais", tl: "Differential equations" },
     about: {
-      en: "Twelve chapters, from slope fields and a mixing tank to springs, circuits, Laplace transforms, chaos and heat. Change a number and see what follows.",
-      es: "Doce capítulos, de los campos de pendientes y un tanque de mezcla a los resortes, los circuitos, la transformada de Laplace, el caos y el calor. Cambia un número y mira qué ocurre.",
-      pt: "Doze capítulos, dos campos de inclinações e um tanque de mistura às molas, aos circuitos, à transformada de Laplace, ao caos e ao calor. Mude um número e veja o que acontece.",
-      tl: "Labindalawang kabanata, mula sa mga slope field at tangkeng panghalo hanggang sa mga spring, circuit, Laplace transform, chaos at init. Magpalit ng numero at tingnan ang epekto.",
+      en: "Seventeen chapters, from slope fields and a mixing tank to springs, circuits, Laplace transforms, matrix methods, chaos and heat. Change a number and see what follows.",
+      es: "Diecisiete capítulos, de los campos de pendientes y un tanque de mezcla a los resortes, los circuitos, la transformada de Laplace, los métodos matriciales, el caos y el calor. Cambia un número y mira qué ocurre.",
+      pt: "Dezessete capítulos, dos campos de inclinações e um tanque de mistura às molas, aos circuitos, à transformada de Laplace, aos métodos matriciais, ao caos e ao calor. Mude um número e veja o que acontece.",
+      tl: "Labimpitong kabanata, mula sa mga slope field at tangkeng panghalo hanggang sa mga spring, circuit, Laplace transform, matrix method, chaos at init. Magpalit ng numero at tingnan ang epekto.",
     },
   },
 ];

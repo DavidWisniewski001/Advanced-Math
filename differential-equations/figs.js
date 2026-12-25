@@ -267,7 +267,9 @@ const Figs = (() => {
       for (let i = 0; i < 6; i++) q.push(S(K.slabOf({ x: x0 - 9 + (i % 2) * 0, y: -16 + i * 5.4, w: 18, d: 4, r: .6 }, 6, 34, P, 2, .3), { tone: 'hi' }));
       return q.join('');
     };
-    o.push(ice(X0 - 14));
+    const cap = (x0) => S(K.slabOf({ x: x0 - 13, y: -22, w: 26, d: 44, r: 2.6 }, 0, 44, P, 4, .8), { tone: 'mid', inner: L([12, 32].map((z) => K.sideSeam({ x: x0 - 13, y: -22, w: 26, d: 44, r: 2.6 }, z, P, 4)).join(''), { tone: 'faint' }) }) + D([[x0 - 8, -17], [x0 + 8, -17], [x0 - 8, 17], [x0 + 8, 17]].map(([x, y]) => at([x, y, 44])), { size: .8 });
+    const both = (x0) => `<g data-ends="cold">${ice(x0)}</g><g data-ends="ins" style="display:none">${cap(x0)}</g>`;
+    o.push(both(X0 - 14));
     const w = LEN / N;
     for (let i = 0; i < N; i++) o.push(`<g class="seg" data-i="${i}">${S(K.slabOf({ x: X0 + i * w, y: -10, w: w + .02, d: 20, r: .1 }, 18, 13, P, 1), { tone: 'mid' })}<path class="hot" d="${pathOf([[X0 + i * w, 10, 18], [X0 + (i + 1) * w, 10, 18], [X0 + (i + 1) * w, 10, 31], [X0 + i * w, 10, 31]], P, true)}"/><path class="hot" d="${pathOf([[X0 + i * w, 10, 31], [X0 + (i + 1) * w, 10, 31], [X0 + (i + 1) * w, -10, 31], [X0 + i * w, -10, 31]], P, true)}"/></g>`);
     for (let i = 0; i < N; i++) {
@@ -277,10 +279,10 @@ const Figs = (() => {
       const s = K.cylinder(x, 0, 2.7, 34, HMAX + 8, P, 18);
       o.push(`<path class="tube-glass" d="${s.outline}"/>`, S(K.cylinder(x, 0, 3.4, 34 + HMAX + 8, 2.4, P, 18), { tone: 'mid' }));
     }
-    o.push(ice(X0 + LEN + 14));
-    host.innerHTML = K.figureSvg({ width: 760, height: 520, label: tr('A metal bar held between two cold finned blocks. Twenty-five glass thermometers stand along it, and the height of the column in each one is the temperature of the bar at that place.'), body: o.join('') });
+    o.push(both(X0 + LEN + 14));
+    host.innerHTML = K.figureSvg({ width: 760, height: 520, label: tr('A metal bar held between two end blocks. Twenty-five glass thermometers stand along it, and the height of the column in each one is the temperature of the bar at that place.'), body: o.join('') });
     const tubes = [...host.querySelectorAll('[data-tube]')], hot = [...host.querySelectorAll('.seg')];
-    return { N, set(u) { // u: function of x in 0..1, returns 0..1
+    return { N, ends(ins) { for (const g of host.querySelectorAll('[data-ends]')) g.style.display = (g.dataset.ends === 'ins') === ins ? '' : 'none'; }, set(u) { // u: function of x in 0..1, returns 0..1
       for (let i = 0; i < N; i++) {
         const v = Math.max(0, Math.min(1.08, u((i + .5) / N))), x = X0 + (i + .5) * w;
         tubes[i].innerHTML = `<g class="merc">${S(K.cylinder(x, 0, 2.7, 34, Math.max(.4, v * HMAX), P, 18), { tone: 'hi' })}</g>`;
@@ -288,6 +290,37 @@ const Figs = (() => {
       }
     } };
   }
-  return { rig, tank, bar };
+  /* ---------- 4. Two carts joined by springs: M x'' + K x = 0 ---------- */
+  function carts(host) {
+    const PL = { x: -196, y: -48, w: 392, d: 96, r: 9 }, REST = [-60, 60], U = 24, ZS = 24, W = 174;
+    const P = K.fitProjection([...K.boxCorners(PL, -16, 0), [-W, 0, 62], [W, 0, 62], [60, 0, 66]], 760, 470, { pad: 18, azimuth: 62 });
+    const at = (p) => K.iso(p, P), o = [base(PL, P)], a = K.towardViewer(P);
+    for (const y of [-20, 14]) { const r = { x: -160, y, w: 320, d: 6, r: 1 }; o.push(S(K.slabOf(r, 0, 5, P, 2, .5), { tone: 'mid', inner: L(K.sideSeam(r, 1.6, P, 2), { tone: 'faint' }) })); }
+    let tm = '', tj = ''; for (let i = -30; i <= 30; i++) { const x = i * 4.8, d = pathOf([[x, 20, 5], [x, i % 5 ? 18.4 : 16.6, 5]], P); if (i % 5) tm += d; else tj += d; } o.push(L(tm, { tone: 'lo' }), L(tj, { tone: 'mid' }));
+    const wall = (x0) => { const f = { x: x0 - 13, y: -32, w: 26, d: 64, r: 3 }, b = { x: x0 - 6, y: -24, w: 12, d: 48, r: 2 }, q = [S(K.slabOf(f, 0, 6, P, 4, .6), { tone: 'mid' })]; for (const [x, y] of K.corners(f, 5).sort(near(P))) q.push(bolt(x, y, 6, 1.8, P)); q.push(S(K.slabOf(b, 6, 46, P, 4, .6), { tone: 'mid', inner: L(K.sideSeam(b, 12, P, 4) + K.sideSeam(b, 46, P, 4), { tone: 'faint' }) })); return q.join(''); };
+    o.push(wall(-W), '<g data-part="live"></g>', wall(W));
+    host.innerHTML = K.figureSvg({ width: 760, height: 470, label: tr('Two carts on rails between two walls. A spring joins each cart to its wall and a third spring joins the carts to each other. Weights stacked on each cart set its mass.'), body: o.join('') });
+    const live = el(host, 'live');
+    const circ = (x, y, z, r) => Array.from({ length: 36 }, (_, i) => [x + r * Math.cos(i * Math.PI / 18), y, z + r * Math.sin(i * Math.PI / 18)]);
+    const wheel = (x, y) => { const r = 5.5, z = 10.5; return `<path class="wheel-side" d="${hullPath([...circ(x, y - 3, z, r), ...circ(x, y, z, r)].map(at))}"/><path class="wheel-face" d="${pathOf(circ(x, y, z, r), P, true)}"/>` + L(pathOf(circ(x, y, z, 2), P, true), { tone: 'mid' }) + D([at([x, y, z])], { size: .7 }); };
+    function cart(x, n) {
+      const q = [], b = { x: x - 25, y: -25, w: 50, d: 46, r: 3 };
+      for (const dx of [-14, 14]) q.push(wheel(x + dx, -15));
+      q.push(S(K.slabOf(b, 13, 17, P, 4, .8), { tone: 'hi', inner: L(K.sideSeam(b, 16, P, 4) + K.sideSeam(b, 27, P, 4), { tone: 'faint' }) }), L(K.planOutline(K.insetPlan(b, 3), 30, P), { tone: 'faint' }), D(K.corners(b, 5.5).map(([u, v]) => at([u, v, 30])), { size: .8 }));
+      for (const dx of [-14, 14]) q.push(wheel(x + dx, 24.4));
+      for (let i = 0; i < n; i++) q.push(S(K.cylinder(x, -2, 14, 30 + i * 3.6, 3.6, P, 44), { tone: 'hi' }));
+      const z = 30 + n * 3.6; q.push(L(K.ring(x, -2, 10, z, P, 36), { tone: 'faint' }), S(K.cylinder(x, -2, 3.6, z, 3, P, 6), { tone: 'mid' }));
+      q.push(S(K.slabOf({ x: x - 1.4, y: 21, w: 2.8, d: 2.4, r: .4 }, 14, 13, P, 2), { tone: 'hi', lit: true })); return q.join('');
+    }
+    function spring(x0, x1, k) {
+      if (k <= 0) return ''; const N = 9, R = 7.5, th = 2 * Math.pow(k / 6, .25), segs = [], n = N * 26; let cur = null; const e = Math.max(2, (x1 - x0) * .06);
+      for (let i = 0; i <= n; i++) { const u = i / n, g = u * N * 2 * Math.PI, r = R * Math.min(1, Math.min(u, 1 - u) * 14), dy = r * Math.cos(g), dz = r * Math.sin(g), f = dy * a[1] * .87 + dz * .5 >= 0, p = [x0 + e + (x1 - x0 - 2 * e) * u, dy, ZS + dz]; if (!cur || cur.f !== f) { const v = cur && cur.pts.at(-1); cur = { f, pts: v ? [v] : [] }; segs.push(cur); } cur.pts.push(p); }
+      const draw = (f) => { const d = segs.filter((s) => s.f === f).map((s) => pathOf(s.pts, P)).join(''); return `<path class="wire-edge" d="${d}" style="stroke-width:${(th + 1.7).toFixed(2)}"/><path class="wire-core" data-f="${f}" d="${d}" style="stroke-width:${th.toFixed(2)}"/>`; };
+      const hk = pathOf([[x0, 0, ZS], [x0 + e, 0, ZS]], P) + pathOf([[x1 - e, 0, ZS], [x1, 0, ZS]], P);
+      return `<path class="wire-edge" d="${hk}" style="stroke-width:${(th + 1.7).toFixed(2)}"/><path class="wire-core" d="${hk}" style="stroke-width:${th.toFixed(2)}"/>` + draw(false) + draw(true);
+    }
+    return { set({ x1, x2, m1, m2, k, c }) { const lim = (v) => Math.max(-1.35, Math.min(1.35, v)) * U, A = REST[0] + lim(x1), B = REST[1] + lim(x2); live.innerHTML = spring(-W + 6, A - 25, k) + cart(A, Math.round(m1 / .5)) + spring(A + 25, B - 25, c) + cart(B, Math.round(m2 / .5)) + spring(B + 25, W - 6, k); } };
+  }
+  return { rig, tank, bar, carts };
 })();
 if (typeof module !== 'undefined') module.exports = Figs;
