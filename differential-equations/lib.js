@@ -42,6 +42,18 @@ const Num = {
     else { const s = Math.sqrt(disc), r1 = -g + s, r2 = -g - s, A = (c1 - r2 * c0) / (r1 - r2), B = c0 - A; hom = (t) => A * Math.exp(r1 * t) + B * Math.exp(r2 * t); }
     return (t) => hom(t) + p * Math.cos(w * t) + q * Math.sin(w * t) + sec * t * Math.sin(w * t);
   },
+  // y'' + p y' + q y = 0, exact, for any real p and q
+  lin2(p, q, y0, v0) {
+    const g = p / 2, d = g * g - q; if (Math.abs(d) < 1e-9) return (t) => Math.exp(-g * t) * (y0 + (v0 + g * y0) * t);
+    if (d < 0) { const w = Math.sqrt(-d), B = (v0 + g * y0) / w; return (t) => Math.exp(-g * t) * (y0 * Math.cos(w * t) + B * Math.sin(w * t)); }
+    const s = Math.sqrt(d), r1 = -g + s, r2 = -g - s, A = (v0 - r2 * y0) / (r1 - r2); return (t) => A * Math.exp(r1 * t) + (y0 - A) * Math.exp(r2 * t);
+  },
+  // e^{At} for a two by two matrix [a, b, c, d]
+  expm([a, b, c, d], t) {
+    const h = (a + d) / 2, q = ((a - d) / 2) ** 2 + b * c, s = Math.sqrt(Math.abs(q)), e = Math.exp(h * t), C = q >= 0 ? Math.cosh(s * t) : Math.cos(s * t), S = s < 1e-9 ? t : q > 0 ? Math.sinh(s * t) / s : Math.sin(s * t) / s;
+    return [e * (C + S * (a - h)), e * S * b, e * S * c, e * (C + S * (d - h))];
+  },
+  gamma(x) { if (x < .5) return Math.PI / (Math.sin(Math.PI * x) * Num.gamma(1 - x)); x -= 1; const g = [676.5203681218851, -1259.1392167224028, 771.3234287776531, -176.6150291621406, 12.507343278686905, -.13857109526572012, 9.984369578019572e-6, 1.5056327351493116e-7]; let a = .9999999999998099; g.forEach((v, i) => a += v / (x + i + 1)); const t = x + 7.5; return Math.sqrt(2 * Math.PI) * t ** (x + .5) * Math.exp(-t) * a; },
   amp: (m, b, k, F, w) => F / Math.hypot(k - m * w * w, b * w),
   // unit-gain second order system y'' + 2 z wn y' + wn^2 y = wn^2 u : impulse, step and ramp responses
   so(z, wn) {
@@ -92,8 +104,8 @@ class Plot {
     g.lineWidth = 1; g.font = '500 13px Archivo, sans-serif'; g.fillStyle = Theme.get('soft'); const xw = g.measureText(tr(this.xl)).width;
     const L = b.l, R = this.w - b.r, T = b.t, B = this.hh - b.b, line = (x1, y1, x2, y2, c) => { g.strokeStyle = Theme.get(c); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
     const sx = nice(this.x[1] - this.x[0], Math.max(3, this.w / 85)), sy = nice(this.y[1] - this.y[0], Math.max(3, this.hh / 60));
-    g.textAlign = 'center'; for (let v = Math.ceil(this.x[0] / sx - 1e-9) * sx; v <= this.x[1] + 1e-9; v += sx) { const p = this.px(v); line(p, T, p, B, 'rule'); if (p < R - 14 - xw) g.fillText(ft(v, 3), p, B + 17); }
-    g.textAlign = 'right'; for (let v = Math.ceil(this.y[0] / sy - 1e-9) * sy; v <= this.y[1] + 1e-9; v += sy) { const p = this.py(v); line(L, p, R, p, 'rule'); if (this.yticks) g.fillText(ft(v, 3), L - 6, p + 4); }
+    g.textAlign = 'center'; for (let v = Math.ceil(this.x[0] / sx - 1e-9) * sx; v <= this.x[1] + 1e-9; v += sx) { const p = this.px(v); line(p, T, p, B, 'rule'); if (p < R - 14 - xw) g.fillText(ft(Math.abs(v) < sx / 1e3 ? 0 : v, 3), p, B + 17); }
+    g.textAlign = 'right'; for (let v = Math.ceil(this.y[0] / sy - 1e-9) * sy; v <= this.y[1] + 1e-9; v += sy) { const p = this.py(v); line(L, p, R, p, 'rule'); if (this.yticks) g.fillText(ft(Math.abs(v) < sy / 1e3 ? 0 : v, 3), L - 6, p + 4); }
     if (this.y[0] <= 0 && this.y[1] >= 0) line(L, this.py(0), R, this.py(0), 'rule2'); if (this.x[0] <= 0 && this.x[1] >= 0) line(this.px(0), T, this.px(0), B, 'rule2');
     g.fillStyle = Theme.get('ink'); g.font = '650 13px Archivo, sans-serif'; g.textAlign = 'right'; g.fillText(tr(this.xl), R, B + 17); g.textAlign = 'left'; g.fillText(tr(this.yl), 6, 13);
     g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip(); this.draw?.(this); g.restore();

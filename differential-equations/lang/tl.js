@@ -1362,4 +1362,880 @@ I18N.tl = {
     "{0} ang nalutas nang hindi binubuksan ang solusyon.",
   "The pen has reached the end of its travel at {0}. The equation's answer is larger; read it from the graphs.":
     "Umabot na ang panulat sa dulo ng galaw nito sa {0}. Mas malaki ang sagot ng equation; basahin ito sa mga graph.",
+  "Solving by hand":
+    "Paglutas sa papel",
+  "Variable coefficients":
+    "Mga variable coefficient",
+  "Higher-order equations":
+    "Mga higher-order equation",
+  "Matrix methods":
+    "Mga matrix method",
+  "Eigenvalue problems":
+    "Mga eigenvalue problem",
+  "Existence and stability":
+    "Existence at stability",
+  "Solution of the chosen first-order model against time":
+    "Solusyon ng napiling first-order na modelo ayon sa oras",
+  "Model and its limit":
+    "Ang modelo at ang hangganan nito",
+  "Building through the day":
+    "Gusali sa buong araw",
+  "Falling with squared drag":
+    "Pagbagsak na may squared drag",
+  "Model":
+    "Modelo",
+  "c":
+    "c",
+  "inside":
+    "sa loob",
+  "outside":
+    "sa labas",
+  "Time constant {0} (h)":
+    "Time constant {0} (h)",
+  "Daily swing outside {0} (°C)":
+    "Araw-araw na pagtaas-baba sa labas {0} (°C)",
+  "Heating {0} (°C per hour)":
+    "Pag-init {0} (°C bawat oras)",
+  "Newton's law of cooling with a moving target. Outside, {0} is coldest at midnight. The building smooths the swing and runs late, and a longer time constant does more of both.":
+    "Ito ang Newton's law of cooling na may gumagalaw na target. Sa labas, pinakamalamig ang {0} sa hatinggabi. Pinakikinis ng gusali ang pagtaas-baba at nahuhuli ito; mas malakas ang dalawang epektong ito kapag mas mahaba ang time constant.",
+  "Swing inside":
+    "Pagtaas-baba sa loob",
+  "Runs late by":
+    "Nahuhuli nang",
+  "± {0} °C":
+    "± {0} °C",
+  "{0} h":
+    "{0} h",
+  "Buildings and falling bodies":
+    "Mga gusali at bumabagsak na bagay",
+  "The balance idea carries over. Heat flows in and out of a building, and forces add up on a falling body. Pick a model and compare how each one settles.":
+    "Gumagana rin dito ang ideya ng balanse. Pumapasok at lumalabas ang init sa gusali, at nagsasama-sama ang mga puwersa sa bumabagsak na bagay. Pumili ng modelo at ihambing kung paano pumapanatag ang bawat isa.",
+  "t (h)":
+    "t (h)",
+  "°C":
+    "°C",
+  "speed":
+    "bilis",
+  "terminal speed":
+    "terminal speed",
+  "Mass {0} (kg)":
+    "Mass {0} (kg)",
+  "Drag {0} (N·s/m)":
+    "Drag {0} (N·s/m)",
+  "Starting speed {0} (m/s)":
+    "Panimulang bilis {0} (m/s)",
+  "Gravity pulls with {0} and drag pushes back with {1}. They balance at the terminal speed {2}, which the solution {3} approaches.":
+    "Humihila ang gravity nang {0} at tumutulak pabalik ang drag nang {1}. Nagbabalanse sila sa terminal speed na {2}, na nilalapitan ng solusyong {3}.",
+  "Terminal speed":
+    "Terminal speed",
+  "Time constant":
+    "Time constant",
+  "{0} m/s":
+    "{0} m/s",
+  "{0} s":
+    "{0} s",
+  "t (s)":
+    "t (s)",
+  "v (m/s)":
+    "v (m/s)",
+  "Drag {0} (kg/m)":
+    "Drag {0} (kg/m)",
+  "Fast bodies in air feel drag close to {0}. The equation is nonlinear but separable. From rest {1}, with terminal speed {2}.":
+    "Malapit sa {0} ang drag sa mabibilis na bagay sa hangin. Nonlinear ang equation pero separable. Mula sa pahinga, {1}, na may terminal speed na {2}.",
+  "Homogeneous":
+    "Homogeneous",
+  "Special factor":
+    "Special factor",
+  "Does the right side depend only on {0}?":
+    "Sa {0} lang ba nakadepende ang kanang panig?",
+  "Homogeneous. Substitute {0}.":
+    "Homogeneous. I-substitute ang {0}.",
+  "Is {0} a function of {1} alone?":
+    "Function lang ba ng {1} ang {0}?",
+  "Multiply by {0} to make it exact.":
+    "I-multiply sa {0} para maging exact.",
+  "Most first-order equations you can solve on paper fit one of six forms. Choose a form, set its coefficients, and work through the solution one step at a time.":
+    "Karamihan ng first-order equation na nalulutas sa papel ay may isa sa anim na anyo. Pumili ng anyo, itakda ang mga coefficient, at sundan ang solusyon nang paisa-isang hakbang.",
+  "The right side depends on {0} and {1} only through the ratio {2}. That is what homogeneous means here.":
+    "Sa ratio na {2} lang nakadepende sa {0} at {1} ang kanang panig. Iyan ang ibig sabihin ng homogeneous dito.",
+  "Substitute {0}. Then {1} and {2}: {3}":
+    "I-substitute ang {0}. Kaya {1} at {2}: {3}",
+  "The {0} cancels and the rest separates: {1}":
+    "Nakakansela ang {0} at napaghihiwalay ang natitira: {1}",
+  "Return to {0} and use {1}: {2} The solution ends where the root reaches zero.":
+    "Bumalik sa {0} at gamitin ang {1}: {2} Nagtatapos ang solusyon kung saan umaabot sa zero ang nasa loob ng root.",
+  "Test for exactness: {0} They differ, so the equation is not exact.":
+    "Subukin kung exact: {0} Magkaiba sila, kaya hindi exact ang equation.",
+  "Look for a factor that depends on {0} alone. It exists when this ratio has no {1} in it: {2}":
+    "Maghanap ng factor na sa {0} lang nakadepende. Mayroon nito kapag walang {1} sa ratio na ito: {2}",
+  "So the factor is {0} If the ratio had failed, {1} might have depended on {2} alone and given a factor {3}.":
+    "Kaya ang factor ay {0} Kung hindi umubra ang ratio, maaaring sa {2} lang nakadepende ang {1} at magbigay ng factor na {3}.",
+  "Multiply through. The new equation is exact: {0}":
+    "I-multiply ang lahat. Exact na ang bagong equation: {0}",
+  "Its solutions are the curves {0} and the point {1} gives {2}.":
+    "Ang mga solusyon nito ay ang mga curve na {0} at mula sa puntong {1}, {2}.",
+  "Exact solution with the numerical estimates":
+    "Eksaktong solusyon kasama ang mga numerical na tantiya",
+  "Taylor {0}":
+    "Taylor {0}",
+  "Taylor error":
+    "Error ng Taylor",
+  "The four recipes":
+    "Ang apat na recipe",
+  "<strong>Taylor {0}</strong> adds the curvature term of the Taylor series: {1} It has the same order as Heun, but you must work out the derivatives of {2} by hand first.":
+    "Idinadagdag ng <strong>Taylor {0}</strong> ang curvature term ng Taylor series: {1} Pareho ang order nito sa Heun, pero kailangan munang kuwentahin sa papel ang mga derivative ng {2}.",
+  "A method of order {0} has a total error close to a constant times {1} once {2} is small. Halve {3} and the error falls by {4}: {5} times for Euler, {6} for Heun and Taylor {7}, {8} for Runge-Kutta {9}. In the lower graph that is the steepness of each line.":
+    "Ang method na may order na {0} ay may kabuuang error na malapit sa isang constant times {1} kapag maliit ang {2}. Hatiin ang {3} sa dalawa at mahahati ang error sa {4}: {5} sa Euler, {6} sa Heun at Taylor {7}, {8} sa Runge-Kutta {9}. Sa graph sa ibaba, iyon ang tarik ng bawat linya.",
+  "Exponents":
+    "Mga exponent",
+  "Solving a Cauchy-Euler equation":
+    "Paglutas ng Cauchy-Euler equation",
+  "Try {0}. Each derivative lowers the power by one and the matching {1} in front raises it again, so {2} cancels.":
+    "Subukan ang {0}. Bawat derivative ay nagpapababa ng power nang isa at itinataas ito ulit ng katapat na {1}, kaya nakakansela ang {2}.",
+  "Solution of the Cauchy-Euler equation":
+    "Solusyon ng Cauchy-Euler equation",
+  "Solution for {0}":
+    "Solusyon para sa {0}",
+  "Solution plotted against the logarithm of x":
+    "Solusyong iginuhit laban sa logarithm ng x",
+  "The same solution against {0}":
+    "Ang parehong solusyon laban sa {0}",
+  "constant-coefficient motion":
+    "galaw na constant ang coefficient",
+  "Substitute {0} and divide by {1}: {2}":
+    "I-substitute ang {0} at i-divide sa {1}: {2}",
+  "Complex powers mean {0}, so the solutions swing in {1}: {2}":
+    "Ang complex na power ay {0}, kaya umiindayog ang mga solusyon ayon sa {1}: {2}",
+  "At {0} the logarithm is zero. So {1} and {2}.":
+    "Sa {0}, zero ang logarithm. Kaya {1} at {2}.",
+  "Why it works: with {0} the equation becomes {1}, which has constant coefficients. The lower graph shows that version.":
+    "Bakit ito gumagana: kapag {0}, nagiging {1} ang equation, na constant ang mga coefficient. Iyon ang ipinapakita ng graph sa ibaba.",
+  "Variation of parameters: two coefficient functions and the particular solution":
+    "Variation of parameters: dalawang coefficient function at ang particular solution",
+  "The two varying constants and the answer":
+    "Ang dalawang nagbabagong constant at ang sagot",
+  "Rectified sine |sin t|":
+    "Rectified sine |sin t|",
+  "Fading force {0}/({1}+t)":
+    "Humihinang puwersa {0}/({1}+t)",
+  "Growing force sec t":
+    "Lumalakas na puwersa sec t",
+  "Swing toward zero":
+    "Umindayog papunta sa zero",
+  "Between {0} and {1} there are infinitely many swings, packed closer and closer. Against {2} they are evenly spaced.":
+    "Sa pagitan ng {0} at {1}, walang katapusan ang pag-indayog at palapit nang palapit. Laban sa {2}, pantay-pantay ang pagitan nila.",
+  "Meet a repeated root":
+    "Harapin ang paulit na root",
+  "{0} has {1} twice. The solution contains {2} and {3}.":
+    "Dalawang beses ang {1} sa {0}. May {2} at {3} ang solusyon.",
+  "Blow up at the origin":
+    "Sumabog sa origin",
+  "The roots are {0} and {1}. Almost every solution contains {2} and runs off to infinity at {3}, where the equation is singular.":
+    "Ang mga root ay {0} at {1}. Halos lahat ng solusyon ay may {2} at pumupunta sa infinity sa {3}, kung saan singular ang equation.",
+  "Pick out the smooth one":
+    "Piliin ang makinis",
+  "With {0} the {1} part vanishes and only the straight line {2} is left.":
+    "Kapag {0}, nawawala ang bahaging {1} at ang tuwid na linyang {2} lang ang naiiwan.",
+  "Reduction of order: one solution leads to the next":
+    "Reduction of order: ang isang solusyon ay daan sa isa pa",
+  "Suppose you know one solution {0} of {1}. Look for a second in the form {2}. The terms in {3} cancel and leave a first-order equation for {4}, whose solution gives {5}":
+    "Ipagpalagay na alam mo ang isang solusyong {0} ng {1}. Maghanap ng ikalawa sa anyong {2}. Nakakansela ang mga term na may {3} at naiiwan ang first-order equation para sa {4}, na ang solusyon ay nagbibigay ng {5}",
+  "Example: {0} has {1}. Dividing by {2} gives {3}, so {4} and {5}":
+    "Halimbawa: ang {0} ay may {1}. Kapag nag-divide sa {2}, {3}, kaya {4} at {5}",
+  "Where a solution is guaranteed":
+    "Kung saan garantisado ang solusyon",
+  "Write the equation as {0}. If {1}, {2} and {3} are continuous on an interval around the starting point, exactly one solution fits {4} and {5}, and it lasts across the whole interval.":
+    "Isulat ang equation bilang {0}. Kung continuous ang {1}, {2} at {3} sa isang interval sa paligid ng simula, iisang solusyon ang tugma sa {4} at {5}, at umaabot ito sa buong interval.",
+  "For Cauchy-Euler, {0} and {1} break at {2}. A start at {3} is safe for all {4} and promises nothing beyond.":
+    "Sa Cauchy-Euler, nasisira ang {0} at {1} sa {2}. Ligtas ang simulang {3} para sa lahat ng {4} at walang pangako sa lampas doon.",
+  "Variation of parameters":
+    "Variation of parameters",
+  "Undetermined coefficients needs a force from a short list. Variation of parameters takes any continuous force. Start from {0}, let the constants vary, and solve for how they must change. The rectified sine is the output of a diode bridge, a shape no simple trial covers.":
+    "Kailangan ng undetermined coefficients ang puwersang nasa maikling listahan. Tinatanggap ng variation of parameters ang anumang continuous na puwersa. Magsimula sa {0}, hayaang magbago ang mga constant, at lutasin kung paano sila dapat magbago. Ang rectified sine ang output ng diode bridge, isang hugis na hindi sakop ng simpleng trial.",
+  "When the coefficients depend on x":
+    "Kapag nakadepende sa x ang mga coefficient",
+  "Guessing {0} only works when the coefficients are constant. The Cauchy-Euler equation is the friendliest case beyond that: guess a power of {1} instead, and the same three kinds of answer return.":
+    "Gumagana lang ang hulang {0} kapag constant ang mga coefficient. Ang Cauchy-Euler equation ang pinakamadaling kasunod: power ng {1} ang ihula, at babalik ang parehong tatlong uri ng sagot.",
+  "The powers cancel and leave {0}. The roots are {1} and {2}.":
+    "Nakakansela ang mga power at naiiwan ang {0}. Ang mga root ay {1} at {2}.",
+  "Larger {0}":
+    "Mas malaking {0}",
+  "Substitute {0} into {1}. What is the larger value of {2}?":
+    "I-substitute ang {0} sa {1}. Ano ang mas malaking halaga ng {2}?",
+  "A repeated root gives one power. The second solution carries a logarithm: {0}":
+    "Isang power lang ang bigay ng paulit na root. May logarithm ang ikalawang solusyon: {0}",
+  "At {0}: {1} and {2}.":
+    "Sa {0}: {1} at {2}.",
+  "Two real roots give two powers: {0}":
+    "Dalawang power ang bigay ng dalawang real root: {0}",
+  "Wronskian at {0}":
+    "Wronskian sa {0}",
+  "As time goes on":
+    "Sa paglipas ng oras",
+  "From four roots to the general solution":
+    "Mula apat na root hanggang general solution",
+  "Four roots in the complex plane":
+    "Apat na root sa complex plane",
+  "The four roots":
+    "Ang apat na root",
+  "first pair":
+    "unang pares",
+  "second pair":
+    "ikalawang pares",
+  "Solution of the fourth-order equation":
+    "Solusyon ng fourth-order equation",
+  "Solution released from {0}":
+    "Solusyong nagsimula sa {0}",
+  "First pair, real part {0}":
+    "Unang pares, real part {0}",
+  "First pair, imaginary part {0}":
+    "Unang pares, imaginary part {0}",
+  "Second pair, real part {0}":
+    "Ikalawang pares, real part {0}",
+  "Second pair, imaginary part {0}":
+    "Ikalawang pares, imaginary part {0}",
+  "dies away":
+    "naglalaho",
+  "Substitute {0}. The characteristic polynomial factors as {1}":
+    "I-substitute ang {0}. Nafa-factor ang characteristic polynomial bilang {1}",
+  "Its roots are {0} and {1}.":
+    "Ang mga root nito ay {0} at {1}.",
+  "Each simple real root {0} gives {1}. Each complex pair {2} gives {3} and {4}. Every repetition multiplies by another {5}. Here the building blocks are {6}":
+    "Bawat simpleng real root na {0} ay nagbibigay ng {1}. Bawat complex na pares na {2} ay nagbibigay ng {3} at {4}. Bawat pag-ulit ay nagdaragdag ng isa pang {5}. Dito, ang mga bloke ay {6}",
+  "The general solution is {0}":
+    "Ang general solution ay {0}",
+  "Check that the four are independent. Their Wronskian, the determinant of the functions and their first three derivatives, equals {0} at {1}. It is not zero, so any starting values can be met.":
+    "Tingnan kung independent ang apat. Ang Wronskian nila, ang determinant ng mga function at ng unang tatlong derivative, ay {0} sa {1}. Hindi ito zero, kaya matutugunan ang anumang panimulang halaga.",
+  "Finding the trial solution with an annihilator":
+    "Paghanap ng trial solution gamit ang annihilator",
+  "Write {0} for differentiation. An operator that turns the force into zero is called its annihilator. Applying it to both sides leaves an equation with no force, and its extra roots spell out the trial solution.":
+    "Isulat ang {0} para sa differentiation. Annihilator ang tawag sa operator na ginagawang zero ang puwersa. Kapag inilapat ito sa magkabilang panig, equation na walang puwersa ang naiiwan, at ang mga dagdag na root nito ang nagsasabi ng trial solution.",
+  "Force and particular solution against time":
+    "Puwersa at particular solution ayon sa oras",
+  "Force and particular solution":
+    "Puwersa at particular solution",
+  "force":
+    "puwersa",
+  "First root of the equation":
+    "Unang root ng equation",
+  "Second root of the equation":
+    "Ikalawang root ng equation",
+  "Exponent {0} in the force":
+    "Exponent {0} sa puwersa",
+  "Power of {0} in the force":
+    "Power ng {0} sa puwersa",
+  "In operator form the equation is {0} and with no force its solution is {1}.":
+    "Sa anyong operator, ang equation ay {0} at kapag walang puwersa, ang solusyon nito ay {1}.",
+  "The force {0} is wiped out by {1}":
+    "Ang puwersang {0} ay binubura ng {1}",
+  "Apply it to both sides: {0} In this new equation the root {1} appears {2} times.":
+    "Ilapat ito sa magkabilang panig: {0} Sa bagong equation na ito, {2} beses lumilitaw ang root na {1}.",
+  "The unforced equation already had this root, so those terms are taken. What is new must carry extra powers of {0}: {1}":
+    "Nasa equation na walang puwersa na ang root na ito, kaya gamit na ang mga term na iyon. Dapat may dagdag na power ng {0} ang bago: {1}",
+  "Substitute into the original equation and match terms: {0}":
+    "I-substitute sa orihinal na equation at itugma ang mga term: {0}",
+  "Stack the pairs":
+    "Pagpatungin ang mga pares",
+  "Two equal pairs on the imaginary axis give {0}. The motion grows with no force at all, which a single spring cannot do.":
+    "Dalawang magkaparehong pares sa imaginary axis ang nagbibigay ng {0}. Lumalaki ang galaw kahit walang puwersa, na hindi kaya ng iisang spring.",
+  "Four equal real roots":
+    "Apat na magkakaparehong real root",
+  "The blocks are {0}, {1}, {2} and {3}. The polynomial is {4}.":
+    "Ang mga bloke ay {0}, {1}, {2} at {3}. Ang polynomial ay {4}.",
+  "Bend a beam":
+    "Ibaluktot ang beam",
+  "All four roots at zero give {0}, the equation of an unloaded beam. Its solutions are the cubics {1}.":
+    "Kapag nasa zero ang apat na root, {0}, ang equation ng beam na walang karga. Ang mga solusyon nito ay ang mga cubic na binubuo ng {1}.",
+  "Tip one pair over":
+    "Itawid ang isang pares",
+  "One pair in the right half is enough. However strongly the other decays, the growing pair wins.":
+    "Sapat na ang isang pares sa kanang bahagi. Gaano man kabilis maglaho ang isa, mananalo ang lumalaking pares.",
+  "The theory in three lines":
+    "Ang teorya sa tatlong linya",
+  "A linear equation of order {0} is {1} With continuous coefficients, the {2} starting values {3} pick out exactly one solution.":
+    "Ang linear equation na may order na {0} ay {1} Kapag continuous ang mga coefficient, iisang solusyon ang itinatakda ng {2} panimulang halagang {3}.",
+  "With {0}, the solutions are all the combinations of {1} independent ones. Test independence with the Wronskian: if it is nonzero at one point, it is nonzero everywhere on the interval.":
+    "Kapag {0}, ang mga solusyon ay ang lahat ng kombinasyon ng {1} independent na solusyon. Subukin ito gamit ang Wronskian: kung hindi ito zero sa isang punto, hindi ito zero sa buong interval.",
+  "With a force, add any one particular solution. Variation of parameters also carries over, with {0} varying constants and an {1} by {2} determinant.":
+    "Kapag may puwersa, magdagdag ng kahit isang particular solution. Gumagana pa rin ang variation of parameters, na may {0} nagbabagong constant at determinant na {1} by {2}.",
+  "Annihilator":
+    "Annihilator",
+  "A table of annihilators":
+    "Table ng mga annihilator",
+  "The annihilator method":
+    "Ang annihilator method",
+  "Every root adds one building block":
+    "Bawat root ay nagdaragdag ng isang bloke",
+  "A linear equation of order {0} with constant coefficients has {1} roots and {2} basic solutions. Place the roots yourself and watch the equation and its solution follow.":
+    "Ang linear equation na may order na {0} at constant na coefficient ay may {1} root at {2} pangunahing solusyon. Ikaw ang maglagay ng mga root at panooring sumunod ang equation at ang solusyon nito.",
+  "The roots are {0} and {1}, so {2}. The starting values are exactly those of {3}, so {4} and the others are zero. Then {5}.":
+    "Ang mga root ay {0} at {1}, kaya {2}. Eksaktong sa {3} ang mga panimulang halaga, kaya {4} at zero ang iba. Kaya {5}.",
+  "The equation {0} is third order. Its solution with {1}, {2}, {3} contains no sine or cosine. What is {4}?":
+    "Third order ang equation na {0}. Walang sine o cosine ang solusyon nito na may {1}, {2}, {3}. Ano ang {4}?",
+  "keeps going":
+    "nagpapatuloy",
+  "can grow":
+    "maaaring lumaki",
+  "The two pairs coincide, so each root is repeated once more.":
+    "Magkapareho ang dalawang pares, kaya umuulit nang isa pang beses ang bawat root.",
+  "Its roots are {0} and {1}. The two pairs coincide, so each root is repeated once more.":
+    "Ang mga root nito ay {0} at {1}. Magkapareho ang dalawang pares, kaya umuulit nang isa pang beses ang bawat root.",
+  "None of these terms belongs to the unforced solution, so the trial is {0}":
+    "Wala sa mga term na ito ang bahagi ng solusyong walang puwersa, kaya ang trial ay {0}",
+  "The input is {0}, and {1} stands for a unit step that switches on at {2}.":
+    "Ang input ay {0}, at ang {1} ay unit step na bumubukas sa {2}.",
+  "Square wave: starts at a, period b":
+    "Square wave: simula sa a, period na b",
+  "Starting value {0}":
+    "Panimulang halaga {0}",
+  "Starting rate {0}":
+    "Panimulang bilis {0}",
+  "Drive it with a square wave":
+    "Gamitan ng square wave",
+  "A period of {0} nearly matches the natural period {1}, so every switch adds to the swing. Set the period to {2} and the output still rings, because the third harmonic of the square wave now hits the natural frequency.":
+    "Halos tugma ang period na {0} sa natural period na {1}, kaya bawat pagpalit ay nagpapalakas sa indayog. Gawing {2} ang period at umiindayog pa rin ang output, dahil tumatama na ang ikatlong harmonic ng square wave sa natural frequency.",
+  "Start it moving":
+    "Simulan nang gumagalaw",
+  "With {0} the system swings before any input arrives. The two parts of the answer simply add.":
+    "Kapag {0}, umiindayog na ang system bago pa dumating ang input. Basta nagsusuma ang dalawang bahagi ng sagot.",
+  "Systems of equations":
+    "Mga system of equations",
+  "The transform turns a system of differential equations into ordinary simultaneous equations. Take {0}":
+    "Ginagawa ng transform na karaniwang simultaneous equations ang isang system ng differential equations. Kunin ang {0}",
+  "Transform both lines: {0} and solve them: {1}":
+    "I-transform ang dalawang linya: {0} at lutasin: {1}",
+  "So {0}, and the second equation gives {1}. Mesh equations for a circuit with several loops are solved this way.":
+    "Kaya {0}, at mula sa ikalawang equation, {1}. Ganito nilulutas ang mesh equations ng circuit na maraming loop.",
+  "A signal that repeats with period {0} has the transform of one period divided by {1}. Here that shortens to the {2} above. Expanding {3} as a geometric series turns the answer into a sum of delayed step responses with alternating signs.":
+    "Ang signal na umuulit sa period na {0} ay may transform na katumbas ng transform ng isang period na hinati sa {1}. Dito, umiikli iyon sa {2} sa itaas. Kapag inexpand ang {3} bilang geometric series, nagiging sum ng mga naantalang step response na salitan ang sign ang sagot.",
+  "Transform both sides. The starting values enter here, through {0} and {1}: {2}":
+    "I-transform ang magkabilang panig. Dito pumapasok ang mga panimulang halaga, sa pamamagitan ng {0} at {1}: {2}",
+  "Solve for {0} by division. The input and the starting values give separate terms: {1}":
+    "Hanapin ang {0} sa pamamagitan ng division. Magkahiwalay na term ang bigay ng input at ng mga panimulang halaga: {1}",
+  "Add the part that comes from the starting values. It solves the equation with no input: {0}":
+    "Idagdag ang bahaging galing sa mga panimulang halaga. Nilulutas nito ang equation na walang input: {0}",
+  "Two carts on rails between two walls. A spring joins each cart to its wall and a third spring joins the carts to each other. Weights stacked on each cart set its mass.":
+    "Dalawang kariton sa riles sa pagitan ng dalawang pader. May spring na nagdurugtong sa bawat kariton at sa pader nito, at ikatlong spring na nagdurugtong sa dalawang kariton. Ang mga pabigat sa bawat kariton ang nagtatakda ng mass nito.",
+  "Position of both carts against time":
+    "Posisyon ng dalawang kariton ayon sa oras",
+  "Position of each cart":
+    "Posisyon ng bawat kariton",
+  "left cart":
+    "kaliwang kariton",
+  "right cart":
+    "kanang kariton",
+  "Strength of each mode against time":
+    "Lakas ng bawat mode ayon sa oras",
+  "How much of each mode":
+    "Gaano karami ang bawat mode",
+  "slow mode":
+    "mabagal na mode",
+  "fast mode":
+    "mabilis na mode",
+  "Slow mode":
+    "Mabagal na mode",
+  "Fast mode":
+    "Mabilis na mode",
+  "Finding the modes":
+    "Paghanap ng mga mode",
+  "Left mass {0}":
+    "Kaliwang mass {0}",
+  "Right mass {0}":
+    "Kanang mass {0}",
+  "Wall springs {0}":
+    "Mga spring sa pader {0}",
+  "Joining spring {0}":
+    "Spring na nagdurugtong {0}",
+  "Left cart pulled to":
+    "Kaliwang kariton, hinila sa",
+  "Right cart pulled to":
+    "Kanang kariton, hinila sa",
+  "Divide each line by its mass and collect the terms: {0}":
+    "I-divide ang bawat linya sa mass nito at ipunin ang mga term: {0}",
+  "Look for motions where everything swings together: {0}. Substituting gives {1}, so {2} is an eigenvalue of {3}.":
+    "Hanapin ang mga galaw na sabay-sabay umiindayog ang lahat: {0}. Kapag nag-substitute, {1}, kaya eigenvalue ng {3} ang {2}.",
+  "The characteristic equation is {0} with roots {1} and {2}.":
+    "Ang characteristic equation ay {0} na may mga root na {1} at {2}.",
+  "The square roots are the natural frequencies, {0} and {1}. The eigenvectors are the shapes of the modes: {2}":
+    "Ang mga square root ang mga natural frequency, {0} at {1}. Ang mga eigenvector ang hugis ng mga mode: {2}",
+  "Split the starting position into the two shapes. Released from rest, {0}":
+    "Hatiin ang panimulang posisyon sa dalawang hugis. Kapag binitawan mula sa pahinga, {0}",
+  "A flag shape moved by the matrix exponential and by a partial sum of its series":
+    "Bandilang ginalaw ng matrix exponential at ng partial sum ng series nito",
+  "What {0} does to a flag":
+    "Ang ginagawa ng {0} sa isang bandila",
+  "Largest error in the sum":
+    "Pinakamalaking error sa sum",
+  "Rotation with decay":
+    "Pag-ikot na lumiliit",
+  "Stretch and squeeze":
+    "Pag-unat at pag-ipit",
+  "Repeated eigenvalue":
+    "Paulit na eigenvalue",
+  "Shear that stops after one term":
+    "Shear na tumitigil pagkatapos ng isang term",
+  "Matrix":
+    "Matrix",
+  "Terms after {0}":
+    "Mga term pagkatapos ng {0}",
+  "Salt in three connected tanks against time":
+    "Asin sa tatlong magkakadugtong na tangke ayon sa oras",
+  "Salt in three tanks in a row":
+    "Asin sa tatlong magkakasunod na tangke",
+  "first":
+    "una",
+  "second":
+    "ikalawa",
+  "third":
+    "ikatlo",
+  "Flow through all three {0} (L/min)":
+    "Daloy sa tatlong tangke {0} (L/min)",
+  "First tank {0} (L)":
+    "Unang tangke {0} (L)",
+  "Second tank {0} (L)":
+    "Ikalawang tangke {0} (L)",
+  "Third tank {0} (L)":
+    "Ikatlong tangke {0} (L)",
+  "Trade energy":
+    "Magpalitan ng enerhiya",
+  "Pull one cart only. The motion moves over to the other cart and back again, because the two modes slowly drift out of step.":
+    "Isang kariton lang ang hilahin. Lumilipat ang galaw sa kabila at bumabalik, dahil dahan-dahang nawawala sa sabay ang dalawang mode.",
+  "Swing together":
+    "Sabay na umindayog",
+  "Both the same way: the joining spring never stretches, so only the slow mode moves and {0} has no effect.":
+    "Parehong direksyon: hindi nauunat ang spring na nagdurugtong, kaya mabagal na mode lang ang gumagalaw at walang epekto ang {0}.",
+  "Swing apart":
+    "Magkasalungat na umindayog",
+  "Opposite ways: the joining spring works twice as hard. Only the fast mode moves, at {0}.":
+    "Magkasalungat: doble ang trabaho ng spring na nagdurugtong. Mabilis na mode lang ang gumagalaw, sa {0}.",
+  "Make them unequal":
+    "Gawing magkaiba",
+  "With different masses the two carts no longer match, and much less motion crosses over.":
+    "Kapag magkaiba ang mass, hindi na magkatugma ang dalawang kariton at mas kaunti ang galaw na lumilipat.",
+  "The same matrix in coupled circuits":
+    "Ang parehong matrix sa magkakabit na circuit",
+  "Take two loops, each with an inductor {0} and a capacitor {1}, joined by a shared capacitor {2}. Kirchhoff's voltage law around each loop gives {3}":
+    "Kumuha ng dalawang loop, bawat isa ay may inductor na {0} at capacitor na {1}, na pinagdurugtong ng pinagsasaluhang capacitor na {2}. Mula sa Kirchhoff's voltage law sa bawat loop, {3}",
+  "This is the cart system with {0}, {1} and {2}. A pair of tuned circuits therefore has two resonant peaks, at {3} and at the higher frequency where the shared capacitor adds stiffness. Moving the peaks apart widens the pass band of a filter.":
+    "Ito rin ang system ng mga kariton na may {0}, {1} at {2}. Kaya may dalawang resonant peak ang pares ng tuned circuit, sa {3} at sa mas mataas na frequency kung saan nagdaragdag ng stiffness ang pinagsasaluhang capacitor. Kapag pinaglayo ang mga peak, lumalapad ang pass band ng filter.",
+  "The matrix exponential":
+    "Ang matrix exponential",
+  "For one equation, {0} gives {1}. For a system the same formula holds with a matrix in the exponent: {2}":
+    "Sa isang equation, ang {0} ay nagbibigay ng {1}. Sa isang system, pareho ang formula pero matrix ang nasa exponent: {2}",
+  "Computing it by hand":
+    "Pagkuwenta nito sa papel",
+  "If {0} has a full set of eigenvectors, put them in the columns of {1}. Then {2}, where {3} has {4} on its diagonal.":
+    "Kung kumpleto ang mga eigenvector ng {0}, ilagay sila bilang mga column ng {1}. Kaya {2}, kung saan nasa diagonal ng {3} ang {4}.",
+  "If eigenvectors are missing, write {0}. Some power of {1} is zero, so the series for {2} stops, and {3}. This is where the extra factors of {4} come from.":
+    "Kung kulang ang mga eigenvector, isulat ang {0}. Zero ang isang power ng {1}, kaya tumitigil ang series ng {2}, at {3}. Dito galing ang mga dagdag na factor ng {4}.",
+  "Three unknowns and a steady input":
+    "Tatlong hinahanap at pirming input",
+  "With a constant input {0} the system is {1}. Set the left side to zero to find the resting state {2}, and the rest is the unforced problem: {3}":
+    "Kapag constant ang input na {0}, ang system ay {1}. Gawing zero ang kaliwang panig para mahanap ang resting state na {2}, at ang natitira ay ang problemang walang puwersa: {3}",
+  "The matrix is triangular, so its eigenvalues are the numbers on the diagonal, {0}, {1} and {2}. The dashed lines are the resting levels {3}. For an input that changes with time, variation of parameters gives {4}":
+    "Triangular ang matrix, kaya ang mga eigenvalue nito ay ang mga numero sa diagonal, {0}, {1} at {2}. Ang mga putol-putol na linya ang mga huling antas na {3}. Kung nagbabago ang input ayon sa oras, mula sa variation of parameters, {4}",
+  "Many unknowns, one matrix":
+    "Maraming hinahanap, iisang matrix",
+  "Two carts joined by springs pull on each other, and so do two circuits that share a component. Written with matrices, the tangle splits into simple motions called modes, each with its own frequency.":
+    "Naghihilahan ang dalawang karitong pinagdugtong ng spring, at gayon din ang dalawang circuit na may pinagsasaluhang bahagi. Kapag isinulat gamit ang matrix, nahahati ang gulo sa mga simpleng galaw na tinatawag na mode, bawat isa ay may sariling frequency.",
+  "Write {0} with {1}. Since {2}, {3}. The top right entry is {4}.":
+    "Isulat ang {0} na may {1}. Dahil {2}, {3}. Ang nasa itaas na kanan ay {4}.",
+  "Entry, to three decimals":
+    "Halaga, hanggang tatlong decimal",
+  "Let {0}. What is the top right entry of {1} at {2}?":
+    "Hayaang {0}. Ano ang nasa itaas na kanan ng {1} sa {2}?",
+  "g":
+    "g",
+  "Its eigenvalues classify the equilibrium as in the phase plane chapter. The match is reliable unless an eigenvalue has zero real part. A linear center may turn out to be a slow spiral in the true system.":
+    "Inuuri ng mga eigenvalue nito ang equilibrium gaya sa kabanata ng phase plane. Maaasahan ito maliban kung may eigenvalue na zero ang real part. Ang linear na center ay maaaring mabagal na spiral pala sa totoong system.",
+  "Path of the forced double-well oscillator":
+    "Landas ng double-well oscillator na may puwersa",
+  "Path in the phase plane":
+    "Landas sa phase plane",
+  "last {0} pushes":
+    "huling {0} tulak",
+  "Poincaré section: position and velocity once per forcing period":
+    "Poincaré section: posisyon at velocity nang isang beses bawat period ng puwersa",
+  "Poincaré section":
+    "Poincaré section",
+  "one dot per push":
+    "isang tuldok bawat tulak",
+  "The motion repeats":
+    "Umuulit ang galaw",
+  "Separate dots in the last {0}":
+    "Magkakaibang tuldok sa huling {0}",
+  "Size of the push":
+    "Laki ng tulak",
+  "no repeat found":
+    "walang nakitang pag-ulit",
+  "Poincaré sections: one snapshot per push":
+    "Mga Poincaré section: isang kuha bawat tulak",
+  "A steel strip between two magnets, shaken at a steady rate, can settle near either magnet or jump between them. Its path soon becomes a tangle. Poincaré's idea was to look only once per push. A motion that repeats leaves a few dots, and a chaotic one leaves a folded pattern with fine layers.":
+    "Ang manipis na bakal sa pagitan ng dalawang magnet, kapag inuga sa pirming ritmo, ay maaaring tumigil malapit sa isa sa mga magnet o tumalon-talon sa pagitan nila. Di magtatagal, gusot na ang landas nito. Ang ideya ni Poincaré ay tumingin lang nang isang beses bawat tulak. Kaunting tuldok ang iniiwan ng galaw na umuulit, at tiklop-tiklop na hugis na may pinong suson ang iniiwan ng chaotic.",
+  "Small push":
+    "Mahinang tulak",
+  "Doubled":
+    "Nadoble",
+  "Five-cycle":
+    "Limahang cycle",
+  "Chaos":
+    "Chaos",
+  "Order again":
+    "Ayos ulit",
+  "every push":
+    "bawat tulak",
+  "Bessel function and a partial sum of its Frobenius series":
+    "Bessel function at partial sum ng Frobenius series nito",
+  "Bessel function from its series":
+    "Bessel function mula sa series nito",
+  "true function":
+    "totoong function",
+  "zeros":
+    "mga zero",
+  "First zeros":
+    "Mga unang zero",
+  "The Frobenius method on this equation":
+    "Ang Frobenius method sa equation na ito",
+  "Order {0}":
+    "Order {0}",
+  "Terms after the first":
+    "Mga term pagkatapos ng una",
+  "At {0} the coefficient of {1} vanishes, so an ordinary power series can fail. Both {2} and {3} behave well there, so the point is regular singular. Try {4}":
+    "Sa {0}, nagiging zero ang coefficient ng {1}, kaya maaaring pumalya ang karaniwang power series. Maayos ang {2} at {3} doon, kaya regular singular ang punto. Subukan ang {4}",
+  "The lowest power gives the indicial equation: {0}":
+    "Mula sa pinakamababang power ang indicial equation: {0}",
+  "Take {0}. Matching the other powers gives {1} and {2}":
+    "Kunin ang {0}. Sa pagtutugma ng ibang power, {1} at {2}",
+  "Only even powers survive. With the standard choice of {0} the result is {1}":
+    "Mga even power lang ang natitira. Sa karaniwang pagpili ng {0}, ang resulta ay {1}",
+  "The two roots are equal, so there is only one series of this kind. The second solution contains {0} and is infinite at {1}. It is written {2}.":
+    "Magkapareho ang dalawang root, kaya iisa lang ang ganitong series. May {0} ang ikalawang solusyon at infinite ito sa {1}. Isinusulat ito bilang {2}.",
+  "Singular points: Frobenius and Bessel":
+    "Mga singular point: Frobenius at Bessel",
+  "Bessel's equation {0} appears whenever a round object carries heat, current or vibration. Alternating current crowding toward the surface of a round conductor is one case. Its zeros give the pitches of a drum.":
+    "Lumilitaw ang Bessel's equation na {0} kapag may bilog na bagay na nagdadala ng init, current o vibration. Isang halimbawa ang alternating current na nagsisiksikan malapit sa ibabaw ng bilog na conductor. Mula sa mga zero nito ang mga tono ng tambol.",
+  "The roots differ by the whole number {0}, and here the root {1} gives no new series. The second solution contains {2} and is infinite at {3}. It is written {4}.":
+    "Whole number na {0} ang pagitan ng mga root, at dito ay walang bagong series mula sa root na {1}. May {2} ang ikalawang solusyon at infinite ito sa {3}. Isinusulat ito bilang {4}.",
+  "A metal bar held between two end blocks. Twenty-five glass thermometers stand along it, and the height of the column in each one is the temperature of the bar at that place.":
+    "Metal na bar na hawak ng dalawang bloke sa dulo. Dalawampu't limang thermometer na salamin ang nakatayo rito, at ang taas ng likido sa bawat isa ang temperatura ng bar sa lugar na iyon.",
+  "Fourier amplitudes by mode number":
+    "Mga Fourier amplitude ayon sa mode number",
+  "Size of each mode in the sum":
+    "Laki ng bawat mode sa sum",
+  "Half-life of the slowest mode":
+    "Half-life ng pinakamabagal na mode",
+  "Number of terms {0}":
+    "Bilang ng term {0}",
+  "Held cold":
+    "Pinananatiling malamig",
+  "Insulated":
+    "May insulation",
+  "Ends of the bar":
+    "Mga dulo ng bar",
+  "Insulate the ends":
+    "Lagyan ng insulation ang mga dulo",
+  "No heat can leave, so the bar levels out at its starting average, {0}. The slope is zero at both ends, which cosines do on their own.":
+    "Walang init na makalabas, kaya pumapantay ang bar sa average nito sa simula, {0}. Zero ang slope sa magkabilang dulo, na kusang ginagawa ng mga cosine.",
+  "Cool it from both ends again":
+    "Palamigin ulit mula sa magkabilang dulo",
+  "Now everything drains away. The end conditions decide the final state, and the starting shape only decides how it gets there.":
+    "Ngayon, nauubos ang lahat. Ang mga kondisyon sa dulo ang nagpapasya ng huling estado, at ang panimulang hugis ay kung paano lang makarating doon.",
+  "Insulated ends and cosine series":
+    "Mga dulong may insulation at cosine series",
+  "If no heat crosses the ends, the condition is on the slope: {0}. Separation of variables then allows {1} with {2}, and {3}":
+    "Kung walang init na tumatawid sa mga dulo, nasa slope ang kondisyon: {0}. Kaya sa separation of variables, {1} ang puwede na may {2}, at {3}",
+  "The {0} mode is a constant and never decays. Its size {1} is the average starting temperature. The others are {2}.":
+    "Constant ang mode na {0} at hindi kailanman lumiliit. Ang laki nitong {1} ay ang average na panimulang temperatura. Ang iba ay {2}.",
+  "Heat map of the steady temperature in a square plate":
+    "Heat map ng steady temperature sa parisukat na plate",
+  "Steady temperature of a square plate":
+    "Steady temperature ng parisukat na plate",
+  "hot":
+    "mainit",
+  "equal temperature":
+    "magkaparehong temperatura",
+  "Temperature at the center":
+    "Temperatura sa gitna",
+  "Average of the four edges":
+    "Average ng apat na gilid",
+  "Top edge":
+    "Itaas na gilid",
+  "Right edge":
+    "Kanang gilid",
+  "Bottom edge":
+    "Ibabang gilid",
+  "Left edge":
+    "Kaliwang gilid",
+  "Highest sine used":
+    "Pinakamataas na sine na ginamit",
+  "Laplace's equation: where heat settles":
+    "Laplace's equation: kung saan pumapanatag ang init",
+  "Wait long enough and {0} becomes zero. In two dimensions what remains is Laplace's equation, {1}. It also governs voltage between conductors, so the picture below doubles as a map of an electric field with the edges held at fixed voltages.":
+    "Maghintay nang matagal at magiging zero ang {0}. Sa dalawang dimension, ang naiiwan ay ang Laplace's equation, {1}. Sumusunod din dito ang voltage sa pagitan ng mga conductor, kaya mapa rin ng electric field ang larawan sa ibaba, na may pirming voltage ang mga gilid.",
+  "Separation of variables again gives sines, now paired with hyperbolic sines. With only the top edge at temperature {0}, {1} Add one such solution per edge. Every interior value is the average of the values on any circle around it, so the hottest and coldest points always lie on the boundary.":
+    "Mga sine ulit ang bigay ng separation of variables, kapares na ng mga hyperbolic sine. Kapag itaas na gilid lang ang may temperaturang {0}, {1} Magdagdag ng isang ganitong solusyon bawat gilid. Bawat halaga sa loob ay average ng mga halaga sa alinmang bilog sa paligid nito, kaya laging nasa gilid ang pinakamainit at pinakamalamig na punto.",
+  "Solution started at the left end for the chosen value of lambda":
+    "Solusyong nagsimula sa kaliwang dulo para sa napiling lambda",
+  "Shoot from the left end":
+    "Tumira mula sa kaliwang dulo",
+  "{0}, scaled":
+    "{0}, naka-scale",
+  "an eigenfunction: both ends fit":
+    "eigenfunction: tugma ang dalawang dulo",
+  "Mismatch at the right end as a function of lambda":
+    "Mintis sa kanang dulo ayon sa lambda",
+  "Miss at the right end":
+    "Mintis sa kanang dulo",
+  "miss":
+    "mintis",
+  "eigenvalues":
+    "mga eigenvalue",
+  "Miss at {0}":
+    "Mintis sa {0}",
+  "Zeros between the ends":
+    "Mga zero sa pagitan ng mga dulo",
+  "Eigenvalues up to {0}":
+    "Mga eigenvalue hanggang {0}",
+  "Trial value {0}":
+    "Sinusubukang halaga {0}",
+  "Stiffness of the end {0}":
+    "Stiffness ng dulo {0}",
+  "Held at zero":
+    "Nakapirmi sa zero",
+  "Free slope":
+    "Malayang slope",
+  "Elastic":
+    "Elastic",
+  "Right end":
+    "Kanang dulo",
+  "Product of two sine functions with positive and negative area":
+    "Product ng dalawang sine na may positive at negative na area",
+  "Product of two eigenfunctions":
+    "Product ng dalawang eigenfunction",
+  "counts as positive":
+    "binibilang na positive",
+  "counts as negative":
+    "binibilang na negative",
+  "Net area":
+    "Net area",
+  "First number {0}":
+    "Unang numero {0}",
+  "Second number {0}":
+    "Ikalawang numero {0}",
+  "Go to the next eigenvalue":
+    "Pumunta sa susunod na eigenvalue",
+  "Find the first note":
+    "Hanapin ang unang nota",
+  "{0} fits half a wave between the ends. The others are {1}, {2} and so on.":
+    "Kasya ang kalahating alon sa pagitan ng mga dulo sa {0}. Ang iba ay {1}, {2} at iba pa.",
+  "Land in between":
+    "Pumagitna",
+  "The curve overshoots the right end. No scaling can fix that, so the only solution that fits both ends is {0}.":
+    "Nagmimintis ang curve sa kanang dulo. Hindi ito maaayos ng anumang scale, kaya ang tanging solusyong tugma sa dalawang dulo ay {0}.",
+  "Free the end":
+    "Palayain ang dulo",
+  "Now the slope must vanish at {0}, so a quarter wave fits: {1}.":
+    "Dapat nang zero ang slope sa {0}, kaya kasya ang sangkapat na alon: {1}.",
+  "Stiffen the end":
+    "Patigasin ang dulo",
+  "As {0} grows from {1} the eigenvalues slide from the free-end values toward the held-end values. They solve {2}, which has no neat formula.":
+    "Habang lumalaki ang {0} mula {1}, dumudulas ang mga eigenvalue mula sa halaga ng malayang dulo papunta sa halaga ng nakapirming dulo. Nilulutas nila ang {2}, na walang simpleng formula.",
+  "Sturm-Liouville form":
+    "Sturm-Liouville form",
+  "Almost every eigenvalue problem from physics fits {0} with one condition at each end, and with {1} and {2} positive.":
+    "Halos lahat ng eigenvalue problem sa physics ay tugma sa {0} na may isang kondisyon sa bawat dulo, at positive ang {1} at {2}.",
+  "Then four things are certain. The eigenvalues are real and form a list {0} that grows without limit. Each has one eigenfunction, up to scaling. The {1}th eigenfunction has {2} zeros between the ends. Different eigenfunctions are orthogonal with weight {3}: {4}":
+    "Kaya apat na bagay ang tiyak. Real ang mga eigenvalue at bumubuo ng listahang {0} na lumalaki nang walang hangganan. Bawat isa ay may iisang eigenfunction, maliban sa scale. Ang ika-{1} na eigenfunction ay may {2} zero sa pagitan ng mga dulo. Orthogonal ang magkakaibang eigenfunction na may weight na {3}: {4}",
+  "Any second-order equation {0} can be put in this form by multiplying by {1}.":
+    "Anumang second-order equation na {0} ay mailalagay sa anyong ito kapag minultiply sa {1}.",
+  "Example: when does a column buckle?":
+    "Halimbawa: kailan bumabaluktot ang haligi?",
+  "A slender column of length {0}, pinned at both ends and pressed by a force {1}, bends according to {2}. This is the problem above with {3}.":
+    "Ang payat na haligi na may habang {0}, naka-pin sa dalawang dulo at iniipit ng puwersang {1}, ay bumabaluktot ayon sa {2}. Ito ang problema sa itaas na may {3}.",
+  "Below the first eigenvalue the only shape is straight. At {0} a bent shape becomes possible. This is Euler's buckling load. Halving the length makes the column four times as strong.":
+    "Sa ibaba ng unang eigenvalue, tuwid lang ang hugis. Sa {0}, nagiging posible ang baluktot na hugis. Ito ang buckling load ni Euler. Kapag hinati ang haba sa dalawa, apat na beses na mas matibay ang haligi.",
+  "Why eigenfunctions make good building blocks":
+    "Bakit mabuting bloke ang mga eigenfunction",
+  "Multiply two different ones and the positive and negative areas cancel exactly. That is orthogonality, and it lets you find each coefficient of a series on its own.":
+    "I-multiply ang dalawang magkaiba at eksaktong nagkakanselahan ang positive at negative na area. Iyan ang orthogonality, at dahil dito ay mahahanap nang hiwa-hiwalay ang bawat coefficient ng series.",
+  "Expanding in eigenfunctions":
+    "Pag-expand gamit ang mga eigenfunction",
+  "Any reasonable function can be written as {0}, with {1} Fourier sine and cosine series are two cases. Bessel functions give the series for round shapes, with weight {2}.":
+    "Maisusulat ang anumang makatwirang function bilang {0}, na may {1} Dalawang halimbawa ang Fourier sine at cosine series. Mga Bessel function ang bumubuo ng series para sa mga bilog na hugis, na may weight na {2}.",
+  "The same idea solves problems with a force. For {0} with the same end conditions, expand both sides and match: each coefficient is {1}. If {2} is an eigenvalue, there is a solution only when {3} is orthogonal to that eigenfunction. This is resonance again.":
+    "Nilulutas din ng ideyang ito ang mga problemang may puwersa. Para sa {0} na may parehong kondisyon sa mga dulo, i-expand ang magkabilang panig at itugma: ang bawat coefficient ay {1}. Kung eigenvalue ang {2}, may solusyon lang kapag orthogonal ang {3} sa eigenfunction na iyon. Resonance ulit ito.",
+  "Only certain numbers fit both ends":
+    "Ilang numero lang ang tugma sa dalawang dulo",
+  "So far both conditions sat at the starting point. Put one at each end and most values of {0} allow only {1}. The special values that allow more are eigenvalues. They set the notes of a string and the load that buckles a column.":
+    "Hanggang ngayon, nasa simula ang dalawang kondisyon. Ilagay ang isa sa bawat dulo at halos lahat ng halaga ng {0} ay {1} lang ang pinapayagan. Eigenvalue ang tawag sa mga espesyal na halagang nagpapahintulot ng higit pa. Sila ang nagtatakda ng mga nota ng kuwerdas at ng kargang nagpapabaluktot sa haligi.",
+  "{0} fits the left end. The right end needs {1}. So {2}.":
+    "Tugma ang {0} sa kaliwang dulo. Kailangan ng kanang dulo ang {1}. Kaya {2}.",
+  "For {0} with {1} and {2}, what is {3}?":
+    "Para sa {0} na may {1} at {2}, ano ang {3}?",
+  "λ":
+    "λ",
+  "Picard iterates and the true solution":
+    "Mga Picard iterate at ang totoong solusyon",
+  "Guesses closing in on the solution":
+    "Mga hula na lumalapit sa solusyon",
+  "true solution":
+    "totoong solusyon",
+  "earlier guesses":
+    "mga naunang hula",
+  "current guess":
+    "kasalukuyang hula",
+  "Error at {0}":
+    "Error sa {0}",
+  "y' = y":
+    "y' = y",
+  "y' = x − y":
+    "y' = x − y",
+  "y' = x² + y²":
+    "y' = x² + y²",
+  "y' = cos(xy)":
+    "y' = cos(xy)",
+  "Number of improvements {0}":
+    "Bilang ng pagpapahusay {0}",
+  "Several solutions of the same equation leaving the axis at different times":
+    "Ilang solusyon ng iisang equation na umaalis sa axis sa magkakaibang oras",
+  "Many solutions through one point":
+    "Maraming solusyon sa iisang punto",
+  "other solutions":
+    "ibang solusyon",
+  "Leave the axis at {0}":
+    "Umalis sa axis sa {0}",
+  "Phase plane with level circles of the Lyapunov function":
+    "Phase plane na may mga level circle ng Lyapunov function",
+  "Path and level curves of {0}":
+    "Landas at mga level curve ng {0}",
+  "{0} constant":
+    "{0} constant",
+  "path":
+    "landas",
+  "Value of the Lyapunov function against time":
+    "Halaga ng Lyapunov function ayon sa oras",
+  "{0} along the path":
+    "{0} sa kahabaan ng landas",
+  "The origin is":
+    "Ang origin ay",
+  "Linear picture":
+    "Linear na larawan",
+  "Strength {0}":
+    "Lakas {0}",
+  "stable, paths come in":
+    "stable, papasok",
+  "a center":
+    "center",
+  "Picard's method":
+    "Picard's method",
+  "Integrate {0} from the starting point. The equation becomes {1} The unknown is on both sides, so guess and improve: put a guess on the right, and take what comes out as the next guess.":
+    "I-integrate ang {0} mula sa simula. Nagiging {1} ang equation. Nasa magkabilang panig ang hinahanap, kaya humula at pahusayin: ilagay ang hula sa kanan, at ang lalabas ang susunod na hula.",
+  "For {0}, {1}, starting from the constant {2}, the guesses are {3} They build the series for {4} one term at a time.":
+    "Para sa {0}, {1}, simula sa constant na {2}, ang mga hula ay {3} Binubuo nila ang series ng {4} nang paisa-isang term.",
+  "What the theorem says":
+    "Ang sinasabi ng theorem",
+  "Suppose {0} is continuous near {1} and satisfies a Lipschitz condition: {2} This holds whenever {3} is bounded by {4}. Then exactly one solution passes through the point, on some interval around {5}, and Picard's guesses converge to it.":
+    "Ipagpalagay na continuous ang {0} malapit sa {1} at sumusunod sa Lipschitz condition: {2} Totoo ito kapag hindi lumalampas sa {4} ang {3}. Kaya iisang solusyon lang ang dumaraan sa punto, sa isang interval sa paligid ng {5}, at nagko-converge dito ang mga hula ni Picard.",
+  "The same {0} limits how errors spread. Two solutions that start a distance {1} apart are at most {2} apart at {3}, for as long as both stay in the region.":
+    "Nililimitahan din ng {0} ang pagkalat ng error. Ang dalawang solusyong nagsimula sa layong {1} ay hindi lalampas sa layong {2} sa {3}, hangga't nasa loob sila ng region.",
+  "Watch eˣ appear":
+    "Panooring lumitaw ang eˣ",
+  "Each improvement extends the good stretch on both sides of the start.":
+    "Bawat pagpapahusay ay nagpapahaba sa tamang bahagi sa magkabilang gilid ng simula.",
+  "Run into a blow-up":
+    "Sumalubong sa pagsabog",
+  "{0} with {1} becomes infinite just before {2}. The guesses are finite everywhere, but past that point they converge to nothing. The theorem only promised an interval.":
+    "Nagiging infinite ang {0} na may {1} bago mag-{2}. Finite ang mga hula kahit saan, pero lampas sa puntong iyon ay wala silang pinupuntahan. Isang interval lang ang ipinangako ng theorem.",
+  "Start from a poor guess":
+    "Magsimula sa maling hula",
+  "Every guess passes through the starting point, because the integral is zero there. Add improvements and the fit spreads outward.":
+    "Dumaraan sa simula ang bawat hula, dahil zero ang integral doon. Magdagdag ng pagpapahusay at lumalawak ang pagtutugma.",
+  "Go backward too":
+    "Pumunta rin paatras",
+  "Nothing in the method prefers the future. The left half converges just as the right half does.":
+    "Walang pinapaboran ang paraan. Nagko-converge ang kaliwa gaya ng kanan.",
+  "When uniqueness fails":
+    "Kapag hindi iisa ang solusyon",
+  "Take {0} with {1}. One solution is {2}. Another is {3}. In fact you may follow the axis for as long as you like and then leave. The derivative {4} is infinite at {5}, so the Lipschitz condition fails there.":
+    "Kunin ang {0} na may {1}. Isang solusyon ang {2}. Isa pa ang {3}. Sa katunayan, puwede mong sundan ang axis hangga't gusto mo at saka umalis. Infinite ang derivative na {4} sa {5}, kaya hindi natutupad doon ang Lipschitz condition.",
+  "All of these pass through the origin and obey the equation at every point. A computer started at {0} stays at zero and gives no warning.":
+    "Dumaraan ang lahat ng ito sa origin at sumusunod sa equation sa bawat punto. Ang computer na nagsimula sa {0} ay mananatili sa zero at walang babala.",
+  "Stability without solving: Lyapunov's method":
+    "Stability nang hindi nilulutas: Lyapunov's method",
+  "The linear picture cannot decide a center. Look instead for a function {0} that is zero at the equilibrium, positive around it, and tells you which way paths cross its level curves. If {1} never increases along paths, the equilibrium is stable. If it strictly decreases, paths come in to it.":
+    "Hindi mapagpapasyahan ng linear na larawan ang isang center. Maghanap na lang ng function na {0} na zero sa equilibrium, positive sa paligid nito, at nagsasabi kung saan tumatawid ang mga landas sa mga level curve nito. Kung hindi kailanman tumataas ang {1} sa mga landas, stable ang equilibrium. Kung laging bumababa, pumapasok dito ang mga landas.",
+  "The sign of {0} decides everything, although it never shows up in the linear system. For machines and circuits, the stored energy is usually the first {1} to try.":
+    "Ang sign ng {0} ang nagpapasya ng lahat, kahit hindi ito lumilitaw sa linear system. Sa mga makina at circuit, ang nakaimbak na enerhiya ang karaniwang unang {1} na sinusubukan.",
+  "Does a solution exist, and can you trust it?":
+    "May solusyon ba, at mapagkakatiwalaan mo ba ito?",
+  "Before trusting a formula or a computer, ask three questions. Is there a solution? Is there only one? Do small errors stay small? Picard answered the first two with a method you can watch at work.":
+    "Bago magtiwala sa formula o computer, magtanong ng tatlong bagay. May solusyon ba? Iisa lang ba? Nananatili bang maliit ang maliliit na error? Sinagot ni Picard ang unang dalawa gamit ang paraang mapapanood mong gumagana.",
+  "Both {0} and {1} are continuous near the starting point, so exactly one solution passes through it.":
+    "Continuous ang {0} at {1} malapit sa simula, kaya iisang solusyon lang ang dumaraan dito.",
+  "Yes, near the starting point":
+    "Oo, malapit sa simula",
+  "No, the condition fails there":
+    "Hindi, hindi natutupad ang kondisyon doon",
+  "Does the theorem promise a unique solution of {0} with {1}?":
+    "Nangangako ba ang theorem ng iisang solusyon ng {0} na may {1}?",
+  "V":
+    "V",
+  "solution has blown up":
+    "sumabog na ang solusyon",
+  "unstable, paths leave":
+    "unstable, palabas",
+  "a center, paths close":
+    "center, sumasara",
+  "Twenty-four kinds of problem with fresh numbers every time. Answers count when they are within about {0}%.":
+    "Dalawampu't apat na uri ng problema na may bagong numero bawat beses. Tama ang sagot kapag nasa loob ng humigit-kumulang {0}%.",
+  "Cauchy-Euler exponents":
+    "Mga Cauchy-Euler exponent",
+  "Annihilators":
+    "Mga annihilator",
+  "Coupled modes":
+    "Mga coupled mode",
+  "Matrix exponential":
+    "Matrix exponential",
+  "Indicial equation":
+    "Indicial equation",
+  "Boundary eigenvalues":
+    "Mga boundary eigenvalue",
+  "Picard iteration":
+    "Picard iteration",
+  "Checking for uniqueness":
+    "Pagsuri kung iisa ang solusyon",
+  "A body of mass {0} kg falls with drag force {1} newtons, where {2} is in m/s. Use {3}. What speed does it approach?":
+    "Bumabagsak ang bagay na may mass na {0} kg na may drag na {1} newton, kung saan ang {2} ay nasa m/s. Gamitin ang {3}. Anong bilis ang nilalapitan nito?",
+  "Newton's law is {0}. Set {1}: {2} m/s.":
+    "Ang batas ni Newton ay {0}. Itakda ang {1}: {2} m/s.",
+  "Speed in m/s":
+    "Bilis sa m/s",
+  "Which trial solution fits {0}?":
+    "Aling trial solution ang tugma sa {0}?",
+  "The force is annihilated by {0}. The left side has the roots {1} and {2}, and the number of them equal to {3} is {4}. Multiply {5} by {6} that many times.":
+    "Binubura ng {0} ang puwersa. Ang mga root ng kaliwang panig ay {1} at {2}, at ang bilang ng katumbas ng {3} ay {4}. I-multiply ang {5} sa {6} nang ganoon karaming beses.",
+  "Two equal carts of mass {0} are held to the walls by springs of stiffness {1} and joined by a spring of stiffness {2}. What is the higher natural frequency?":
+    "Dalawang magkaparehong kariton na may mass na {0} ang nakakabit sa pader gamit ang mga spring na may stiffness na {1} at pinagdugtong ng spring na may stiffness na {2}. Ano ang mas mataas na natural frequency?",
+  "The matrix is {0}. Its eigenvalues are {1} and {2}. The larger one belongs to the carts moving in opposite directions, and {3}.":
+    "Ang matrix ay {0}. Ang mga eigenvalue nito ay {1} at {2}. Ang mas malaki ay sa mga karitong magkasalungat ang galaw, at {3}.",
+  "Frequency in rad/s":
+    "Frequency sa rad/s",
+  "Near {0} an equation has {1} and {2}. What is the larger root of its indicial equation?":
+    "Malapit sa {0}, may {1} at {2} ang isang equation. Ano ang mas malaking root ng indicial equation nito?",
+  "The indicial equation is {0}, or {1}. Its roots are {2} and {3}.":
+    "Ang indicial equation ay {0}, o {1}. Ang mga root nito ay {2} at {3}.",
+  "Larger root {0}":
+    "Mas malaking root {0}",
+  "Start Picard's method for {0}, {1} from the constant guess {2}. What does the second improvement give at {3}?":
+    "Simulan ang Picard's method para sa {0}, {1} mula sa constant na hulang {2}. Ano ang bigay ng ikalawang pagpapahusay sa {3}?",
+  "The first improvement is {0}. Put it back in the integral: {1}. At {2} this is {3}.":
+    "Ang unang pagpapahusay ay {0}. Ibalik ito sa integral: {1}. Sa {2}, ito ay {3}.",
+  "Value at {0}":
+    "Halaga sa {0}",
+  "The slope {0} is infinite at {1}, so the Lipschitz condition fails. Besides {2}, other solutions leave the axis.":
+    "Infinite ang derivative na {0} sa {1}, kaya hindi natutupad ang Lipschitz condition. Bukod sa {2}, may ibang solusyong umaalis sa axis.",
+  "every {0} pushes":
+    "bawat {0} tulak",
+  "The roots differ by {0}, yet here the root {1} still gives a second series, {2}. It is infinite at {3}. For {4} the two are {5} and {6}, each divided by {7} and scaled.":
+    "{0} ang pagitan ng mga root, pero dito ay may ikalawang series pa rin mula sa root na {1}, ang {2}. Infinite ito sa {3}. Para sa {4}, ang dalawa ay {5} at {6}, bawat isa ay hinati sa {7} at naka-scale.",
 };

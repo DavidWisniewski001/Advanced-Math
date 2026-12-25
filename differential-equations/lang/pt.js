@@ -1362,4 +1362,880 @@ I18N.pt = {
     "Resolvidos sem abrir a resolução: {0}.",
   "The pen has reached the end of its travel at {0}. The equation's answer is larger; read it from the graphs.":
     "A caneta chegou ao fim do curso em {0}. A resposta da equação é maior; leia-a nos gráficos.",
+  "Solving by hand":
+    "Resolver à mão",
+  "Variable coefficients":
+    "Coeficientes variáveis",
+  "Higher-order equations":
+    "Equações de ordem superior",
+  "Matrix methods":
+    "Métodos matriciais",
+  "Eigenvalue problems":
+    "Problemas de autovalores",
+  "Existence and stability":
+    "Existência e estabilidade",
+  "Solution of the chosen first-order model against time":
+    "Solução do modelo de primeira ordem escolhido em função do tempo",
+  "Model and its limit":
+    "O modelo e seu limite",
+  "Building through the day":
+    "Um prédio ao longo do dia",
+  "Falling with squared drag":
+    "Queda com arrasto quadrático",
+  "Model":
+    "Modelo",
+  "c":
+    "c",
+  "inside":
+    "dentro",
+  "outside":
+    "fora",
+  "Time constant {0} (h)":
+    "Constante de tempo {0} (h)",
+  "Daily swing outside {0} (°C)":
+    "Oscilação diária lá fora {0} (°C)",
+  "Heating {0} (°C per hour)":
+    "Aquecimento {0} (°C por hora)",
+  "Newton's law of cooling with a moving target. Outside, {0} is coldest at midnight. The building smooths the swing and runs late, and a longer time constant does more of both.":
+    "É a lei de resfriamento de Newton com um alvo que se move. Lá fora, {0} é mais fria à meia-noite. O prédio suaviza a oscilação e fica atrasado; uma constante de tempo maior acentua as duas coisas.",
+  "Swing inside":
+    "Oscilação dentro",
+  "Runs late by":
+    "Atraso",
+  "± {0} °C":
+    "± {0} °C",
+  "{0} h":
+    "{0} h",
+  "Buildings and falling bodies":
+    "Prédios e corpos em queda",
+  "The balance idea carries over. Heat flows in and out of a building, and forces add up on a falling body. Pick a model and compare how each one settles.":
+    "A ideia do balanço também vale aqui. O calor entra e sai de um prédio, e as forças se somam em um corpo em queda. Escolha um modelo e compare como cada um se estabiliza.",
+  "t (h)":
+    "t (h)",
+  "°C":
+    "°C",
+  "speed":
+    "velocidade",
+  "terminal speed":
+    "velocidade terminal",
+  "Mass {0} (kg)":
+    "Massa {0} (kg)",
+  "Drag {0} (N·s/m)":
+    "Arrasto {0} (N·s/m)",
+  "Starting speed {0} (m/s)":
+    "Velocidade inicial {0} (m/s)",
+  "Gravity pulls with {0} and drag pushes back with {1}. They balance at the terminal speed {2}, which the solution {3} approaches.":
+    "A gravidade puxa com {0} e o arrasto empurra de volta com {1}. Eles se equilibram na velocidade terminal {2}, da qual a solução {3} se aproxima.",
+  "Terminal speed":
+    "Velocidade terminal",
+  "Time constant":
+    "Constante de tempo",
+  "{0} m/s":
+    "{0} m/s",
+  "{0} s":
+    "{0} s",
+  "t (s)":
+    "t (s)",
+  "v (m/s)":
+    "v (m/s)",
+  "Drag {0} (kg/m)":
+    "Arrasto {0} (kg/m)",
+  "Fast bodies in air feel drag close to {0}. The equation is nonlinear but separable. From rest {1}, with terminal speed {2}.":
+    "Corpos rápidos no ar sentem um arrasto próximo de {0}. A equação é não linear, mas separável. A partir do repouso {1}, com velocidade terminal {2}.",
+  "Homogeneous":
+    "Homogênea",
+  "Special factor":
+    "Fator especial",
+  "Does the right side depend only on {0}?":
+    "O lado direito depende só de {0}?",
+  "Homogeneous. Substitute {0}.":
+    "Homogênea. Substitua {0}.",
+  "Is {0} a function of {1} alone?":
+    "{0} é função apenas de {1}?",
+  "Multiply by {0} to make it exact.":
+    "Multiplique por {0} para torná-la exata.",
+  "Most first-order equations you can solve on paper fit one of six forms. Choose a form, set its coefficients, and work through the solution one step at a time.":
+    "A maioria das equações de primeira ordem que dá para resolver no papel tem uma de seis formas. Escolha uma, defina seus coeficientes e siga a solução passo a passo.",
+  "The right side depends on {0} and {1} only through the ratio {2}. That is what homogeneous means here.":
+    "O lado direito depende de {0} e {1} só por meio da razão {2}. É isso que homogênea significa aqui.",
+  "Substitute {0}. Then {1} and {2}: {3}":
+    "Substitua {0}. Então {1} e {2}: {3}",
+  "The {0} cancels and the rest separates: {1}":
+    "O {0} se cancela e o resto se separa: {1}",
+  "Return to {0} and use {1}: {2} The solution ends where the root reaches zero.":
+    "Volte para {0} e use {1}: {2} A solução termina onde a raiz chega a zero.",
+  "Test for exactness: {0} They differ, so the equation is not exact.":
+    "Teste se é exata: {0} Elas diferem, então a equação não é exata.",
+  "Look for a factor that depends on {0} alone. It exists when this ratio has no {1} in it: {2}":
+    "Procure um fator que dependa só de {0}. Ele existe quando esta razão não contém {1}: {2}",
+  "So the factor is {0} If the ratio had failed, {1} might have depended on {2} alone and given a factor {3}.":
+    "Então o fator é {0} Se a razão tivesse falhado, {1} poderia depender só de {2} e dar um fator {3}.",
+  "Multiply through. The new equation is exact: {0}":
+    "Multiplique tudo. A nova equação é exata: {0}",
+  "Its solutions are the curves {0} and the point {1} gives {2}.":
+    "Suas soluções são as curvas {0} e o ponto {1} dá {2}.",
+  "Exact solution with the numerical estimates":
+    "Solução exata com as estimativas numéricas",
+  "Taylor {0}":
+    "Taylor {0}",
+  "Taylor error":
+    "Erro de Taylor",
+  "The four recipes":
+    "As quatro receitas",
+  "<strong>Taylor {0}</strong> adds the curvature term of the Taylor series: {1} It has the same order as Heun, but you must work out the derivatives of {2} by hand first.":
+    "<strong>Taylor {0}</strong> acrescenta o termo de curvatura da série de Taylor: {1} Tem a mesma ordem que Heun, mas antes é preciso calcular à mão as derivadas de {2}.",
+  "A method of order {0} has a total error close to a constant times {1} once {2} is small. Halve {3} and the error falls by {4}: {5} times for Euler, {6} for Heun and Taylor {7}, {8} for Runge-Kutta {9}. In the lower graph that is the steepness of each line.":
+    "Um método de ordem {0} tem erro total próximo de uma constante vezes {1} quando {2} é pequeno. Reduza {3} à metade e o erro é dividido por {4}: {5} para Euler, {6} para Heun e Taylor {7}, {8} para Runge-Kutta {9}. No gráfico de baixo, isso é a inclinação de cada linha.",
+  "Exponents":
+    "Expoentes",
+  "Solving a Cauchy-Euler equation":
+    "Resolvendo uma equação de Cauchy-Euler",
+  "Try {0}. Each derivative lowers the power by one and the matching {1} in front raises it again, so {2} cancels.":
+    "Tente {0}. Cada derivada baixa a potência em um e o {1} que a acompanha a sobe de novo, então {2} se cancela.",
+  "Solution of the Cauchy-Euler equation":
+    "Solução da equação de Cauchy-Euler",
+  "Solution for {0}":
+    "Solução para {0}",
+  "Solution plotted against the logarithm of x":
+    "Solução traçada contra o logaritmo de x",
+  "The same solution against {0}":
+    "A mesma solução contra {0}",
+  "constant-coefficient motion":
+    "movimento com coeficientes constantes",
+  "Substitute {0} and divide by {1}: {2}":
+    "Substitua {0} e divida por {1}: {2}",
+  "Complex powers mean {0}, so the solutions swing in {1}: {2}":
+    "Potências complexas significam {0}, então as soluções oscilam em {1}: {2}",
+  "At {0} the logarithm is zero. So {1} and {2}.":
+    "Em {0} o logaritmo é zero. Então {1} e {2}.",
+  "Why it works: with {0} the equation becomes {1}, which has constant coefficients. The lower graph shows that version.":
+    "Por que funciona: com {0} a equação vira {1}, que tem coeficientes constantes. O gráfico de baixo mostra essa versão.",
+  "Variation of parameters: two coefficient functions and the particular solution":
+    "Variação de parâmetros: duas funções coeficiente e a solução particular",
+  "The two varying constants and the answer":
+    "As duas constantes que variam e a resposta",
+  "Rectified sine |sin t|":
+    "Seno retificado |sen t|",
+  "Fading force {0}/({1}+t)":
+    "Força que se apaga {0}/({1}+t)",
+  "Growing force sec t":
+    "Força que cresce sec t",
+  "Swing toward zero":
+    "Oscile em direção a zero",
+  "Between {0} and {1} there are infinitely many swings, packed closer and closer. Against {2} they are evenly spaced.":
+    "Entre {0} e {1} há infinitas oscilações, cada vez mais juntas. Contra {2} elas ficam igualmente espaçadas.",
+  "Meet a repeated root":
+    "Encontre uma raiz repetida",
+  "{0} has {1} twice. The solution contains {2} and {3}.":
+    "{0} tem {1} duas vezes. A solução contém {2} e {3}.",
+  "Blow up at the origin":
+    "Exploda na origem",
+  "The roots are {0} and {1}. Almost every solution contains {2} and runs off to infinity at {3}, where the equation is singular.":
+    "As raízes são {0} e {1}. Quase toda solução contém {2} e vai para o infinito em {3}, onde a equação é singular.",
+  "Pick out the smooth one":
+    "Fique com a suave",
+  "With {0} the {1} part vanishes and only the straight line {2} is left.":
+    "Com {0} a parte {1} desaparece e só resta a reta {2}.",
+  "Reduction of order: one solution leads to the next":
+    "Redução de ordem: uma solução leva à próxima",
+  "Suppose you know one solution {0} of {1}. Look for a second in the form {2}. The terms in {3} cancel and leave a first-order equation for {4}, whose solution gives {5}":
+    "Suponha que você conhece uma solução {0} de {1}. Procure uma segunda na forma {2}. Os termos em {3} se cancelam e resta uma equação de primeira ordem para {4}, cuja solução dá {5}",
+  "Example: {0} has {1}. Dividing by {2} gives {3}, so {4} and {5}":
+    "Exemplo: {0} tem {1}. Dividindo por {2} temos {3}, então {4} e {5}",
+  "Where a solution is guaranteed":
+    "Onde uma solução é garantida",
+  "Write the equation as {0}. If {1}, {2} and {3} are continuous on an interval around the starting point, exactly one solution fits {4} and {5}, and it lasts across the whole interval.":
+    "Escreva a equação como {0}. Se {1}, {2} e {3} são contínuas em um intervalo em torno do ponto inicial, exatamente uma solução satisfaz {4} e {5}, e ela vale em todo o intervalo.",
+  "For Cauchy-Euler, {0} and {1} break at {2}. A start at {3} is safe for all {4} and promises nothing beyond.":
+    "Em Cauchy-Euler, {0} e {1} falham em {2}. Começar em {3} é seguro para todo {4} e não promete nada além disso.",
+  "Variation of parameters":
+    "Variação de parâmetros",
+  "Undetermined coefficients needs a force from a short list. Variation of parameters takes any continuous force. Start from {0}, let the constants vary, and solve for how they must change. The rectified sine is the output of a diode bridge, a shape no simple trial covers.":
+    "Os coeficientes indeterminados exigem uma força de uma lista curta. A variação de parâmetros aceita qualquer força contínua. Comece com {0}, deixe as constantes variarem e resolva como elas devem mudar. O seno retificado é a saída de uma ponte de diodos, uma forma que nenhuma tentativa simples cobre.",
+  "When the coefficients depend on x":
+    "Quando os coeficientes dependem de x",
+  "Guessing {0} only works when the coefficients are constant. The Cauchy-Euler equation is the friendliest case beyond that: guess a power of {1} instead, and the same three kinds of answer return.":
+    "Tentar {0} só funciona quando os coeficientes são constantes. A equação de Cauchy-Euler é o caso mais amigável depois desse: tente uma potência de {1} e voltam os mesmos três tipos de resposta.",
+  "The powers cancel and leave {0}. The roots are {1} and {2}.":
+    "As potências se cancelam e resta {0}. As raízes são {1} e {2}.",
+  "Larger {0}":
+    "{0} maior",
+  "Substitute {0} into {1}. What is the larger value of {2}?":
+    "Substitua {0} em {1}. Qual é o maior valor de {2}?",
+  "A repeated root gives one power. The second solution carries a logarithm: {0}":
+    "Uma raiz repetida dá uma só potência. A segunda solução traz um logaritmo: {0}",
+  "At {0}: {1} and {2}.":
+    "Em {0}: {1} e {2}.",
+  "Two real roots give two powers: {0}":
+    "Duas raízes reais dão duas potências: {0}",
+  "Wronskian at {0}":
+    "Wronskiano em {0}",
+  "As time goes on":
+    "Com o passar do tempo",
+  "From four roots to the general solution":
+    "De quatro raízes à solução geral",
+  "Four roots in the complex plane":
+    "Quatro raízes no plano complexo",
+  "The four roots":
+    "As quatro raízes",
+  "first pair":
+    "primeiro par",
+  "second pair":
+    "segundo par",
+  "Solution of the fourth-order equation":
+    "Solução da equação de quarta ordem",
+  "Solution released from {0}":
+    "Solução que parte de {0}",
+  "First pair, real part {0}":
+    "Primeiro par, parte real {0}",
+  "First pair, imaginary part {0}":
+    "Primeiro par, parte imaginária {0}",
+  "Second pair, real part {0}":
+    "Segundo par, parte real {0}",
+  "Second pair, imaginary part {0}":
+    "Segundo par, parte imaginária {0}",
+  "dies away":
+    "se apaga",
+  "Substitute {0}. The characteristic polynomial factors as {1}":
+    "Substitua {0}. O polinômio característico se fatora como {1}",
+  "Its roots are {0} and {1}.":
+    "Suas raízes são {0} e {1}.",
+  "Each simple real root {0} gives {1}. Each complex pair {2} gives {3} and {4}. Every repetition multiplies by another {5}. Here the building blocks are {6}":
+    "Cada raiz real simples {0} dá {1}. Cada par complexo {2} dá {3} e {4}. Cada repetição multiplica por mais um {5}. Aqui os blocos são {6}",
+  "The general solution is {0}":
+    "A solução geral é {0}",
+  "Check that the four are independent. Their Wronskian, the determinant of the functions and their first three derivatives, equals {0} at {1}. It is not zero, so any starting values can be met.":
+    "Confira que as quatro são independentes. Seu wronskiano, o determinante das funções e de suas três primeiras derivadas, vale {0} em {1}. Não é zero, então qualquer conjunto de valores iniciais pode ser atendido.",
+  "Finding the trial solution with an annihilator":
+    "Achando a solução tentativa com um anulador",
+  "Write {0} for differentiation. An operator that turns the force into zero is called its annihilator. Applying it to both sides leaves an equation with no force, and its extra roots spell out the trial solution.":
+    "Escreva {0} para a derivada. Um operador que transforma a força em zero é chamado de seu anulador. Aplicá-lo aos dois lados deixa uma equação sem força, e suas raízes extras ditam a solução tentativa.",
+  "Force and particular solution against time":
+    "Força e solução particular em função do tempo",
+  "Force and particular solution":
+    "Força e solução particular",
+  "force":
+    "força",
+  "First root of the equation":
+    "Primeira raiz da equação",
+  "Second root of the equation":
+    "Segunda raiz da equação",
+  "Exponent {0} in the force":
+    "Expoente {0} na força",
+  "Power of {0} in the force":
+    "Potência de {0} na força",
+  "In operator form the equation is {0} and with no force its solution is {1}.":
+    "Em forma de operador a equação é {0} e sem força sua solução é {1}.",
+  "The force {0} is wiped out by {1}":
+    "A força {0} é anulada por {1}",
+  "Apply it to both sides: {0} In this new equation the root {1} appears {2} times.":
+    "Aplique-o aos dois lados: {0} Nesta nova equação a raiz {1} aparece {2} vezes.",
+  "The unforced equation already had this root, so those terms are taken. What is new must carry extra powers of {0}: {1}":
+    "A equação sem força já tinha esta raiz, então esses termos já estão tomados. O que é novo deve levar potências extras de {0}: {1}",
+  "Substitute into the original equation and match terms: {0}":
+    "Substitua na equação original e iguale os termos: {0}",
+  "Stack the pairs":
+    "Sobreponha os pares",
+  "Two equal pairs on the imaginary axis give {0}. The motion grows with no force at all, which a single spring cannot do.":
+    "Dois pares iguais no eixo imaginário dão {0}. O movimento cresce sem força nenhuma, o que uma única mola não consegue fazer.",
+  "Four equal real roots":
+    "Quatro raízes reais iguais",
+  "The blocks are {0}, {1}, {2} and {3}. The polynomial is {4}.":
+    "Os blocos são {0}, {1}, {2} e {3}. O polinômio é {4}.",
+  "Bend a beam":
+    "Dobre uma viga",
+  "All four roots at zero give {0}, the equation of an unloaded beam. Its solutions are the cubics {1}.":
+    "As quatro raízes em zero dão {0}, a equação de uma viga sem carga. Suas soluções são os polinômios cúbicos formados com {1}.",
+  "Tip one pair over":
+    "Tombe um dos pares",
+  "One pair in the right half is enough. However strongly the other decays, the growing pair wins.":
+    "Basta um par na metade direita. Por mais que o outro decaia, o par que cresce vence.",
+  "The theory in three lines":
+    "A teoria em três linhas",
+  "A linear equation of order {0} is {1} With continuous coefficients, the {2} starting values {3} pick out exactly one solution.":
+    "Uma equação linear de ordem {0} é {1} Com coeficientes contínuos, os {2} valores iniciais {3} determinam exatamente uma solução.",
+  "With {0}, the solutions are all the combinations of {1} independent ones. Test independence with the Wronskian: if it is nonzero at one point, it is nonzero everywhere on the interval.":
+    "Com {0}, as soluções são todas as combinações de {1} soluções independentes. Teste a independência com o wronskiano: se ele não é zero em um ponto, não é zero em todo o intervalo.",
+  "With a force, add any one particular solution. Variation of parameters also carries over, with {0} varying constants and an {1} by {2} determinant.":
+    "Com uma força, some qualquer solução particular. A variação de parâmetros também vale, com {0} constantes que variam e um determinante {1} por {2}.",
+  "Annihilator":
+    "Anulador",
+  "A table of annihilators":
+    "Uma tabela de anuladores",
+  "The annihilator method":
+    "O método do anulador",
+  "Every root adds one building block":
+    "Cada raiz acrescenta um bloco",
+  "A linear equation of order {0} with constant coefficients has {1} roots and {2} basic solutions. Place the roots yourself and watch the equation and its solution follow.":
+    "Uma equação linear de ordem {0} com coeficientes constantes tem {1} raízes e {2} soluções básicas. Coloque você as raízes e veja a equação e sua solução acompanharem.",
+  "The roots are {0} and {1}, so {2}. The starting values are exactly those of {3}, so {4} and the others are zero. Then {5}.":
+    "As raízes são {0} e {1}, então {2}. Os valores iniciais são exatamente os de {3}, então {4} e as outras são zero. Então {5}.",
+  "The equation {0} is third order. Its solution with {1}, {2}, {3} contains no sine or cosine. What is {4}?":
+    "A equação {0} é de terceira ordem. Sua solução com {1}, {2}, {3} não contém seno nem cosseno. Quanto vale {4}?",
+  "keeps going":
+    "continua igual",
+  "can grow":
+    "pode crescer",
+  "The two pairs coincide, so each root is repeated once more.":
+    "Os dois pares coincidem, então cada raiz se repete mais uma vez.",
+  "Its roots are {0} and {1}. The two pairs coincide, so each root is repeated once more.":
+    "Suas raízes são {0} e {1}. Os dois pares coincidem, então cada raiz se repete mais uma vez.",
+  "None of these terms belongs to the unforced solution, so the trial is {0}":
+    "Nenhum desses termos pertence à solução sem força, então a tentativa é {0}",
+  "The input is {0}, and {1} stands for a unit step that switches on at {2}.":
+    "A entrada é {0}, e {1} representa um degrau unitário que liga em {2}.",
+  "Square wave: starts at a, period b":
+    "Onda quadrada: começa em a, período b",
+  "Starting value {0}":
+    "Valor inicial {0}",
+  "Starting rate {0}":
+    "Taxa inicial {0}",
+  "Drive it with a square wave":
+    "Mova com uma onda quadrada",
+  "A period of {0} nearly matches the natural period {1}, so every switch adds to the swing. Set the period to {2} and the output still rings, because the third harmonic of the square wave now hits the natural frequency.":
+    "Um período de {0} quase coincide com o período natural {1}, então cada mudança alimenta a oscilação. Ponha o período em {2} e a saída continua oscilando, porque agora o terceiro harmônico da onda quadrada cai na frequência natural.",
+  "Start it moving":
+    "Comece em movimento",
+  "With {0} the system swings before any input arrives. The two parts of the answer simply add.":
+    "Com {0} o sistema oscila antes de a entrada chegar. As duas partes da resposta simplesmente se somam.",
+  "Systems of equations":
+    "Sistemas de equações",
+  "The transform turns a system of differential equations into ordinary simultaneous equations. Take {0}":
+    "A transformada converte um sistema de equações diferenciais em equações simultâneas comuns. Tome {0}",
+  "Transform both lines: {0} and solve them: {1}":
+    "Transforme as duas linhas: {0} e resolva: {1}",
+  "So {0}, and the second equation gives {1}. Mesh equations for a circuit with several loops are solved this way.":
+    "Então {0}, e a segunda equação dá {1}. As equações de malha de um circuito com vários laços são resolvidas assim.",
+  "A signal that repeats with period {0} has the transform of one period divided by {1}. Here that shortens to the {2} above. Expanding {3} as a geometric series turns the answer into a sum of delayed step responses with alternating signs.":
+    "Um sinal que se repete com período {0} tem como transformada a de um período dividida por {1}. Aqui isso se reduz à {2} acima. Expandir {3} como série geométrica transforma a resposta em uma soma de respostas ao degrau atrasadas, com sinais alternados.",
+  "Transform both sides. The starting values enter here, through {0} and {1}: {2}":
+    "Transforme os dois lados. Os valores iniciais entram aqui, por meio de {0} e {1}: {2}",
+  "Solve for {0} by division. The input and the starting values give separate terms: {1}":
+    "Isole {0} dividindo. A entrada e os valores iniciais dão termos separados: {1}",
+  "Add the part that comes from the starting values. It solves the equation with no input: {0}":
+    "Some a parte que vem dos valores iniciais. Ela resolve a equação sem entrada: {0}",
+  "Two carts on rails between two walls. A spring joins each cart to its wall and a third spring joins the carts to each other. Weights stacked on each cart set its mass.":
+    "Dois carrinhos sobre trilhos entre duas paredes. Uma mola liga cada carrinho à sua parede e uma terceira liga os carrinhos entre si. Os pesos empilhados em cada carrinho definem sua massa.",
+  "Position of both carts against time":
+    "Posição dos dois carrinhos em função do tempo",
+  "Position of each cart":
+    "Posição de cada carrinho",
+  "left cart":
+    "carrinho esquerdo",
+  "right cart":
+    "carrinho direito",
+  "Strength of each mode against time":
+    "Intensidade de cada modo em função do tempo",
+  "How much of each mode":
+    "Quanto há de cada modo",
+  "slow mode":
+    "modo lento",
+  "fast mode":
+    "modo rápido",
+  "Slow mode":
+    "Modo lento",
+  "Fast mode":
+    "Modo rápido",
+  "Finding the modes":
+    "Achando os modos",
+  "Left mass {0}":
+    "Massa esquerda {0}",
+  "Right mass {0}":
+    "Massa direita {0}",
+  "Wall springs {0}":
+    "Molas da parede {0}",
+  "Joining spring {0}":
+    "Mola de união {0}",
+  "Left cart pulled to":
+    "Carrinho esquerdo levado a",
+  "Right cart pulled to":
+    "Carrinho direito levado a",
+  "Divide each line by its mass and collect the terms: {0}":
+    "Divida cada linha por sua massa e agrupe os termos: {0}",
+  "Look for motions where everything swings together: {0}. Substituting gives {1}, so {2} is an eigenvalue of {3}.":
+    "Procure movimentos em que tudo oscile junto: {0}. A substituição dá {1}, então {2} é um autovalor de {3}.",
+  "The characteristic equation is {0} with roots {1} and {2}.":
+    "A equação característica é {0} com raízes {1} e {2}.",
+  "The square roots are the natural frequencies, {0} and {1}. The eigenvectors are the shapes of the modes: {2}":
+    "As raízes quadradas são as frequências naturais, {0} e {1}. Os autovetores são as formas dos modos: {2}",
+  "Split the starting position into the two shapes. Released from rest, {0}":
+    "Decomponha a posição inicial nas duas formas. Soltos do repouso, {0}",
+  "A flag shape moved by the matrix exponential and by a partial sum of its series":
+    "Uma bandeira movida pela exponencial da matriz e por uma soma parcial de sua série",
+  "What {0} does to a flag":
+    "O que {0} faz com uma bandeira",
+  "Largest error in the sum":
+    "Maior erro da soma",
+  "Rotation with decay":
+    "Rotação com decaimento",
+  "Stretch and squeeze":
+    "Esticar e comprimir",
+  "Repeated eigenvalue":
+    "Autovalor repetido",
+  "Shear that stops after one term":
+    "Cisalhamento que para após um termo",
+  "Matrix":
+    "Matriz",
+  "Terms after {0}":
+    "Termos depois de {0}",
+  "Salt in three connected tanks against time":
+    "Sal em três tanques ligados em função do tempo",
+  "Salt in three tanks in a row":
+    "Sal em três tanques em fila",
+  "first":
+    "primeiro",
+  "second":
+    "segundo",
+  "third":
+    "terceiro",
+  "Flow through all three {0} (L/min)":
+    "Vazão pelos três {0} (L/min)",
+  "First tank {0} (L)":
+    "Primeiro tanque {0} (L)",
+  "Second tank {0} (L)":
+    "Segundo tanque {0} (L)",
+  "Third tank {0} (L)":
+    "Terceiro tanque {0} (L)",
+  "Trade energy":
+    "Troque energia",
+  "Pull one cart only. The motion moves over to the other cart and back again, because the two modes slowly drift out of step.":
+    "Puxe só um carrinho. O movimento passa para o outro e depois volta, porque os dois modos saem de sincronia aos poucos.",
+  "Swing together":
+    "Oscilem juntos",
+  "Both the same way: the joining spring never stretches, so only the slow mode moves and {0} has no effect.":
+    "Os dois para o mesmo lado: a mola de união nunca estica, então só o modo lento se move e {0} não influi.",
+  "Swing apart":
+    "Oscilem em sentidos opostos",
+  "Opposite ways: the joining spring works twice as hard. Only the fast mode moves, at {0}.":
+    "Em sentidos opostos: a mola de união trabalha em dobro. Só o modo rápido se move, a {0}.",
+  "Make them unequal":
+    "Deixe-os desiguais",
+  "With different masses the two carts no longer match, and much less motion crosses over.":
+    "Com massas diferentes os carrinhos já não combinam, e bem menos movimento passa de um para o outro.",
+  "The same matrix in coupled circuits":
+    "A mesma matriz em circuitos acoplados",
+  "Take two loops, each with an inductor {0} and a capacitor {1}, joined by a shared capacitor {2}. Kirchhoff's voltage law around each loop gives {3}":
+    "Tome dois laços, cada um com um indutor {0} e um capacitor {1}, ligados por um capacitor compartilhado {2}. A lei das tensões de Kirchhoff em cada laço dá {3}",
+  "This is the cart system with {0}, {1} and {2}. A pair of tuned circuits therefore has two resonant peaks, at {3} and at the higher frequency where the shared capacitor adds stiffness. Moving the peaks apart widens the pass band of a filter.":
+    "É o sistema dos carrinhos com {0}, {1} e {2}. Por isso um par de circuitos sintonizados tem dois picos de ressonância, em {3} e na frequência mais alta em que o capacitor compartilhado acrescenta rigidez. Afastar os picos alarga a banda de passagem de um filtro.",
+  "The matrix exponential":
+    "A exponencial de uma matriz",
+  "For one equation, {0} gives {1}. For a system the same formula holds with a matrix in the exponent: {2}":
+    "Para uma equação, {0} dá {1}. Para um sistema vale a mesma fórmula com uma matriz no expoente: {2}",
+  "Computing it by hand":
+    "Calculando à mão",
+  "If {0} has a full set of eigenvectors, put them in the columns of {1}. Then {2}, where {3} has {4} on its diagonal.":
+    "Se {0} tem um conjunto completo de autovetores, ponha-os como colunas de {1}. Então {2}, em que {3} tem {4} na diagonal.",
+  "If eigenvectors are missing, write {0}. Some power of {1} is zero, so the series for {2} stops, and {3}. This is where the extra factors of {4} come from.":
+    "Se faltam autovetores, escreva {0}. Alguma potência de {1} é zero, então a série de {2} termina, e {3}. É daí que vêm os fatores extras de {4}.",
+  "Three unknowns and a steady input":
+    "Três incógnitas e uma entrada constante",
+  "With a constant input {0} the system is {1}. Set the left side to zero to find the resting state {2}, and the rest is the unforced problem: {3}":
+    "Com uma entrada constante {0} o sistema é {1}. Iguale o lado esquerdo a zero para achar o estado de repouso {2}, e o resto é o problema sem força: {3}",
+  "The matrix is triangular, so its eigenvalues are the numbers on the diagonal, {0}, {1} and {2}. The dashed lines are the resting levels {3}. For an input that changes with time, variation of parameters gives {4}":
+    "A matriz é triangular, então seus autovalores são os números da diagonal, {0}, {1} e {2}. As linhas tracejadas são os níveis de repouso {3}. Se a entrada muda com o tempo, a variação de parâmetros dá {4}",
+  "Many unknowns, one matrix":
+    "Muitas incógnitas, uma matriz",
+  "Two carts joined by springs pull on each other, and so do two circuits that share a component. Written with matrices, the tangle splits into simple motions called modes, each with its own frequency.":
+    "Dois carrinhos ligados por molas puxam um ao outro, e o mesmo fazem dois circuitos que compartilham um componente. Escrito com matrizes, o emaranhado se separa em movimentos simples chamados modos, cada um com sua própria frequência.",
+  "Write {0} with {1}. Since {2}, {3}. The top right entry is {4}.":
+    "Escreva {0} com {1}. Como {2}, {3}. A entrada superior direita é {4}.",
+  "Entry, to three decimals":
+    "Entrada, com três casas decimais",
+  "Let {0}. What is the top right entry of {1} at {2}?":
+    "Seja {0}. Qual é a entrada superior direita de {1} em {2}?",
+  "g":
+    "g",
+  "Its eigenvalues classify the equilibrium as in the phase plane chapter. The match is reliable unless an eigenvalue has zero real part. A linear center may turn out to be a slow spiral in the true system.":
+    "Seus autovalores classificam o equilíbrio como no capítulo de planos de fase. A aproximação é confiável, a menos que um autovalor tenha parte real zero. Um centro linear pode ser, no sistema verdadeiro, uma espiral lenta.",
+  "Path of the forced double-well oscillator":
+    "Trajetória do oscilador de poço duplo com força",
+  "Path in the phase plane":
+    "Trajetória no plano de fase",
+  "last {0} pushes":
+    "últimos {0} empurrões",
+  "Poincaré section: position and velocity once per forcing period":
+    "Seção de Poincaré: posição e velocidade uma vez por período da força",
+  "Poincaré section":
+    "Seção de Poincaré",
+  "one dot per push":
+    "um ponto por empurrão",
+  "The motion repeats":
+    "O movimento se repete",
+  "Separate dots in the last {0}":
+    "Pontos distintos nos últimos {0}",
+  "Size of the push":
+    "Tamanho do empurrão",
+  "no repeat found":
+    "nenhuma repetição achada",
+  "Poincaré sections: one snapshot per push":
+    "Seções de Poincaré: uma foto por empurrão",
+  "A steel strip between two magnets, shaken at a steady rate, can settle near either magnet or jump between them. Its path soon becomes a tangle. Poincaré's idea was to look only once per push. A motion that repeats leaves a few dots, and a chaotic one leaves a folded pattern with fine layers.":
+    "Uma lâmina de aço entre dois ímãs, sacudida em ritmo constante, pode se assentar perto de um dos ímãs ou pular entre eles. Sua trajetória logo vira um emaranhado. A ideia de Poincaré foi olhar só uma vez por empurrão. Um movimento que se repete deixa poucos pontos; um caótico deixa uma figura dobrada com camadas finas.",
+  "Small push":
+    "Empurrão pequeno",
+  "Doubled":
+    "Duplicado",
+  "Five-cycle":
+    "Ciclo de cinco",
+  "Chaos":
+    "Caos",
+  "Order again":
+    "Ordem de novo",
+  "every push":
+    "a cada empurrão",
+  "Bessel function and a partial sum of its Frobenius series":
+    "Função de Bessel e uma soma parcial de sua série de Frobenius",
+  "Bessel function from its series":
+    "A função de Bessel a partir de sua série",
+  "true function":
+    "função verdadeira",
+  "zeros":
+    "zeros",
+  "First zeros":
+    "Primeiros zeros",
+  "The Frobenius method on this equation":
+    "O método de Frobenius nesta equação",
+  "Order {0}":
+    "Ordem {0}",
+  "Terms after the first":
+    "Termos depois do primeiro",
+  "At {0} the coefficient of {1} vanishes, so an ordinary power series can fail. Both {2} and {3} behave well there, so the point is regular singular. Try {4}":
+    "Em {0} o coeficiente de {1} se anula, então uma série de potências comum pode falhar. Tanto {2} quanto {3} se comportam bem ali, então o ponto é singular regular. Tente {4}",
+  "The lowest power gives the indicial equation: {0}":
+    "A menor potência dá a equação indicial: {0}",
+  "Take {0}. Matching the other powers gives {1} and {2}":
+    "Tome {0}. Igualar as outras potências dá {1} e {2}",
+  "Only even powers survive. With the standard choice of {0} the result is {1}":
+    "Só sobrevivem as potências pares. Com a escolha usual de {0} o resultado é {1}",
+  "The two roots are equal, so there is only one series of this kind. The second solution contains {0} and is infinite at {1}. It is written {2}.":
+    "As duas raízes são iguais, então há uma só série desse tipo. A segunda solução contém {0} e é infinita em {1}. Escreve-se {2}.",
+  "Singular points: Frobenius and Bessel":
+    "Pontos singulares: Frobenius e Bessel",
+  "Bessel's equation {0} appears whenever a round object carries heat, current or vibration. Alternating current crowding toward the surface of a round conductor is one case. Its zeros give the pitches of a drum.":
+    "A equação de Bessel {0} aparece sempre que um objeto redondo conduz calor, corrente ou vibração. Um caso é a corrente alternada que se concentra perto da superfície de um condutor redondo. Seus zeros dão os tons de um tambor.",
+  "The roots differ by the whole number {0}, and here the root {1} gives no new series. The second solution contains {2} and is infinite at {3}. It is written {4}.":
+    "As raízes diferem pelo inteiro {0}, e aqui a raiz {1} não dá uma série nova. A segunda solução contém {2} e é infinita em {3}. Escreve-se {4}.",
+  "A metal bar held between two end blocks. Twenty-five glass thermometers stand along it, and the height of the column in each one is the temperature of the bar at that place.":
+    "Uma barra de metal presa entre dois blocos. Vinte e cinco termômetros de vidro ficam em pé sobre ela, e a altura da coluna de cada um é a temperatura da barra naquele lugar.",
+  "Fourier amplitudes by mode number":
+    "Amplitudes de Fourier por número do modo",
+  "Size of each mode in the sum":
+    "Tamanho de cada modo na soma",
+  "Half-life of the slowest mode":
+    "Meia-vida do modo mais lento",
+  "Number of terms {0}":
+    "Número de termos {0}",
+  "Held cold":
+    "Mantidas frias",
+  "Insulated":
+    "Isoladas",
+  "Ends of the bar":
+    "Pontas da barra",
+  "Insulate the ends":
+    "Isole as pontas",
+  "No heat can leave, so the bar levels out at its starting average, {0}. The slope is zero at both ends, which cosines do on their own.":
+    "O calor não pode sair, então a barra se nivela em sua média inicial, {0}. A inclinação é zero nas duas pontas, o que os cossenos fazem por conta própria.",
+  "Cool it from both ends again":
+    "Esfrie de novo pelas duas pontas",
+  "Now everything drains away. The end conditions decide the final state, and the starting shape only decides how it gets there.":
+    "Agora tudo escapa. As condições nas pontas decidem o estado final, e a forma inicial só decide como se chega lá.",
+  "Insulated ends and cosine series":
+    "Pontas isoladas e séries de cossenos",
+  "If no heat crosses the ends, the condition is on the slope: {0}. Separation of variables then allows {1} with {2}, and {3}":
+    "Se nenhum calor atravessa as pontas, a condição é sobre a inclinação: {0}. A separação de variáveis permite então {1} com {2}, e {3}",
+  "The {0} mode is a constant and never decays. Its size {1} is the average starting temperature. The others are {2}.":
+    "O modo {0} é constante e nunca decai. Seu tamanho {1} é a temperatura inicial média. Os outros são {2}.",
+  "Heat map of the steady temperature in a square plate":
+    "Mapa de calor da temperatura estacionária em uma placa quadrada",
+  "Steady temperature of a square plate":
+    "Temperatura estacionária de uma placa quadrada",
+  "hot":
+    "quente",
+  "equal temperature":
+    "mesma temperatura",
+  "Temperature at the center":
+    "Temperatura no centro",
+  "Average of the four edges":
+    "Média das quatro bordas",
+  "Top edge":
+    "Borda superior",
+  "Right edge":
+    "Borda direita",
+  "Bottom edge":
+    "Borda inferior",
+  "Left edge":
+    "Borda esquerda",
+  "Highest sine used":
+    "Maior seno usado",
+  "Laplace's equation: where heat settles":
+    "A equação de Laplace: onde o calor se assenta",
+  "Wait long enough and {0} becomes zero. In two dimensions what remains is Laplace's equation, {1}. It also governs voltage between conductors, so the picture below doubles as a map of an electric field with the edges held at fixed voltages.":
+    "Espere o bastante e {0} vira zero. Em duas dimensões, o que resta é a equação de Laplace, {1}. Ela também rege a tensão entre condutores, então a imagem abaixo serve como mapa de um campo elétrico com as bordas em tensões fixas.",
+  "Separation of variables again gives sines, now paired with hyperbolic sines. With only the top edge at temperature {0}, {1} Add one such solution per edge. Every interior value is the average of the values on any circle around it, so the hottest and coldest points always lie on the boundary.":
+    "A separação de variáveis dá senos de novo, agora junto com senos hiperbólicos. Com só a borda superior à temperatura {0}, {1} Some uma solução assim por borda. Todo valor interior é a média dos valores em qualquer círculo ao seu redor, então os pontos mais quentes e mais frios ficam sempre na borda.",
+  "Solution started at the left end for the chosen value of lambda":
+    "Solução que parte da ponta esquerda para o valor escolhido de lambda",
+  "Shoot from the left end":
+    "Atire da ponta esquerda",
+  "{0}, scaled":
+    "{0}, em escala",
+  "an eigenfunction: both ends fit":
+    "autofunção: vale nas duas pontas",
+  "Mismatch at the right end as a function of lambda":
+    "Desajuste na ponta direita em função de lambda",
+  "Miss at the right end":
+    "Desajuste na ponta direita",
+  "miss":
+    "desajuste",
+  "eigenvalues":
+    "autovalores",
+  "Miss at {0}":
+    "Desajuste em {0}",
+  "Zeros between the ends":
+    "Zeros entre as pontas",
+  "Eigenvalues up to {0}":
+    "Autovalores até {0}",
+  "Trial value {0}":
+    "Valor de teste {0}",
+  "Stiffness of the end {0}":
+    "Rigidez da ponta {0}",
+  "Held at zero":
+    "Fixa em zero",
+  "Free slope":
+    "Inclinação livre",
+  "Elastic":
+    "Elástica",
+  "Right end":
+    "Ponta direita",
+  "Product of two sine functions with positive and negative area":
+    "Produto de dois senos com área positiva e negativa",
+  "Product of two eigenfunctions":
+    "Produto de duas autofunções",
+  "counts as positive":
+    "conta como positivo",
+  "counts as negative":
+    "conta como negativo",
+  "Net area":
+    "Área líquida",
+  "First number {0}":
+    "Primeiro número {0}",
+  "Second number {0}":
+    "Segundo número {0}",
+  "Go to the next eigenvalue":
+    "Ir ao próximo autovalor",
+  "Find the first note":
+    "Encontre a primeira nota",
+  "{0} fits half a wave between the ends. The others are {1}, {2} and so on.":
+    "{0} encaixa meia onda entre as pontas. Os outros são {1}, {2} e assim por diante.",
+  "Land in between":
+    "Caia no meio",
+  "The curve overshoots the right end. No scaling can fix that, so the only solution that fits both ends is {0}.":
+    "A curva erra a ponta direita. Nenhuma escala conserta isso, então a única solução que vale nas duas pontas é {0}.",
+  "Free the end":
+    "Solte a ponta",
+  "Now the slope must vanish at {0}, so a quarter wave fits: {1}.":
+    "Agora a inclinação deve se anular em {0}, então cabe um quarto de onda: {1}.",
+  "Stiffen the end":
+    "Endureça a ponta",
+  "As {0} grows from {1} the eigenvalues slide from the free-end values toward the held-end values. They solve {2}, which has no neat formula.":
+    "Quando {0} cresce a partir de {1}, os autovalores deslizam dos da ponta livre para os da ponta fixa. Eles resolvem {2}, que não tem fórmula simples.",
+  "Sturm-Liouville form":
+    "Forma de Sturm-Liouville",
+  "Almost every eigenvalue problem from physics fits {0} with one condition at each end, and with {1} and {2} positive.":
+    "Quase todo problema de autovalores da física tem a forma {0} com uma condição em cada ponta, e com {1} e {2} positivas.",
+  "Then four things are certain. The eigenvalues are real and form a list {0} that grows without limit. Each has one eigenfunction, up to scaling. The {1}th eigenfunction has {2} zeros between the ends. Different eigenfunctions are orthogonal with weight {3}: {4}":
+    "Então quatro coisas são certas. Os autovalores são reais e formam uma lista {0} que cresce sem limite. Cada um tem uma só autofunção, a menos de escala. A autofunção número {1} tem {2} zeros entre as pontas. Autofunções diferentes são ortogonais com peso {3}: {4}",
+  "Any second-order equation {0} can be put in this form by multiplying by {1}.":
+    "Qualquer equação de segunda ordem {0} pode ser posta nesta forma multiplicando por {1}.",
+  "Example: when does a column buckle?":
+    "Exemplo: quando uma coluna flamba?",
+  "A slender column of length {0}, pinned at both ends and pressed by a force {1}, bends according to {2}. This is the problem above with {3}.":
+    "Uma coluna esbelta de comprimento {0}, articulada nas duas pontas e comprimida por uma força {1}, se curva segundo {2}. É o problema acima com {3}.",
+  "Below the first eigenvalue the only shape is straight. At {0} a bent shape becomes possible. This is Euler's buckling load. Halving the length makes the column four times as strong.":
+    "Abaixo do primeiro autovalor a única forma é a reta. Em {0} uma forma curvada se torna possível. É a carga de flambagem de Euler. Reduzir o comprimento à metade deixa a coluna quatro vezes mais resistente.",
+  "Why eigenfunctions make good building blocks":
+    "Por que autofunções são bons blocos",
+  "Multiply two different ones and the positive and negative areas cancel exactly. That is orthogonality, and it lets you find each coefficient of a series on its own.":
+    "Multiplique duas diferentes e as áreas positivas e negativas se cancelam exatamente. Isso é a ortogonalidade, e ela permite achar cada coeficiente de uma série separadamente.",
+  "Expanding in eigenfunctions":
+    "Expansão em autofunções",
+  "Any reasonable function can be written as {0}, with {1} Fourier sine and cosine series are two cases. Bessel functions give the series for round shapes, with weight {2}.":
+    "Toda função razoável pode ser escrita como {0}, com {1} As séries de Fourier de senos e de cossenos são dois casos. As funções de Bessel dão a série para formas redondas, com peso {2}.",
+  "The same idea solves problems with a force. For {0} with the same end conditions, expand both sides and match: each coefficient is {1}. If {2} is an eigenvalue, there is a solution only when {3} is orthogonal to that eigenfunction. This is resonance again.":
+    "A mesma ideia resolve problemas com força. Para {0} com as mesmas condições nas pontas, expanda os dois lados e iguale: cada coeficiente é {1}. Se {2} é um autovalor, só há solução quando {3} é ortogonal a essa autofunção. É a ressonância de novo.",
+  "Only certain numbers fit both ends":
+    "Só certos números servem nas duas pontas",
+  "So far both conditions sat at the starting point. Put one at each end and most values of {0} allow only {1}. The special values that allow more are eigenvalues. They set the notes of a string and the load that buckles a column.":
+    "Até aqui as duas condições ficavam no ponto inicial. Ponha uma em cada ponta e quase todos os valores de {0} só permitem {1}. Os valores especiais que permitem mais são os autovalores. Eles definem as notas de uma corda e a carga que flamba uma coluna.",
+  "{0} fits the left end. The right end needs {1}. So {2}.":
+    "{0} vale na ponta esquerda. A direita precisa de {1}. Então {2}.",
+  "For {0} with {1} and {2}, what is {3}?":
+    "Para {0} com {1} e {2}, quanto vale {3}?",
+  "λ":
+    "λ",
+  "Picard iterates and the true solution":
+    "Aproximações de Picard e a solução verdadeira",
+  "Guesses closing in on the solution":
+    "Aproximações se fechando na solução",
+  "true solution":
+    "solução verdadeira",
+  "earlier guesses":
+    "aproximações anteriores",
+  "current guess":
+    "aproximação atual",
+  "Error at {0}":
+    "Erro em {0}",
+  "y' = y":
+    "y' = y",
+  "y' = x − y":
+    "y' = x − y",
+  "y' = x² + y²":
+    "y' = x² + y²",
+  "y' = cos(xy)":
+    "y' = cos(xy)",
+  "Number of improvements {0}":
+    "Número de melhorias {0}",
+  "Several solutions of the same equation leaving the axis at different times":
+    "Várias soluções da mesma equação que deixam o eixo em momentos diferentes",
+  "Many solutions through one point":
+    "Muitas soluções por um mesmo ponto",
+  "other solutions":
+    "outras soluções",
+  "Leave the axis at {0}":
+    "Deixe o eixo em {0}",
+  "Phase plane with level circles of the Lyapunov function":
+    "Plano de fase com círculos de nível da função de Lyapunov",
+  "Path and level curves of {0}":
+    "Trajetória e curvas de nível de {0}",
+  "{0} constant":
+    "{0} constante",
+  "path":
+    "trajetória",
+  "Value of the Lyapunov function against time":
+    "Valor da função de Lyapunov em função do tempo",
+  "{0} along the path":
+    "{0} ao longo da trajetória",
+  "The origin is":
+    "A origem é",
+  "Linear picture":
+    "Imagem linear",
+  "Strength {0}":
+    "Intensidade {0}",
+  "stable, paths come in":
+    "estável, entram",
+  "a center":
+    "um centro",
+  "Picard's method":
+    "O método de Picard",
+  "Integrate {0} from the starting point. The equation becomes {1} The unknown is on both sides, so guess and improve: put a guess on the right, and take what comes out as the next guess.":
+    "Integre {0} a partir do ponto inicial. A equação vira {1} A incógnita está dos dois lados, então chute e melhore: ponha uma aproximação à direita e use o que sair como a próxima.",
+  "For {0}, {1}, starting from the constant {2}, the guesses are {3} They build the series for {4} one term at a time.":
+    "Para {0}, {1}, começando com a constante {2}, as aproximações são {3} Elas constroem a série de {4} termo a termo.",
+  "What the theorem says":
+    "O que o teorema diz",
+  "Suppose {0} is continuous near {1} and satisfies a Lipschitz condition: {2} This holds whenever {3} is bounded by {4}. Then exactly one solution passes through the point, on some interval around {5}, and Picard's guesses converge to it.":
+    "Suponha que {0} é contínua perto de {1} e satisfaz uma condição de Lipschitz: {2} Isso vale sempre que {3} é limitada por {4}. Então exatamente uma solução passa pelo ponto, em algum intervalo em torno de {5}, e as aproximações de Picard convergem para ela.",
+  "The same {0} limits how errors spread. Two solutions that start a distance {1} apart are at most {2} apart at {3}, for as long as both stay in the region.":
+    "O mesmo {0} limita como os erros se espalham. Duas soluções que começam à distância {1} estão no máximo a {2} em {3}, enquanto ambas ficarem na região.",
+  "Watch eˣ appear":
+    "Veja eˣ aparecer",
+  "Each improvement extends the good stretch on both sides of the start.":
+    "Cada melhoria estende o trecho bom dos dois lados do início.",
+  "Run into a blow-up":
+    "Esbarre em uma explosão",
+  "{0} with {1} becomes infinite just before {2}. The guesses are finite everywhere, but past that point they converge to nothing. The theorem only promised an interval.":
+    "{0} com {1} fica infinita logo antes de {2}. As aproximações são finitas em toda parte, mas além desse ponto não convergem para nada. O teorema só prometia um intervalo.",
+  "Start from a poor guess":
+    "Comece com uma aproximação ruim",
+  "Every guess passes through the starting point, because the integral is zero there. Add improvements and the fit spreads outward.":
+    "Toda aproximação passa pelo ponto inicial, porque ali a integral é zero. Acrescente melhorias e o ajuste se espalha para fora.",
+  "Go backward too":
+    "Vá também para trás",
+  "Nothing in the method prefers the future. The left half converges just as the right half does.":
+    "Nada no método prefere o futuro. A metade esquerda converge como a direita.",
+  "When uniqueness fails":
+    "Quando a unicidade falha",
+  "Take {0} with {1}. One solution is {2}. Another is {3}. In fact you may follow the axis for as long as you like and then leave. The derivative {4} is infinite at {5}, so the Lipschitz condition fails there.":
+    "Tome {0} com {1}. Uma solução é {2}. Outra é {3}. Na verdade, você pode seguir o eixo pelo tempo que quiser e depois sair. A derivada {4} é infinita em {5}, então ali a condição de Lipschitz falha.",
+  "All of these pass through the origin and obey the equation at every point. A computer started at {0} stays at zero and gives no warning.":
+    "Todas passam pela origem e satisfazem a equação em cada ponto. Um computador que começa em {0} fica em zero e não avisa.",
+  "Stability without solving: Lyapunov's method":
+    "Estabilidade sem resolver: o método de Lyapunov",
+  "The linear picture cannot decide a center. Look instead for a function {0} that is zero at the equilibrium, positive around it, and tells you which way paths cross its level curves. If {1} never increases along paths, the equilibrium is stable. If it strictly decreases, paths come in to it.":
+    "A imagem linear não consegue decidir um centro. Procure então uma função {0} que seja zero no equilíbrio, positiva ao redor dele, e que diga em que sentido as trajetórias cruzam suas curvas de nível. Se {1} nunca aumenta ao longo das trajetórias, o equilíbrio é estável. Se ela sempre diminui, as trajetórias chegam até ele.",
+  "The sign of {0} decides everything, although it never shows up in the linear system. For machines and circuits, the stored energy is usually the first {1} to try.":
+    "O sinal de {0} decide tudo, embora nunca apareça no sistema linear. Em máquinas e circuitos, a energia armazenada costuma ser a primeira {1} a tentar.",
+  "Does a solution exist, and can you trust it?":
+    "Existe uma solução, e dá para confiar nela?",
+  "Before trusting a formula or a computer, ask three questions. Is there a solution? Is there only one? Do small errors stay small? Picard answered the first two with a method you can watch at work.":
+    "Antes de confiar em uma fórmula ou em um computador, faça três perguntas. Existe uma solução? Existe só uma? Erros pequenos continuam pequenos? Picard respondeu às duas primeiras com um método que você pode ver funcionando.",
+  "Both {0} and {1} are continuous near the starting point, so exactly one solution passes through it.":
+    "Tanto {0} quanto {1} são contínuas perto do ponto inicial, então exatamente uma solução passa por ele.",
+  "Yes, near the starting point":
+    "Sim, perto do ponto inicial",
+  "No, the condition fails there":
+    "Não, ali a condição falha",
+  "Does the theorem promise a unique solution of {0} with {1}?":
+    "O teorema promete uma solução única de {0} com {1}?",
+  "V":
+    "V",
+  "solution has blown up":
+    "a solução já explodiu",
+  "unstable, paths leave":
+    "instável, saem",
+  "a center, paths close":
+    "um centro, se fecham",
+  "Twenty-four kinds of problem with fresh numbers every time. Answers count when they are within about {0}%.":
+    "Vinte e quatro tipos de problema com números novos a cada vez. A resposta vale se estiver a menos de {0}%, aproximadamente.",
+  "Cauchy-Euler exponents":
+    "Expoentes de Cauchy-Euler",
+  "Annihilators":
+    "Anuladores",
+  "Coupled modes":
+    "Modos acoplados",
+  "Matrix exponential":
+    "Exponencial de uma matriz",
+  "Indicial equation":
+    "Equação indicial",
+  "Boundary eigenvalues":
+    "Autovalores de contorno",
+  "Picard iteration":
+    "Iteração de Picard",
+  "Checking for uniqueness":
+    "Verificando a unicidade",
+  "A body of mass {0} kg falls with drag force {1} newtons, where {2} is in m/s. Use {3}. What speed does it approach?":
+    "Um corpo de massa {0} kg cai com uma força de arrasto de {1} newtons, com {2} em m/s. Use {3}. De que velocidade ele se aproxima?",
+  "Newton's law is {0}. Set {1}: {2} m/s.":
+    "A lei de Newton é {0}. Faça {1}: {2} m/s.",
+  "Speed in m/s":
+    "Velocidade em m/s",
+  "Which trial solution fits {0}?":
+    "Qual solução tentativa serve para {0}?",
+  "The force is annihilated by {0}. The left side has the roots {1} and {2}, and the number of them equal to {3} is {4}. Multiply {5} by {6} that many times.":
+    "A força é anulada por {0}. O lado esquerdo tem as raízes {1} e {2}, e o número delas iguais a {3} é {4}. Multiplique {5} por {6} esse número de vezes.",
+  "Two equal carts of mass {0} are held to the walls by springs of stiffness {1} and joined by a spring of stiffness {2}. What is the higher natural frequency?":
+    "Dois carrinhos iguais de massa {0} estão presos às paredes por molas de rigidez {1} e ligados entre si por uma mola de rigidez {2}. Qual é a frequência natural mais alta?",
+  "The matrix is {0}. Its eigenvalues are {1} and {2}. The larger one belongs to the carts moving in opposite directions, and {3}.":
+    "A matriz é {0}. Seus autovalores são {1} e {2}. O maior corresponde aos carrinhos se movendo em sentidos opostos, e {3}.",
+  "Frequency in rad/s":
+    "Frequência em rad/s",
+  "Near {0} an equation has {1} and {2}. What is the larger root of its indicial equation?":
+    "Perto de {0} uma equação tem {1} e {2}. Qual é a maior raiz de sua equação indicial?",
+  "The indicial equation is {0}, or {1}. Its roots are {2} and {3}.":
+    "A equação indicial é {0}, ou {1}. Suas raízes são {2} e {3}.",
+  "Larger root {0}":
+    "Maior raiz {0}",
+  "Start Picard's method for {0}, {1} from the constant guess {2}. What does the second improvement give at {3}?":
+    "Aplique o método de Picard a {0}, {1} começando com a constante {2}. Quanto dá a segunda melhoria em {3}?",
+  "The first improvement is {0}. Put it back in the integral: {1}. At {2} this is {3}.":
+    "A primeira melhoria é {0}. Ponha-a de novo na integral: {1}. Em {2} isso vale {3}.",
+  "Value at {0}":
+    "Valor em {0}",
+  "The slope {0} is infinite at {1}, so the Lipschitz condition fails. Besides {2}, other solutions leave the axis.":
+    "A derivada {0} é infinita em {1}, então a condição de Lipschitz falha. Além de {2}, outras soluções deixam o eixo.",
+  "every {0} pushes":
+    "a cada {0} empurrões",
+  "The roots differ by {0}, yet here the root {1} still gives a second series, {2}. It is infinite at {3}. For {4} the two are {5} and {6}, each divided by {7} and scaled.":
+    "As raízes diferem por {0}, mas aqui a raiz {1} ainda dá uma segunda série, {2}. Ela é infinita em {3}. Para {4} as duas são {5} e {6}, cada uma dividida por {7} e em escala.",
 };
