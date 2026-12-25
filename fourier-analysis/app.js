@@ -3,11 +3,12 @@ import { T, LANGS, language, useLang, startLang, missing } from './i18n.js';
 import { ISO_CSS } from './iso-kit.js';
 import { synthesizer } from './machines.js';
 import { build } from './lessons.js';
+import { SUBJECTS } from './subjects.js';
 const st = document.createElement('style'); st.textContent = ISO_CSS.replace(/@media \(max-width:560px\)[^\n]*/, ''); document.head.prepend(st);
 // Fixed text in index.html: keep the English source and write the chosen language over it.
-const fixed = [...document.querySelectorAll('nav a, main h1, main h2, main h3, main p:not([id]), .eq>span, .chain b, .chain span, .hn label, #hhear, #wipe, footer p')].map(e => [e, e.innerHTML.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')]);
+const fixed = [...document.querySelectorAll('#menu, #panel p, #jump a, main h1, main h2, main h3, main p:not([id]), .eq>span, .chain b, .chain span, .hn label, #hhear, #wipe, footer p')].map(e => [e, e.innerHTML.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')]);
 const labels = [...document.querySelectorAll('nav[aria-label], main [aria-label]')].map(e => [e, e.getAttribute('aria-label')]);
-const say = () => { fixed.forEach(([e, s]) => { e.innerHTML = tx(s); }); labels.forEach(([e, s]) => e.setAttribute('aria-label', T(s))); };
+const say = () => { fixed.forEach(([e, s]) => { e.innerHTML = tx(s); }); labels.forEach(([e, s]) => e.setAttribute('aria-label', T(s))); $('#prev').setAttribute('aria-label', T('Previous lesson')); $('#next').setAttribute('aria-label', T('Next lesson')); $('#more').innerHTML = SUBJECTS.map(s => `<a href="${s.url(language())}">${s.name[language()]}</a>`).join(''); };
 
 function hero() {
   const s = { b: [], N: 6, th: 1.1, shape: 'square', playing: !matchMedia('(prefers-reduced-motion: reduce)').matches, ...(live.hero || {}) };
@@ -40,13 +41,24 @@ const boot = async data => {
   pick.onchange = async () => {
     try { await useLang(pick.value); } catch { pick.value = language(); return; }
     const top = [...document.querySelectorAll('main section[id], main .lab, main .probs')].filter(e => e.getBoundingClientRect().top < 120).pop(), was = top?.getBoundingClientRect().top;
-    teardown(); say(); hero(); build(); show();
+    teardown(); say(); here(); hero(); build(); show();
     if (top) scrollBy({ top: top.getBoundingClientRect().top - was, behavior: 'instant' });
   };
-  const show = () => { const g = Object.keys(progress.got).length, s = Object.keys(progress.solved).length; $('#score').textContent = T(`${s} of ${totals.solved} problems solved, ${g} of ${totals.got} lab tasks done`); document.querySelectorAll('nav a').forEach(a => { const sec = $(a.getAttribute('href')); const ids = [...sec.querySelectorAll('[id^=prob-]')].map(x => x.id.slice(5)); a.classList.toggle('done', ids.length > 0 && ids.every(i => progress.solved[i + 0] && progress.solved[i + 1])); }); };
+  const show = () => { const g = Object.keys(progress.got).length, s = Object.keys(progress.solved).length; $('#score').textContent = T(`${s} of ${totals.solved} problems solved, ${g} of ${totals.got} lab tasks done`); document.querySelectorAll('#jump a').forEach(a => { const sec = $(a.getAttribute('href')); const ids = [...sec.querySelectorAll('[id^=prob-]')].map(x => x.id.slice(5)); a.classList.toggle('done', ids.length > 0 && ids.every(i => progress.solved[i + 0] && progress.solved[i + 1])); }); };
   onProgress(show); show();
   $('#wipe').onclick = () => { wipe(); document.querySelectorAll('.prob.done').forEach(x => x.classList.remove('done')); document.querySelectorAll('.goals li').forEach(x => { x.classList.remove('got'); $('b', x).hidden = true; }); $('#wiped').textContent = T('Cleared.'); };
-  const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) { const p = a.parentNode; p.scrollTo({ left: a.offsetLeft - 40 }); } }); }), { rootMargin: '-30% 0px -65% 0px' });
+  // The bar: open the list of lessons, or step to the one before or after.
+  const links = [...document.querySelectorAll('#jump a')]; let at = 0;
+  const here = () => { links.forEach((a, i) => { a.classList.toggle('on', i === at); i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); $('#here').textContent = links[at].textContent; $('#prev').disabled = at === 0; $('#next').disabled = at === links.length - 1; };
+  const open = v => { $('#panel').hidden = !v; $('#menu').setAttribute('aria-expanded', v); };
+  const go = i => { const s = $(links[i].getAttribute('href')); open(false); at = i; here(); s.scrollIntoView({ behavior: 'instant' }); s.tabIndex = -1; s.focus({ preventScroll: true }); };
+  $('#menu').onclick = () => open($('#panel').hidden);
+  $('#jump').onclick = e => { const i = links.indexOf(e.target.closest('a')); if (i >= 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(i); try { history.replaceState(null, '', links[i].getAttribute('href')); } catch { } } };
+  $('#prev').onclick = () => go(at - 1); $('#next').onclick = () => go(at + 1);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#panel').hidden) { open(false); $('#menu').focus(); } });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('nav')) open(false); });
+  here();
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { at = links.findIndex(a => a.getAttribute('href') === '#' + e.target.id); here(); } }), { rootMargin: '-30% 0px -65% 0px' });
   document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
   window.claude?.hot?.snapshot?.(() => ({ live: JSON.parse(JSON.stringify(live)), lang: language() }));
 };

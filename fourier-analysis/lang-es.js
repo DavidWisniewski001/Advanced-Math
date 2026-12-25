@@ -687,5 +687,8 @@ export default {
  "Too few views, so you can see the separate smears.": "Muy pocas vistas, así que se ven las franjas por separado.",
  "With this many views the streaks have merged and the shapes stand out cleanly.": "Con tantas vistas las rayas se han fundido y las formas se ven nítidas.",
  "The picture sharpens as the turntable goes round. It needs a half turn to finish.": "La imagen se aclara a medida que gira la mesa. Necesita media vuelta para terminar.",
- "Both numbers can be divided by {0}, so every number in the list can too. It holds one prime at most.": "Los dos números se pueden dividir entre {0}, así que todos los de la lista también. Contiene un primo como máximo."
+ "Both numbers can be divided by {0}, so every number in the list can too. It holds one prime at most.": "Los dos números se pueden dividir entre {0}, así que todos los de la lista también. Contiene un primo como máximo.",
+ "Previous lesson": "Lección anterior",
+ "Next lesson": "Lección siguiente",
+ "Other subjects": "Otros temas"
 };
