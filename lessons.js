@@ -42,12 +42,12 @@ export const LESSONS = [
   },
   {
     folder: "linear-algebra-differential-equations",
-    name: { en: "Linear algebra for differential equations", es: "Álgebra lineal para ecuaciones diferenciales", pt: "Álgebra linear para equações diferenciais", tl: "Linear algebra para sa differential equations" },
+    name: { en: "Differential equations and linear algebra", es: "Ecuaciones diferenciales y álgebra lineal", pt: "Equações diferenciais e álgebra linear", tl: "Differential equations at linear algebra" },
     about: {
-      en: "Seven machines that solve systems with matrices, from two rooms and leaking tanks to a pen plotter, a resistor network and two masses on springs. Change a number and see what follows.",
-      es: "Siete máquinas que resuelven sistemas con matrices, de dos salas y tanques que pierden agua a un trazador, una red de resistencias y dos masas con resortes. Cambia un número y mira qué ocurre.",
-      pt: "Sete máquinas que resolvem sistemas com matrizes, de duas salas e tanques que vazam a um traçador, uma rede de resistores e duas massas em molas. Mude um número e veja o que acontece.",
-      tl: "Pitong makina na lumulutas ng mga system gamit ang matrix, mula sa dalawang kuwarto at tumatagas na tangke hanggang sa pen plotter, resistor network at dalawang mass sa mga spring. Magpalit ng numero at tingnan ang epekto.",
+      en: "All eight chapters of Strang's textbook in 32 machines, from a leaking tank and a pendulum to elimination, eigenvalues, best fits, heat and waves. Change a number and see what follows.",
+      es: "Los ocho capítulos del libro de Strang en 32 máquinas, de un depósito que se vacía y un péndulo a la eliminación, los valores propios, los mejores ajustes, el calor y las ondas. Cambia un número y mira qué ocurre.",
+      pt: "Os oito capítulos do livro de Strang em 32 máquinas, de um tanque que vaza e um pêndulo à eliminação, aos autovalores, aos melhores ajustes, ao calor e às ondas. Mude um número e veja o que acontece.",
+      tl: "Ang walong kabanata ng aklat ni Strang sa 32 makina, mula sa tumatagas na tangke at pendulum hanggang sa elimination, eigenvalue, best fit, init at mga wave. Magpalit ng numero at tingnan ang mangyayari.",
     },
   },
 ];

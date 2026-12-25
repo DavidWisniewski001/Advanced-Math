@@ -6,24 +6,27 @@ const SVGNS = "http://www.w3.org/2000/svg";
 const near0 = (a, b) => Math.abs(a - b) < 5e-4 * Math.max(1, Math.abs(a), Math.abs(b));
 const niceStep = (r, n) => { const e = 10 ** Math.floor(Math.log10(r / n)), k = r / n / e; return (k > 5 ? 10 : k > 2 ? 5 : k > 1 ? 2 : 1) * e; };
 
+const plotsOf = (lab) => [lab.p1 || (lab.curves && { title: "time", key: "t", range: [0, lab.tMax], curves: lab.curves, time: true }), lab.p2].filter(Boolean);
+
 function labHtml(lab, n) {
-  const x = T.labs[lab.id], ctl = Object.entries(lab.ctl).map(([k, r]) => {
+  const x = T.labs[lab.id], plots = plotsOf(lab), ctl = Object.entries(lab.ctl).map(([k, r]) => {
     const [sym, name, unit] = x.ctl[k], id = `${lab.id}-${k}`;
     if (typeof r[0] === "string") return `<fieldset class="switch" data-k="${k}"><legend>${name}</legend>${r.map((v) => `<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"><span>${x.which[v]}</span></label>`).join("")}</fieldset>`;
     return `<div class="ctl${k === "t" ? " time" : ""}"><label for="${id}"><b>${sym}</b> ${name}</label><output for="${id}" id="${id}-o"></output><input type="range" id="${id}" data-k="${k}" min="${r[0]}" max="${r[1]}" step="${r[2]}" data-u="${unit}">${k === "t" ? `<button class="play" type="button">${U.play}</button>` : ""}</div>`;
   }).join("");
   const opts = (list, name) => list.map(([t], i) => `<button type="button" data-${name}="${i}" aria-pressed="false">${rich(t)}</button>`).join("");
+  const stepsBox = `<div class="steps"><h3>${U.steps}</h3><ol data-steps></ol></div>`;
   return `<section class="lab" id="${lab.id}" aria-labelledby="${lab.id}-h"><header><p class="ref">${x.ref}</p><h2 id="${lab.id}-h">${x.title}</h2></header>
   <div class="intro"><div class="prob">${x.problem.map(para).join("")}</div>
   <div class="ask"><h3>${U.predict}</h3><p>${rich(x.q)}</p><div class="opts">${opts(x.opts, "p")}</div><div class="fb" aria-live="polite" data-fb="p"></div></div></div>
   <div class="bench"><div class="fig iso-plate" data-fig><svg class="iso-svg" role="img" aria-labelledby="${lab.id}-h"></svg></div>
    <div class="side"><h3>${U.controls}</h3>${x.presets ? `<div class="presets" role="group" aria-label="${U.presets}">${x.presets.map((p, i) => `<button type="button" data-preset="${i}">${p}</button>`).join("")}</div>` : ""}<div class="ctls">${ctl}</div><button type="button" class="reset">${U.reset}</button></div>
    <p class="cause" aria-live="polite">${U.start}</p><p class="model">${rich(x.model)}</p></div>
-  <div class="data"><div class="tbl"><table><thead><tr><th scope="col">${U.quantity}</th><th scope="col">${U.now}</th><th scope="col">${U.book}</th></tr></thead><tbody>${lab.out.map((k) => `<tr data-o="${k}"><th scope="row" class="${lab.cls[k] || ""}">${rich(x.out[k])}</th><td></td><td></td></tr>`).join("")}</tbody></table></div>
-   <figure class="plot"><figcaption>${U.timePlot}</figcaption><svg data-time tabindex="-1" aria-hidden="true"></svg><p class="note">${U.figHelp} ${lab.exact ? T.labs.series.legend : `${U.dashed}.`}</p></figure>
-   <figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure></div>
+  <div class="data n${plots.length + !!lab.eigR}"><div class="tbl"><table><thead><tr><th scope="col">${U.quantity}</th><th scope="col">${U.now}</th><th scope="col">${U.book}</th></tr></thead><tbody>${lab.out.map((k) => `<tr data-o="${k}"><th scope="row" class="${(lab.cls && lab.cls[k]) || ""}">${rich(x.out[k])}</th><td></td><td></td></tr>`).join("")}</tbody></table></div>
+   ${plots.map((p, i) => `<figure class="plot"><figcaption>${p.time ? U.timePlot : U.plots[p.title]}</figcaption><svg data-plot="${i}" class="${p.key ? "seek" : ""}" aria-hidden="true"></svg><p class="note">${[p.key === "t" ? U.figHelp : p.key ? U.legend.tapx : "", lab.exact ? T.labs.series.legend : lab.id === "euler" ? U.legend.exact : lab.id === "sumOf" ? U.legend.target : p.own ? "" : `${U.dashed}.`].filter(Boolean).join(" ")}</p></figure>`).join("")}
+   ${lab.eigR ? `<figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : lab.id === "conv" ? U.pole : lab.id === "crank" || lab.id === "bath" ? U.expo : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure>` : ""}${plots.length + !!lab.eigR ? "" : stepsBox}</div>
   <div class="learn"><div class="theory"><h3>${U.theory}</h3>${x.theory.map((s) => para(s)).join("")}</div>
-   <div class="steps"><h3>${U.steps}</h3><ol data-steps></ol></div></div>
+   ${plots.length + !!lab.eigR ? stepsBox : ""}</div>
   <div class="ask check"><h3>${U.check}</h3><p>${rich(x.check.q)}</p><div class="opts">${opts(x.check.opts, "c")}</div><div class="fb" aria-live="polite" data-fb="c"></div></div>
   ${x.next ? `<p class="next">${rich(x.next)}</p>` : ""}</section>`;
 }
@@ -33,26 +36,33 @@ function mount(lab, keep = {}) {
   let s = { ...lab.book, ...keep }, ref = { ...lab.book }, last = null, playing = 0, visible = false, dirty = true;
   const tMax = () => (lab.tMaxOf ? lab.tMaxOf(s) : lab.tMax);
   const all = (st) => { const m = lab.model(st); return { m, o: { ...m, ...(lab.view ? lab.view(m, x) : {}) } }; };
-  const show = (k, v) => { if (typeof v !== "number") return v === undefined ? "" : String(v); return f(v, (lab.digits && lab.digits[k]) || 2) + (lab.unit && lab.unit[k] ? " " + lab.unit[k] : ""); };
+  const show = (k, v) => { if (v === null || Number.isNaN(v)) return U.none; if (typeof v !== "number") return v === undefined ? "" : String(v); return f(v, (lab.digits && lab.digits[k]) || 2) + (lab.unit && lab.unit[k] ? " " + lab.unit[k] : ""); };
 
   svg.setAttribute("viewBox", `0 0 ${fig.w} ${fig.h}`);
   const layers = fig.layers.map((l) => { const g = document.createElementNS(SVGNS, "g"); svg.append(g); if (typeof l === "string") g.innerHTML = l; return [g, l]; });
-  const labels = (m) => { for (const t of $$(".fl", svg)) { const fn = x.tags[t.dataset.l]; t.textContent = fn ? fn(m, s) : t.dataset.l.replace(/^n(-?\d)$/, "$1").replace("-", "−"); } };
+  const labels = (m) => { for (const t of $$(".fl", svg)) { const k = t.dataset.l, fn = (x.tags && x.tags[k]) || (lab.tags && lab.tags[k]); t.textContent = fn ? fn(m, s) : k.replace(/^n(-?\d+)$/, "$1").replace("-", "−"); } };
 
-  function timePlot(m, book) {
-    const sv = $("[data-time]", el), W = Math.max(260, sv.clientWidth), H = 210, l = 34, r = 30, t = 10, b = 26, tm = tMax(), ts = linspace(0, tm, 160);
-    const lines = lab.curves.map(([c, fn, name]) => ({ c, name, now: ts.map((q) => fn(m, q, s)), old: lab.exact ? ts.map((q) => m.at(q)[c === "cA" ? 0 : 1]) : ts.map((q) => fn(book, q, lab.book)) }));
-    const v = lines.flatMap((q) => [...q.now, ...q.old]).filter(Number.isFinite); let lo = Math.min(0, ...v), hi = Math.max(...v, lo + 1); if (lab.exact) { lo = Math.max(lo, -9); hi = Math.min(hi, 16); }
-    const st = niceStep(hi - lo, 4); lo = Math.floor(lo / st + 1e-9) * st; hi = Math.ceil(hi / st - 1e-9) * st;
-    const X = (q) => l + (W - l - r) * q / tm, Y = (q) => t + (H - t - b) * (hi - q) / (hi - lo);
-    const path = (a) => { let d = "", pen = false; a.forEach((q, i) => { if (!Number.isFinite(q) || q < lo - 1e-9 || q > hi + 1e-9) { pen = false; return; } d += (pen ? "L" : "M") + X(ts[i]).toFixed(1) + " " + Y(q).toFixed(1); pen = true; }); return d; };
-    let g = ""; for (let q = lo; q <= hi + 1e-9; q += st) g += `<path class="${Math.abs(q) < 1e-9 ? "ax" : "gr"}" d="M${l} ${Y(q)}H${W - r}"/><text x="${l - 6}" y="${Y(q) + 4}" text-anchor="end">${f(q)}</text>`;
-    const xs = niceStep(tm, 5); for (let q = 0; q <= tm + 1e-9; q += xs) g += `<text x="${X(q)}" y="${H - 8}" text-anchor="middle">${q ? f(q) : "0"}</text>`;
-    g += lines.map((q) => `<path class="old ${q.c}" d="${path(q.old)}"/>`).join("") + lines.map((q) => `<path class="now ${q.c}" d="${path(q.now)}"/>`).join("");
-    const ends = lines.map((q) => { let i = q.now.length - 1; while (i > 0 && !(q.now[i] <= hi && q.now[i] >= lo)) i--; return { ...q, x: X(ts[i]), y: Y(q.now[i]) }; });
-    if (ends[1] && Math.abs(ends[0].y - ends[1].y) < 15 && Math.abs(ends[0].x - ends[1].x) < 20) { const up = ends[0].y <= ends[1].y ? 0 : 1, mid = Math.min(H - b - 10, (ends[0].y + ends[1].y) / 2); ends[up].y = mid - 8; ends[1 - up].y = mid + 8; }
-    g += `<path class="cur" d="M${X(s.t)} ${t}V${H - b}"/>` + lab.curves.map(([c, fn]) => { const q = fn(m, s.t, s); return Number.isFinite(q) && q <= hi && q >= lo ? `<circle class="pt ${c}" cx="${X(s.t)}" cy="${Y(q)}" r="4.5"/>` : ""; }).join("") + ends.map((q) => `<text class="nm ${q.c}" x="${q.x + 6}" y="${q.y + 4}">${q.name}</text>`).join("");
-    sv.setAttribute("viewBox", `0 0 ${W} ${H}`); sv.innerHTML = g; sv._x = (px) => Math.max(0, Math.min(tm, (px - l) / (W - l - r) * tm));
+  const plots = plotsOf(lab);
+  function drawPlot(i, m, book, bs) {
+    const p = plots[i], sv = $(`[data-plot="${i}"]`, el), W = Math.max(260, sv.clientWidth), H = 210, l = 38, r = 30, t = 10, b = 26;
+    const [x0, x1] = p.time ? [0, tMax()] : typeof p.range === "function" ? p.range(m) : p.range, ts = linspace(x0, x1, p.n || 160), ex2 = lab.exact && p.time;
+    const lines = (p.curves || []).map(([c, fn, name]) => ({ c, name, now: ts.map((q) => fn(m, q, s)), old: ex2 ? ts.map((q) => m.at(q)[c === "cA" ? 0 : 1]) : p.own ? [] : ts.map((q) => fn(book, q, bs)) }));
+    for (const q of lines) if (q.old.every((v, k) => Math.abs(v - q.now[k]) < 1e-9)) q.old = [];
+    let lo, hi; if (p.y) [lo, hi] = p.y; else { const v = lines.flatMap((q) => [...q.now, ...q.old]).filter(Number.isFinite); lo = Math.min(0, ...v); hi = Math.max(...v, lo + (Math.max(...v) - lo > 1e-6 ? 0 : 1)); if (lab.exact) { lo = Math.max(lo, -9); hi = Math.min(hi, 16); } }
+    const st = niceStep(hi - lo, 4); if (!p.y) { lo = Math.floor(lo / st + 1e-9) * st; hi = Math.ceil(hi / st - 1e-9) * st; }
+    const X = (q) => l + (W - l - r) * (q - x0) / (x1 - x0), Y = (q) => t + (H - t - b) * (hi - q) / (hi - lo), inside = (q) => Number.isFinite(q) && q >= lo - 1e-9 && q <= hi + 1e-9;
+    const pathXY = (xs, ys) => { let d = "", pen = false; ys.forEach((q, k) => { const at = (u, v) => X(u).toFixed(1) + " " + Y(v).toFixed(1), a = ys[k - 1]; if (inside(q)) { if (!pen && k && Number.isFinite(a)) { const e = a > hi ? hi : lo; d += "M" + at(xs[k - 1] + (xs[k] - xs[k - 1]) * (e - a) / (q - a), e); pen = true; } d += (pen ? "L" : "M") + at(xs[k], q); pen = true; } else { if (pen && Number.isFinite(q)) { const e = q > hi ? hi : lo; d += "L" + at(xs[k - 1] + (xs[k] - xs[k - 1]) * (e - a) / (q - a), e); } pen = false; } }); return d; };
+    let g = ""; for (let q = Math.ceil(lo / st - 1e-9) * st; q <= hi + 1e-9; q += st) g += `<path class="${Math.abs(q) < 1e-9 ? "ax" : "gr"}" d="M${l} ${Y(q)}H${W - r}"/><text x="${l - 6}" y="${Y(q) + 4}" text-anchor="end">${f(q, st < .1 ? 2 : 1)}</text>`;
+    const xs = niceStep(x1 - x0, 5); for (let q = Math.ceil(x0 / xs - 1e-9) * xs; q <= x1 + 1e-9; q += xs) g += `<text x="${X(q)}" y="${H - 8}" text-anchor="middle">${Math.abs(q) < 1e-9 ? "0" : f(q)}</text>`;
+    if (x0 < 0) g += `<path class="ax" d="M${X(0)} ${t}V${H - b}"/>`;
+    if (p.path) { const line = (P) => pathXY(P.map((q) => q[0]), P.map((q) => q[1])); g += `<path class="old cB" d="${line(p.path(book, bs))}"/><path class="now cB" d="${line(p.path(m, s))}"/>`; }
+    g += lines.map((q) => `<path class="old ${q.c}" d="${pathXY(ts, q.old)}"/>`).join("") + lines.map((q) => `<path class="now ${q.c}" d="${pathXY(ts, q.now)}"/>`).join("");
+    const ends = lines.filter((q) => q.name).map((q) => { let k = q.now.length - 1; while (k > 0 && !inside(q.now[k])) k--; return { ...q, x: X(ts[k]), y: Math.max(t + 6, Math.min(H - b - 4, Y(q.now[k]))) }; }).sort((u, v) => u.y - v.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15 && Math.abs(ends[k].x - ends[k - 1].x) < 24) { const mid = Math.min(H - b - 12, (ends[k].y + ends[k - 1].y) / 2); ends[k - 1].y = mid - 8; ends[k].y = mid + 8; }
+    if (p.key) { const at = s[p.key]; g += `<path class="cur" d="M${X(at)} ${t}V${H - b}"/>` + (p.curves || []).map(([c, fn]) => { const q = fn(m, at, s); return inside(q) ? `<circle class="pt ${c}" cx="${X(at)}" cy="${Y(q)}" r="4.5"/>` : ""; }).join(""); }
+    if (p.pt) { const [u, v] = p.pt(m, s); if (inside(v) && u >= x0 && u <= x1) g += `<circle class="pt cK" cx="${X(u)}" cy="${Y(v)}" r="5"/>`; }
+    g += ends.map((q) => `<text class="nm ${q.c}" x="${Math.min(q.x + 5, W - 8 * q.name.length)}" y="${q.y + 4}">${q.name}</text>`).join("");
+    sv.setAttribute("viewBox", `0 0 ${W} ${H}`); sv.innerHTML = g; sv._x = (px) => Math.max(x0, Math.min(x1, x0 + (px - l) / (W - l - r) * (x1 - x0)));
   }
   function eigPlot(m, book) {
     const sv = $("[data-eig]", el), W = Math.max(260, sv.clientWidth), H = 210, [a, b] = lab.eigR, sc = (W - 24) / (b - a);
@@ -65,14 +75,14 @@ function mount(lab, keep = {}) {
     sv.setAttribute("viewBox", `0 0 ${W} ${H}`); sv.innerHTML = g;
   }
   function render() {
-    const now = all(s), book = all({ ...lab.book, ...(lab.keep ? { [lab.keep]: s[lab.keep] } : {}), t: s.t });
+    const bs = { ...lab.book, ...(lab.keep ? { [lab.keep]: s[lab.keep] } : {}), ...(lab.ctl.t ? { t: s.t } : {}) }, now = all(s), book = all(bs);
     for (const [g, l] of layers) if (typeof l === "function") g.innerHTML = l(s, now.m);
     labels(now.m);
     for (const inp of $$("input[type=range]", el)) { const k = inp.dataset.k; if (k === "t") inp.max = tMax(); inp.value = s[k]; const u = inp.dataset.u; $("#" + inp.id + "-o").textContent = f(s[k]) + (u ? " " + u : ""); inp.style.setProperty("--p", `${100 * (s[k] - inp.min) / (inp.max - inp.min)}%`); }
-    for (const inp of $$("input[type=radio]", el)) inp.checked = s.which === inp.value;
+    for (const inp of $$("input[type=radio]", el)) inp.checked = s[inp.closest("fieldset").dataset.k] === inp.value;
     for (const tr of $$("[data-o]", el)) { const k = tr.dataset.o; tr.cells[1].textContent = show(k, now.o[k]); tr.cells[2].textContent = show(k, book.o[k]); tr.classList.toggle("diff", tr.cells[1].textContent !== tr.cells[2].textContent); }
     $("[data-steps]", el).innerHTML = lab.steps(s, now.m, x.st).map(([h, lines]) => `<li><h4>${esc(h)}</h4>${lines.map(para).join("")}</li>`).join("");
-    timePlot(now.m, book.m); eigPlot(now.m, book.m);
+    plots.forEach((p, i) => drawPlot(i, now.m, book.m, bs)); if (lab.eigR) eigPlot(now.m, book.m);
     return now;
   }
   const word = (h) => h.replace(/^(.*)$/, "$1");
@@ -82,15 +92,15 @@ function mount(lab, keep = {}) {
     const nm = (k) => { const h = x.out[k]; const p = h.split(", $"); return p.length > 1 ? "$" + p[1] : h.charAt(0).toLowerCase() + h.slice(1); };
     const ch = [], same = [];
     for (const k of lab.out) { const a = A.o[k], b = B.o[k]; if (typeof a === "number" && typeof b === "number") { if (near0(a, b) || (a === b)) same.push(nm(k)); else ch.push(`${nm(k)} ${b > a ? U.up : U.down} ${U.to} ${show(k, b)}`); } else if (a !== b) ch.push(`${nm(k)}: ${show(k, b)}`); else if (typeof a === "string") same.push(nm(k)); }
-    const head = moved.map((k) => { const c = x.ctl[k]; return typeof s[k] === "string" ? x.which[s[k]] : `${k === "t" ? "t" : c[0]} ${s[k] > from[k] ? U.up : U.down} ${U.to} ${f(s[k])}`; });
+    const head = moved.map((k) => { const c = x.ctl[k]; return typeof s[k] === "string" ? x.which[s[k]] : `${k === "t" ? "t" : c[0] || c[1]} ${s[k] > from[k] ? U.up : U.down} ${U.to} ${f(s[k])}`; });
     const list = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " " + U.and + " " + a[a.length - 1] : a[0]);
     const note = B.o.note ? ` ${esc(B.o.note)}` : "";
     $(".cause", el).innerHTML = `<b>${esc(list(head))}</b>, ${U.so} ${ch.length ? rich(list(ch)) : U.nothing}.${same.length && ch.length ? ` <span>${U.same}: ${rich(list(same))}.</span>` : ""}${note}`;
   }
   let idle = 0;
-  function set(patch, whole) { if (!idle) ref = { ...s }; clearTimeout(idle); idle = setTimeout(() => { idle = 0; }, 900); if (whole) ref = { ...s }; s = { ...s, ...patch }; s.t = Math.min(s.t, tMax()); queue(); cause(ref); }
+  function set(patch, whole) { if (!idle) ref = { ...s }; clearTimeout(idle); idle = setTimeout(() => { idle = 0; }, 900); if (whole) ref = { ...s }; s = { ...s, ...patch }; if (lab.ctl.t) s.t = Math.min(s.t, tMax()); queue(); cause(ref); }
   let q = 0; const queue = () => { if (!q) q = requestAnimationFrame(() => { q = 0; if (visible) { render(); dirty = false; } else dirty = true; }); };
-  function stop() { cancelAnimationFrame(playing); playing = 0; $(".play", el).textContent = U.play; }
+  function stop() { cancelAnimationFrame(playing); playing = 0; if (lab.ctl.t) $(".play", el).textContent = U.play; }
   function play(from = null, versus = null) {
     if (from !== null || s.t >= tMax() - 1e-9) s.t = from || 0;
     const start = { ...s }; let t0 = null, base = s.t; const span = 6500; $(".play", el).textContent = U.pause;
@@ -98,22 +108,24 @@ function mount(lab, keep = {}) {
       if (s.t >= tMax()) { stop(); cause(versus ? { ...versus, t: s.t } : start); return; } playing = requestAnimationFrame(tick); };
     playing = requestAnimationFrame(tick);
   }
-  el.addEventListener("input", (e) => { const k = e.target.dataset.k; if (k) { stop(); set({ [k]: Number(e.target.value) }); } else if (e.target.type === "radio") { stop(); set({ which: e.target.value }, true); } });
+  el.addEventListener("input", (e) => { const k = e.target.dataset.k; if (k) { stop(); set({ [k]: Number(e.target.value) }); } else if (e.target.type === "radio") { stop(); set({ [e.target.closest("fieldset").dataset.k]: e.target.value }, true); } });
   el.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.classList.contains("play")) { if (playing) stop(); else play(); return; }
     if (b.classList.contains("reset")) { stop(); set(lab.book, true); return; }
     if (b.dataset.preset !== undefined) { stop(); set({ ...lab.book, ...lab.presets[b.dataset.preset] }, true); return; }
-    if (b.dataset.run !== undefined) { stop(); set({ ...lab.book, ...lab.demo }, true); if (lab.demo.t === undefined) { render(); play(0, lab.book); } $(".bench", el).scrollIntoView({ block: "start", behavior: calmQ.matches ? "auto" : "smooth" }); return; }
+    if (b.dataset.run !== undefined) { stop(); set({ ...lab.book, ...lab.demo }, true); if (lab.ctl.t && lab.demo.t === undefined) { render(); play(0, lab.book); } else cause(lab.book); $(".bench", el).scrollIntoView({ block: "start", behavior: calmQ.matches ? "auto" : "smooth" }); return; }
     for (const kind of ["p", "c"]) if (b.dataset[kind] !== undefined) {
       const i = +b.dataset[kind], good = i === (kind === "p" ? lab.ok : lab.ck), why = (kind === "p" ? x.opts : x.check.opts)[i][1];
       $$(`[data-${kind}]`, el).forEach((o) => { o.setAttribute("aria-pressed", o === b); o.classList.toggle("yes", o === b && good); o.classList.toggle("no", o === b && !good); });
       $(`[data-fb="${kind}"]`, el).innerHTML = `<p><b>${good ? U.right : U.wrong}</b> ${rich(why)}</p>${kind === "p" ? `<button type="button" data-run>${U.run}</button>` : ""}`;
     }
   });
-  const tp = $("[data-time]", el); let drag = false;
-  const seek = (e) => { stop(); set({ t: Math.round(tp._x((e.clientX - tp.getBoundingClientRect().left) * tp.viewBox.baseVal.width / tp.clientWidth) * 100) / 100 }); };
-  tp.addEventListener("pointerdown", (e) => { drag = true; tp.setPointerCapture(e.pointerId); seek(e); }); tp.addEventListener("pointermove", (e) => drag && seek(e)); for (const n of ["pointerup", "pointercancel"]) tp.addEventListener(n, () => { drag = false; });
+  for (const [i, p] of plots.entries()) if (p.key) {
+    const tp = $(`[data-plot="${i}"]`, el), [lo, hi, st] = lab.ctl[p.key]; let drag = false;
+    const seek = (e) => { stop(); const v = tp._x((e.clientX - tp.getBoundingClientRect().left) * tp.viewBox.baseVal.width / tp.clientWidth); set({ [p.key]: +Math.max(lo, Math.min(p.key === "t" ? tMax() : hi, Math.round((v - lo) / st) * st + lo)).toFixed(4) }); };
+    tp.addEventListener("pointerdown", (e) => { drag = true; tp.setPointerCapture(e.pointerId); seek(e); }); tp.addEventListener("pointermove", (e) => drag && seek(e)); for (const n of ["pointerup", "pointercancel"]) tp.addEventListener(n, () => { drag = false; });
+  }
   const io = new IntersectionObserver((en) => { visible = en[en.length - 1].isIntersecting; if (visible && dirty) { render(); dirty = false; } if (!visible && playing) stop(); }, { rootMargin: "300px 0px" }); io.observe(el);
   let w = 0; const ro = new ResizeObserver(() => { const n = el.clientWidth; if (n !== w) { w = n; svg.style.setProperty("--fs", `${(fig.w / Math.max(200, svg.clientWidth) * 13).toFixed(2)}px`); queue(); } }); ro.observe(el);
   render(); dirty = false;
@@ -149,18 +161,30 @@ function firstLang() {
   const b = (navigator.language || "en").toLowerCase(); return b.startsWith("es") ? "es" : b.startsWith("pt") ? "pt" : /^(fil|tl)/.test(b) ? "tl" : "en";
 }
 window.lesson = {};
+const byId = Object.fromEntries(LABS.map((l) => [l.id, l])), chapterOf = (id) => CHAPTERS.findIndex((c) => c.includes(id)), kept = {};
+let chapter = 0;
+const place = () => { const h = location.hash.slice(1), c = /^ch[1-8]$/.test(h) ? +h[2] - 1 : chapterOf(h); return [c < 0 ? chapter : c, h]; };
+/* One chapter is on the page at a time. #ch3 opens a chapter, #tanks opens the chapter that holds that machine. */
+function openChapter(c) {
+  for (const [k, v] of Object.entries(window.lesson)) { v.end(); kept[k] = v.s; }
+  chapter = c; const ids = CHAPTERS[c], info = T.chapters[c];
+  document.title = `${U.ch} ${c + 1}: ${info.t}`;
+  $("#labs").innerHTML = `<header class="chap" id="ch${c + 1}"><h2>${U.ch} ${c + 1}: ${info.t}</h2><p>${rich(info.d)}</p></header>` + ids.map((id) => labHtml(byId[id])).join("");
+  $("#toc").innerHTML = `<div class="chs"><span>${U.ch}</span>${CHAPTERS.map((_, i) => `<a href="#ch${i + 1}" aria-label="${U.ch} ${i + 1}: ${T.chapters[i].t}"${i === c ? ' aria-current="true"' : ""}>${i + 1}</a>`).join("")}</div><div class="ms">${ids.map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}</div>`;
+  $("#recap").innerHTML = ids.map((id) => `<li><a href="#${id}">${T.labs[id].nav}</a><p>${rich(T.labs[id].gist)}</p></li>`).join("");
+  const go = (i, w) => (T.chapters[i] ? `<a class="go" href="#ch${i + 1}"><span>${w}</span>${i + 1}. ${T.chapters[i].t}</a>` : "<span></span>");
+  $("#after").innerHTML = go(c - 1, U.prevCh) + go(c + 1, U.nextCh);
+  window.lesson = Object.fromEntries(ids.map((id) => [id, mount(byId[id], kept[id])]));
+}
 function start(next) {
   lang = LANG[next] ? next : "en"; T = localize(STR.en); U = T.ui;
-  root.lang = menu.value = lang; document.title = T.hero.title;
-  const kept = Object.fromEntries(Object.entries(window.lesson).map(([k, v]) => { v.end(); return [k, v.s]; })); if (flowPicture.end) flowPicture.end();
+  root.lang = menu.value = lang; if (flowPicture.end) flowPicture.end();
   for (const e of $$("[data-h]")) e.textContent = T.hero[e.dataset.h];
   $("#flow").setAttribute("aria-label", T.hero.pic); $("nav").setAttribute("aria-label", T.hero.nav);
-  $("#labs").innerHTML = LABS.map(labHtml).join("");
-  $("#toc").innerHTML = LABS.map((l) => `<a href="#${l.id}">${T.labs[l.id].nav}</a>`).join("");
-  $("#recap").innerHTML = T.recap.map(([k, t]) => `<li><a href="#${k}">${T.labs[k].nav}</a><p>${rich(t)}</p></li>`).join(""); $("#after").textContent = T.after;
-  flowPicture();
-  window.lesson = Object.fromEntries(LABS.map((l) => [l.id, mount(l, kept[l.id])]));
+  $("#index").innerHTML = T.chapters.map((q, i) => `<li><a href="#ch${i + 1}"><b>${i + 1}</b> ${q.t}</a></li>`).join("");
+  flowPicture(); const [c, h] = place(); openChapter(c); if (h) { const e = document.getElementById(h); if (e) e.scrollIntoView(); }
 }
+addEventListener("hashchange", () => { const [c, h] = place(); if (c !== chapter) openChapter(c); const e = document.getElementById(h); if (e) e.scrollIntoView(); });
 menu.innerHTML = Object.entries(LANGS).filter(([k]) => k === "en" || LANG[k]).map(([k, n]) => `<option value="${k}">${n}</option>`).join("");
-menu.addEventListener("change", () => { try { localStorage.setItem(KEY, menu.value); } catch {} start(menu.value); });
+menu.addEventListener("change", () => { try { localStorage.setItem(KEY, menu.value); } catch {} const y = scrollY; start(menu.value); scrollTo(0, y); });
 start(firstLang());

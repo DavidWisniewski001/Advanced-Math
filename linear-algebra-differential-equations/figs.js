@@ -131,8 +131,8 @@ function make(P, w, h, layers) { return { P, w, h, layers }; }
 }
 
 /* 4. Mass, spring and dashpot on rails */
-{
-  const u = 15, PL = { x: -140, y: -40, w: 324, d: 88, r: 8 };
+function cartFigure(u, drive) {
+  const PL = { x: -140, y: -40, w: 324, d: 88, r: 8 };
   const P = fitProjection([...boxCorners(PL, -17, 0), [-130, -20, 50], [176, -20, 46]], 600, 330, { pad: 14, azimuth: 66, elevation: 30 });
   let fixed = bench(PL, P, { plate: false });
   for (const y of [-19, 13]) fixed += S(slabOf({ x: -122, y, w: 186, d: 5, r: .8 }, 0, 4, P, 2, .4), { tone: "mid" }) + D(pointsAt([-112, -60, -8, 52].map((x) => [x, y + 2.5, 4]), P), { size: .4 });
@@ -156,10 +156,12 @@ function make(P, w, h, layers) { return { P, w, h, layers }; }
     o += `<g class="fluid" style="--k:${(.08 + .055 * s.B).toFixed(3)}"><path d="${face}"/><path d="${top}"/></g>`;
     o += S(slabOf({ x: r0, y: -1.8, w: tip - r0, d: 3.6, r: .5 }, 19.2, 3.6, P, 2), { tone: "hi", lit: true }) + S(slabOf({ x: tip - 3, y: y0 + 1, w: 6, d: 18, r: .6 }, z0 + 1, 18, P, 2), { tone: "hi", lit: true });
     o += paint(face, "glass") + paint(top, "glass") + L(face + top, { tone: "mid" }) + S(slabOf({ x: bx0 - 4, y: -12, w: 4, d: 24, r: .8 }, 9, 5, P, 2), { tone: "mid" }) + S(slabOf({ x: bx1, y: -12, w: 6, d: 24, r: 1 }, 0, 34, P, 2, .4), { tone: "mid" }); return o; };
-  FIG.cart = make(P, 600, 330, [fixed + rest, springF("back"), springF("front"), cartS, pot,
-    [-3, -2, -1, 0, 1, 2, 3].map((n) => tag("n" + n, [n * u, 39, 0], P, 0, .95, "middle", "sm")).join("") +
-    tag("spring", [-88, 0, 30], P, 0, -.9, "middle") + tag("pot", [122, 0, 31], P, 0, -1.1, "middle"), (s, m) => tag("mass", [X(m), 0, 42], P, 0, -1.6, "middle")]);
+  const push = drive ? [(s, m) => { const x = X(m), l = m.F * 26; return Math.abs(l) > .6 ? paint(arrow(x + (l > 0 ? 0 : 0), x + l, 0, 7, P, 46), "arB") : ""; }, tag("push", [0, 0, 74], P, 0, 0, "middle", "cB")] : [];
+  return make(P, 600, 330, [fixed + rest, springF("back"), springF("front"), cartS, pot,
+    (drive ? [-5, 0, 5] : [-3, -2, -1, 0, 1, 2, 3]).map((n) => tag("n" + n, [n * u, 39, 0], P, 0, .95, "middle", "sm")).join("") +
+    tag("spring", [-88, 0, 30], P, 0, -.9, "middle") + tag("pot", [122, 0, 31], P, 0, -1.1, "middle"), (s, m) => tag("mass", [X(m), 0, 42], P, 0, -1.6, "middle"), ...push]);
 }
+FIG.cart = cartFigure(15, false); FIG.shaker = cartFigure(9, true);
 
 /* 5. Resistor network. Height of a ring on its post is the node voltage. */
 {
