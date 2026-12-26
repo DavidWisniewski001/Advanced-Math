@@ -186,3 +186,8 @@ table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{padding:6px 8px
 /* parts of the machines added later */
 .tS{--anatomy-paper:light-dark(#e9eaef,#343948);--anatomy-top:light-dark(#ffffff,#565d70)}.pane{fill:light-dark(#9fb2f6,#8aa4ff);fill-opacity:.32}.facetA{fill:var(--a);fill-opacity:.17;stroke:var(--a);stroke-width:1.2}
 .zA{fill:light-dark(#dbe3ff,#25346f)}.zA2{fill:light-dark(#eef1ff,#1d2750)}.zB{fill:light-dark(#ffe0d4,#6a2c17)}.zB2{fill:light-dark(#fff0ea,#4a2113)}.zK{fill:light-dark(#ececef,#2b2e38)}.zOn{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+/* problems at the end of a chapter */
+.set ol{list-style:none;counter-reset:p;margin:20px 0 0;padding:0;display:grid;gap:18px}.set li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr)}.set li::before{content:counter(p) ".";font:600 24px/1.2 "Source Serif 4",serif;padding-top:clamp(14px,2.2vw,24px)}.set li.done::before{color:var(--a)}.set .prac{margin-top:0}.set .prac .ref+div{margin-top:6px}.set details{margin-top:12px}.set summary{cursor:pointer;font-weight:600;padding:8px 0;width:max-content}.set details>div{padding:2px 0 6px}.set details p+p,.set details p+.eq,.set details .eq+p{margin-top:8px}.set .tally{font-weight:600;margin-top:8px}
+@media(max-width:520px){.set li{grid-template-columns:minmax(0,1fr)}.set li::before{padding:0 0 6px}}
+.earth{fill:color-mix(in oklab,var(--ink) 10%,var(--soft));stroke:var(--ink);stroke-opacity:.55;stroke-width:.8}.facetB{fill:var(--b);fill-opacity:.17;stroke:var(--b);stroke-width:1.2}
+@media(max-width:400px){table{font-size:14px}th,td{padding-right:5px}.set .prac{padding-inline:12px}}

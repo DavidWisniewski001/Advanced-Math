@@ -24,13 +24,33 @@ function labHtml(lab, n) {
    <p class="cause" aria-live="polite">${U.start}</p><p class="model">${rich(x.model)}</p></div>
   <div class="data n${plots.length + !!lab.eigR}"><div class="tbl"><table><thead><tr><th scope="col">${U.quantity}</th><th scope="col">${U.now}</th><th scope="col">${U.book}</th></tr></thead><tbody>${lab.out.map((k) => `<tr data-o="${k}"><th scope="row" class="${(lab.cls && lab.cls[k]) || ""}">${rich(x.out[k])}</th><td></td><td></td></tr>`).join("")}</tbody></table></div>
    ${plots.map((p, i) => `<figure class="plot"><figcaption>${p.time ? U.timePlot : U.plots[p.title]}</figcaption><svg data-plot="${i}" class="${p.key ? "seek" : ""}" aria-hidden="true"></svg><p class="note">${[p.key === "t" ? U.figHelp : p.key ? U.legend.tapx : "", lab.exact ? T.labs.series.legend : lab.id === "euler" ? U.legend.exact : lab.id === "sumOf" ? U.legend.target : p.own ? "" : `${U.dashed}.`].filter(Boolean).join(" ")}</p></figure>`).join("")}
-   ${lab.eigR ? `<figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : lab.id === "conv" ? U.pole : lab.id === "tent" ? U.poles : lab.id === "map" || lab.id === "crank" || lab.id === "bath" ? U.expo : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure>` : ""}${plots.length + !!lab.eigR ? "" : stepsBox}</div>
+   ${lab.eigR ? `<figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : lab.id === "conv" ? U.pole : lab.id === "tent" ? U.poles : lab.id === "map" || lab.id === "crank" || lab.id === "bath" || lab.id === "lift" ? U.expo : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure>` : ""}${plots.length + !!lab.eigR ? "" : stepsBox}</div>
   <div class="learn"><div class="theory"><h3>${U.theory}</h3>${x.theory.map((s) => para(s)).join("")}</div>
    ${plots.length + !!lab.eigR ? stepsBox : ""}</div>
   <div class="ask check"><h3>${U.check}</h3><p>${rich(x.check.q)}</p><div class="opts">${opts(x.check.opts, "c")}</div><div class="fb" aria-live="polite" data-fb="c"></div></div>
   <form class="ask prac" novalidate><h3>${U.prac}</h3><p data-pq></p><div class="prow"><label>${U.answer} <input type="text" inputmode="decimal" autocomplete="off" data-pa></label><button type="submit">${U.checkIt}</button><button type="button" data-pn>${U.newNums}</button><button type="button" data-ps>${U.showMe}</button></div><div class="fb" aria-live="polite" data-fb="n"></div></form>
   ${x.next ? `<p class="next">${rich(x.next)}</p>` : ""}</section>`;
 }
+
+/* Problems at the end of a chapter. Every one can be drawn again with new numbers. */
+const solvedSets = {};
+function setHtml(c) {
+  return `<section class="lab set" id="set${c + 1}" aria-labelledby="set${c + 1}-h"><header><h2 id="set${c + 1}-h">${U.set}</h2><p>${U.setD}</p><p class="tally" aria-live="polite"></p></header><ol>${T.sets[c].map((q, i) => `<li><form class="prac" data-i="${i}" novalidate><p class="ref">${q.ref}</p><div data-sq></div><div class="prow"><label>${U.answer} <input type="text" inputmode="decimal" autocomplete="off" data-sa></label><button type="submit">${U.checkIt}</button><button type="button" data-sn>${U.newOne}</button></div><div class="fb" aria-live="polite" data-sf></div><details><summary>${U.hint}</summary><div data-sh></div></details><details><summary>${U.sol}</summary><div data-sw></div></details></form></li>`).join("")}</ol></section>`;
+}
+function mountSet(c) {
+  const el = $("#set" + (c + 1)), tasks = [], done = solvedSets[c] || (solvedSets[c] = new Set());
+  const tally = () => { $(".tally", el).textContent = `${U.solved}: ${done.size} / ${T.sets[c].length}`; $$("li", el).forEach((li, i) => li.classList.toggle("done", done.has(i))); };
+  const draw = (form) => {
+    const i = +form.dataset.i, q = T.sets[c][i]; let n; do n = SETS[c][i](); while (!Number.isFinite(n.v) || Math.abs(n.v) < .015 || Math.abs(n.v) > 1e5); tasks[i] = n; const put = (s) => para(fillIn(s, n));
+    $("[data-sq]", form).innerHTML = put(q.q); $("[data-sh]", form).innerHTML = put(q.hint); $("[data-sw]", form).innerHTML = q.s.map(put).join(""); $("[data-sa]", form).value = ""; $("[data-sf]", form).innerHTML = ""; $$("details", form).forEach((d) => { d.open = false; });
+  };
+  const forms = $$("form", el); forms.forEach(draw); tally();
+  el.addEventListener("submit", (e) => { e.preventDefault(); const form = e.target, i = +form.dataset.i, v = readNum($("[data-sa]", form).value), good = closeTo(v, tasks[i].v); if (good) { done.add(i); tally(); } $("[data-sf]", form).innerHTML = `<p>${Number.isFinite(v) ? (good ? `<b>${U.pOk}</b> ${U.isAns}: ${f(tasks[i].v)}` : U.pNo2) : U.pEmpty}</p>`; });
+  el.addEventListener("click", (e) => { const b = e.target.closest("[data-sn]"); if (b) draw(b.closest("form")); });
+  return { tasks, end() {}, s: undefined };
+}
+const readNum = (t) => { const raw = t.trim().replace("−", "-").replace(",", "."), q = raw.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/); return raw === "" ? NaN : q ? q[1] / q[2] : Number(raw); };
+const closeTo = (v, x) => Math.abs(v - x) <= Math.max(.0055, Math.abs(x) * .005);
 
 function mount(lab, keep = {}) {
   const el = $("#" + lab.id), x = T.labs[lab.id], fig = FIG[lab.id], svg = $(".fig svg", el);
@@ -49,7 +69,7 @@ function mount(lab, keep = {}) {
     const [x0, x1] = p.time ? [0, tMax()] : typeof p.range === "function" ? p.range(m) : p.range, ts = linspace(x0, x1, p.n || 160), ex2 = lab.exact && p.time;
     const lines = (p.curves || []).map(([c, fn, name]) => ({ c, name, now: ts.map((q) => fn(m, q, s)), old: ex2 ? ts.map((q) => m.at(q)[c === "cA" ? 0 : 1]) : p.own ? [] : ts.map((q) => fn(book, q, bs)) }));
     for (const q of lines) if (q.old.every((v, k) => Math.abs(v - q.now[k]) < 1e-9)) q.old = [];
-    let lo, hi; if (p.y) [lo, hi] = p.y; else { const v = lines.flatMap((q) => [...q.now, ...q.old]).filter(Number.isFinite); lo = Math.min(0, ...v); hi = Math.max(...v, lo + (Math.max(...v) - lo > 1e-6 ? 0 : 1)); if (lab.exact) { lo = Math.max(lo, -9); hi = Math.min(hi, 16); } }
+    let lo, hi; if (p.y) [lo, hi] = typeof p.y === "function" ? p.y(s) : p.y; else { const v = lines.flatMap((q) => [...q.now, ...q.old]).filter(Number.isFinite); lo = Math.min(0, ...v); hi = Math.max(...v, lo + (Math.max(...v) - lo > 1e-6 ? 0 : 1)); if (lab.exact) { lo = Math.max(lo, -9); hi = Math.min(hi, 16); } }
     const st = niceStep(hi - lo, 4); if (!p.y) { lo = Math.floor(lo / st + 1e-9) * st; hi = Math.ceil(hi / st - 1e-9) * st; }
     const X = (q) => l + (W - l - r) * (q - x0) / (x1 - x0), Y = (q) => t + (H - t - b) * (hi - q) / (hi - lo), inside = (q) => Number.isFinite(q) && q >= lo - 1e-9 && q <= hi + 1e-9;
     const pathXY = (xs, ys) => { let d = "", pen = false; ys.forEach((q, k) => { const at = (u, v) => X(u).toFixed(1) + " " + Y(v).toFixed(1), a = ys[k - 1]; if (inside(q)) { if (!pen && k && Number.isFinite(a)) { const e = a > hi ? hi : lo; d += "M" + at(xs[k - 1] + (xs[k] - xs[k - 1]) * (e - a) / (q - a), e); pen = true; } d += (pen ? "L" : "M") + at(xs[k], q); pen = true; } else { if (pen && Number.isFinite(q)) { const e = q > hi ? hi : lo; d += "L" + at(xs[k - 1] + (xs[k] - xs[k - 1]) * (e - a) / (q - a), e); } pen = false; } }); return d; };
@@ -102,7 +122,7 @@ function mount(lab, keep = {}) {
   let q = 0; const queue = () => { if (!q) q = requestAnimationFrame(() => { q = 0; if (visible) { render(); dirty = false; } else dirty = true; }); };
   function stop() { cancelAnimationFrame(playing); playing = 0; if (lab.ctl.t) $(".play", el).textContent = U.play; }
   function play(from = null, versus = null) {
-    if (from !== null || s.t >= tMax() - 1e-9) s.t = from || 0;
+    if (from !== null || s.t >= tMax() - 1e-9) s.t = from || lab.t0 || 0;
     const start = { ...s }; let t0 = null, base = s.t; const span = 6500; $(".play", el).textContent = U.pause;
     const tick = (now) => { if (t0 === null) t0 = now; let t = base + (now - t0) / span * tMax(); if (calmQ.matches) t = Math.floor(t / tMax() * 8) / 8 * tMax(); s.t = Math.min(tMax(), Math.max(base, t)); render();
       if (s.t >= tMax()) { stop(); cause(versus ? { ...versus, t: s.t } : start); return; } playing = requestAnimationFrame(tick); };
@@ -114,7 +134,7 @@ function mount(lab, keep = {}) {
     const [outs, fixed] = PRAC[lab.id], pick = (a) => a[Math.floor(Math.random() * a.length)];
     for (let tries = 0; tries < 200; tries++) {
       const st = { ...lab.book }, key = pick(outs);
-      for (const [k, r] of Object.entries(lab.ctl)) { if (typeof r[0] === "string") { st[k] = pick(r); continue; } if (fixed[k]) { st[k] = pick(fixed[k]); continue; } const d = Math.max(r[2], niceStep(r[1] - r[0], 10)), n = Math.floor((r[1] - r[0]) / d + 1e-9); st[k] = +(Math.ceil(r[0] / d - 1e-9) * d + d * Math.floor(Math.random() * n)).toFixed(4); if (st[k] < r[0]) st[k] = r[0]; }
+      for (const [k, r] of Object.entries(lab.ctl)) { if (typeof r[0] === "string") { st[k] = pick(fixed[k] || r); continue; } if (fixed[k]) { st[k] = pick(fixed[k]); continue; } const d = Math.max(r[2], niceStep(r[1] - r[0], 10)), n = Math.floor((r[1] - r[0]) / d + 1e-9); st[k] = +(Math.ceil(r[0] / d - 1e-9) * d + d * Math.floor(Math.random() * n)).toFixed(4); if (st[k] < r[0]) st[k] = r[0]; }
       if (lab.tMaxOf && st.t >= lab.tMaxOf(st)) continue;
       const v = all(st).o[key]; if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) > 1e5 || (Math.abs(v) < .02 && tries < 60)) continue;
       task = { st, key, v }; break;
@@ -123,7 +143,7 @@ function mount(lab, keep = {}) {
     const h = x.out[task.key], u = lab.unit && lab.unit[task.key];
     $("[data-pq]", el).innerHTML = `${U.take} <b>${esc(given.join(", "))}</b>. ${U.find}: ${rich(h)}${u ? ` (${u})` : ""}.`; $("[data-pa]", el).value = ""; $('[data-fb="n"]', el).innerHTML = "";
   }
-  el.addEventListener("submit", (e) => { e.preventDefault(); const raw = $("[data-pa]", el).value.trim().replace("−", "-").replace(",", "."), q = raw.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/), v = raw === "" ? NaN : q ? q[1] / q[2] : Number(raw), good = Math.abs(v - task.v) <= Math.max(.0101, Math.abs(task.v) * .005); $('[data-fb="n"]', el).innerHTML = `<p>${Number.isFinite(v) ? (good ? `<b>${U.pOk}</b> ${rich(x.out[task.key])}: ${show(task.key, task.v)}` : U.pNo) : U.pEmpty}</p>`; });
+  el.addEventListener("submit", (e) => { e.preventDefault(); const v = readNum($("[data-pa]", el).value), good = closeTo(v, task.v); $('[data-fb="n"]', el).innerHTML = `<p>${Number.isFinite(v) ? (good ? `<b>${U.pOk}</b> ${rich(x.out[task.key])}: ${show(task.key, task.v)}` : U.pNo) : U.pEmpty}</p>`; });
   el.addEventListener("focusout", (e) => { const k = e.target.dataset.n; if (k) e.target.value = +s[k].toFixed(3); });
   el.addEventListener("input", (e) => { const n = e.target.dataset.n; if (n) { const v = Number(e.target.value), r = lab.ctl[n]; if (e.target.value === "" || !Number.isFinite(v)) return; stop(); const w = Math.max(r[0], Math.min(r[1], v)); set({ [n]: r[2] >= 1 ? Math.round(w) : w }); return; } const k = e.target.dataset.k; if (k) { stop(); set({ [k]: Number(e.target.value) }); } else if (e.target.type === "radio") { stop(); set({ [e.target.closest("fieldset").dataset.k]: e.target.value }, true); } });
   el.addEventListener("click", (e) => {
@@ -181,26 +201,26 @@ function firstLang() {
 }
 window.lesson = {};
 const byId = Object.fromEntries(LABS.map((l) => [l.id, l])), chapterOf = (id) => CHAPTERS.findIndex((c) => c.includes(id)), kept = {};
-let chapter = 0;
-const place = () => { const h = location.hash.slice(1), c = /^ch[1-8]$/.test(h) ? +h[2] - 1 : chapterOf(h); return [c < 0 ? chapter : c, h]; };
+let chapter = 0, chapterSet = null;
+const place = () => { const h = location.hash.slice(1), k = /^(?:ch|set)([1-8])$/.exec(h), c = k ? k[1] - 1 : chapterOf(h); return [c < 0 ? chapter : c, h]; };
 /* One chapter is on the page at a time. #ch3 opens a chapter, #tanks opens the chapter that holds that machine. */
 function openChapter(c) {
   for (const [k, v] of Object.entries(window.lesson)) { v.end(); kept[k] = v.s; }
   chapter = c; const ids = CHAPTERS[c], info = T.chapters[c];
   document.title = `${U.ch} ${c + 1}: ${info.t}`;
-  $("#labs").innerHTML = `<header class="chap" id="ch${c + 1}"><h2>${U.ch} ${c + 1}: ${info.t}</h2><p>${rich(info.d)}</p></header>` + ids.map((id) => labHtml(byId[id])).join("");
-  $("#toc").innerHTML = `<div class="chs"><span>${U.ch}</span>${CHAPTERS.map((_, i) => `<a href="#ch${i + 1}" aria-label="${U.ch} ${i + 1}: ${T.chapters[i].t}"${i === c ? ' aria-current="true"' : ""}>${i + 1}</a>`).join("")}</div><div class="ms">${ids.map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}</div>`;
+  $("#labs").innerHTML = `<header class="chap" id="ch${c + 1}"><h2>${U.ch} ${c + 1}: ${info.t}</h2><p>${rich(info.d)}</p></header>` + ids.map((id) => labHtml(byId[id])).join("") + setHtml(c);
+  $("#toc").innerHTML = `<div class="chs"><span>${U.ch}</span>${CHAPTERS.map((_, i) => `<a href="#ch${i + 1}" aria-label="${U.ch} ${i + 1}: ${T.chapters[i].t}"${i === c ? ' aria-current="true"' : ""}>${i + 1}</a>`).join("")}</div><div class="ms"><a href="#set${c + 1}">${U.setNav}</a>${ids.map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}</div>`;
   $("#recap").innerHTML = ids.map((id) => `<li><a href="#${id}">${T.labs[id].nav}</a><p>${rich(T.labs[id].gist)}</p></li>`).join("");
   const go = (i, w) => (T.chapters[i] ? `<a class="go" href="#ch${i + 1}"><span>${w}</span>${i + 1}. ${T.chapters[i].t}</a>` : "<span></span>");
   $("#after").innerHTML = go(c - 1, U.prevCh) + go(c + 1, U.nextCh);
-  window.lesson = Object.fromEntries(ids.map((id) => [id, mount(byId[id], kept[id])]));
+  window.lesson = Object.fromEntries(ids.map((id) => [id, mount(byId[id], kept[id])])); chapterSet = mountSet(c);
 }
 function start(next) {
   lang = LANG[next] ? next : "en"; T = localize(STR.en); U = T.ui;
   root.lang = menu.value = lang; if (flowPicture.end) flowPicture.end();
   for (const e of $$("[data-h]")) e.textContent = T.hero[e.dataset.h];
   $("#flow").setAttribute("aria-label", T.hero.pic); $("nav").setAttribute("aria-label", T.hero.nav);
-  $("#index").innerHTML = `<h2>${U.index}</h2><p>${U.indexNote}</p><ol>${T.chapters.map((q, i) => `<li><h3><a href="#ch${i + 1}">${i + 1}. ${q.t}</a></h3><div>${CHAPTERS[i].map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}</div></li>`).join("")}</ol>`;
+  $("#index").innerHTML = `<h2>${U.index}</h2><p>${U.indexNote}</p><ol>${T.chapters.map((q, i) => `<li><h3><a href="#ch${i + 1}">${i + 1}. ${q.t}</a></h3><div>${CHAPTERS[i].map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}<a href="#set${i + 1}">${U.set}</a></div></li>`).join("")}</ol>`;
   flowPicture(); const [c, h] = place(); openChapter(c); if (h) { const e = document.getElementById(h); if (e) e.scrollIntoView(); }
 }
 addEventListener("hashchange", () => { const [c, h] = place(); if (c !== chapter) openChapter(c); const e = document.getElementById(h); if (e) e.scrollIntoView(); });

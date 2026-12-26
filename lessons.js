@@ -44,10 +44,10 @@ export const LESSONS = [
     folder: "linear-algebra-differential-equations",
     name: { en: "Differential equations and linear algebra", es: "Ecuaciones diferenciales y álgebra lineal", pt: "Equações diferenciais e álgebra linear", tl: "Differential equations at linear algebra" },
     about: {
-      en: "All eight chapters of Strang's textbook in 42 machines, from a leaking tank and a pendulum to elimination, eigenvalues, best fits, heat and waves. Change a number and see what follows.",
-      es: "Los ocho capítulos del libro de Strang en 42 máquinas, de un depósito que se vacía y un péndulo a la eliminación, los valores propios, los mejores ajustes, el calor y las ondas. Cambia un número y mira qué ocurre.",
-      pt: "Os oito capítulos do livro de Strang em 42 máquinas, de um tanque que vaza e um pêndulo à eliminação, aos autovalores, aos melhores ajustes, ao calor e às ondas. Mude um número e veja o que acontece.",
-      tl: "Ang walong kabanata ng aklat ni Strang sa 42 makina, mula sa tumatagas na tangke at pendulum hanggang sa elimination, eigenvalue, best fit, init at mga wave. Magpalit ng numero at tingnan ang mangyayari.",
+      en: "All eight chapters of Strang's textbook in 50 machines and 40 kinds of practice problem, from a leaking tank and a pendulum to elimination, eigenvalues, best fits, heat and waves. Change a number and see what follows.",
+      es: "Los ocho capítulos del libro de Strang en 50 máquinas y 40 tipos de problema para practicar, de un depósito que se vacía y un péndulo a la eliminación, los valores propios, los mejores ajustes, el calor y las ondas. Cambia un número y mira qué ocurre.",
+      pt: "Os oito capítulos do livro de Strang em 50 máquinas e 40 tipos de problema para praticar, de um tanque que vaza e um pêndulo à eliminação, aos autovalores, aos melhores ajustes, ao calor e às ondas. Mude um número e veja o que acontece.",
+      tl: "Ang walong kabanata ng aklat ni Strang sa 50 makina at 40 uri ng problemang pagsasanay, mula sa tumatagas na tangke at pendulum hanggang sa elimination, eigenvalue, best fit, init at mga wave. Magpalit ng numero at tingnan ang mangyayari.",
     },
   },
 ];
