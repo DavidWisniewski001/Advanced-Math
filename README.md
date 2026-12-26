@@ -76,3 +76,13 @@ The differential equations lesson covers the topics of a standard first course a
 The differential equations and linear algebra lesson follows examples and problems from all eight chapters of G. Strang, *Differential Equations and Linear Algebra* (Wellesley-Cambridge Press, 2014), with page numbers. The machines are additions, and the lesson says where it adds to a problem. Exact equations (1.8), projections (7.1) and the convolution of functions on a circle (8.6) are not shown as machines of their own. In Section 8.4, Example 2, page 467, the book gives the coefficients as 3/(2k²π²); they need a factor sin(kπ/3), so the lesson uses 9 sin(kπ/3)/(k²π²). The wording and figures are original. The book is not included here. To check the maths, run `check-model.mjs`, `check-chapters.mjs` and `check-sections.mjs` in `linear-algebra-differential-equations/tests` with Node. If you change an English sentence in `strings.js`, `strings2.js` or `strings3.js`, change the matching left-hand text in the three `lang-*.js` files too. You can link to a chapter with `#ch3` or to a machine with `#tanks`.
 
 The isometric figures use the Anatomy kit, under the MIT licence in [`iso-kit-license.txt`](complex-analysis/iso-kit-license.txt).
+
+## Get the books
+
+These lessons are unofficial study aids. They aren't affiliated with or endorsed by the authors or publishers, and they don't replace the books. Please buy from the original publisher:
+
+- E. M. Stein and R. Shakarchi, *Complex Analysis* (Princeton University Press, 2003): [Princeton University Press](https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis)
+- D. G. Zill and P. D. Shanahan, *A First Course in Complex Analysis with Applications* (Jones and Bartlett, 2003; now sold as *Complex Analysis: A First Course with Applications*, 3rd edition): [Jones & Bartlett Learning](https://www.jblearning.com/catalog/productdetails/9781449694616)
+- E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction* (Princeton University Press, 2003): [Princeton University Press](https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis)
+- N. W. McLachlan, *Laplace Transforms and Their Applications to Differential Equations* (Dover, 2014): [Dover Publications](https://store.doverpublications.com/products/9780486788111)
+- G. Strang, *Differential Equations and Linear Algebra* (Wellesley-Cambridge Press, 2014): [book page with order details](https://math.mit.edu/dela/)
