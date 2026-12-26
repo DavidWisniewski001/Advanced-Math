@@ -41,13 +41,13 @@ To correct a translation, edit `lang-es.js`, `lang-pt.js` or `lang-tl.js` in the
 
 ## Promotional videos and pictures
 
-Every lesson except linear algebra has a set in each language, in [`complex-analysis/promo`](complex-analysis/promo), [`fourier-analysis/promo`](fourier-analysis/promo), [`laplace-transforms/promo`](laplace-transforms/promo) and [`differential-equations/promo`](differential-equations/promo). File names end in `en`, `es`, `pt` or `tl`.
+Every lesson has a set in each language, in [`complex-analysis/promo`](complex-analysis/promo), [`fourier-analysis/promo`](fourier-analysis/promo), [`laplace-transforms/promo`](laplace-transforms/promo), [`differential-equations/promo`](differential-equations/promo) and [`linear-algebra-differential-equations/promo`](linear-algebra-differential-equations/promo). File names end in `en`, `es`, `pt` or `tl`.
 
 | Files | Size | Use |
 |---|---|---|
 | `videos/*-wide-*.mp4` | 1920 × 1080, about 40 seconds | YouTube, Facebook, a web page |
 | `videos/*-tall-*.mp4` | 1080 × 1920, about 40 seconds | Reels, TikTok, Shorts |
-| `pictures/square-*.png` | 1080 × 1080, five designs for Laplace, four for complex analysis and three for each of the others | Instagram and Facebook posts |
+| `pictures/square-*.png` | 1080 × 1080, five designs each for Laplace and linear algebra, four for complex analysis and three for each of the others | Instagram and Facebook posts |
 | `pictures/story-*.png` | 1080 × 1920 | Stories |
 | `pictures/share-*.png` | 1200 × 630 | Link previews |
 
