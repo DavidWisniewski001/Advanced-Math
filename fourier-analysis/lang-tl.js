@@ -687,5 +687,8 @@ export default {
  "Too few views, so you can see the separate smears.": "Kulang ang mga view, kaya kita ang magkakahiwalay na guhit.",
  "With this many views the streaks have merged and the shapes stand out cleanly.": "Sa ganito karaming view, nagsanib na ang mga guhit at malinaw na ang mga hugis.",
  "The picture sharpens as the turntable goes round. It needs a half turn to finish.": "Lumilinaw ang larawan habang umiikot ang turntable. Kalahating ikot ang kailangan para matapos.",
- "Both numbers can be divided by {0}, so every number in the list can too. It holds one prime at most.": "Nahahati sa {0} ang dalawang bilang, kaya ganoon din ang lahat ng nasa listahan. Isang prime lang ang pinakamarami rito."
+ "Both numbers can be divided by {0}, so every number in the list can too. It holds one prime at most.": "Nahahati sa {0} ang dalawang bilang, kaya ganoon din ang lahat ng nasa listahan. Isang prime lang ang pinakamarami rito.",
+ "Previous lesson": "Nakaraang aralin",
+ "Next lesson": "Susunod na aralin",
+ "Other subjects": "Iba pang paksa"
 };
