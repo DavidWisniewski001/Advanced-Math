@@ -155,7 +155,7 @@ class Loop {
 function steps(title, intro) {
   const ol = h('ol', { class: 'steps' }), next = btn('Next step', () => { n++; show(); }, 'main'), all = btn('Show all', () => { n = items.length; show(); }), hide = btn('Start again', () => { n = 1; show(); });
   let n = 1, items = []; const show = () => { items.forEach((e, i) => e.hidden = i >= n); next.hidden = all.hidden = n >= items.length; hide.hidden = n < items.length; };
-  return { el: h('div', { class: 'prose' }, h('h2', {}, title), intro ? h('p', { html: rich(intro) }) : null, ol, h('div', { class: 'btns' }, next, all, hide)), set(list) { while (items.length < list.length) { const e = h('li'); items.push(e); ol.append(e); } while (items.length > list.length) items.pop().remove(); list.forEach((s, i) => put(items[i], s)); show(); } };
+  return { el: h('div', { class: 'prose' }, h('h3', {}, title), intro ? h('p', { html: rich(intro) }) : null, ol, h('div', { class: 'btns' }, next, all, hide)), set(list) { while (items.length < list.length) { const e = h('li'); items.push(e); ol.append(e); } while (items.length > list.length) items.pop().remove(); list.forEach((s, i) => put(items[i], s)); show(); } };
 }
 
 /* a problem that checks its own answer */

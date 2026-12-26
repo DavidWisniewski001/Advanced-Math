@@ -1,6 +1,6 @@
 // Extra labs for the first chapters, and five more chapters.
 const labBox = (main, ctl, cls = '') => h('div', { class: 'lab' }, h('div', { class: 'main ' + cls }, main), h('div', { class: 'ctl' }, ctl));
-const headed = (title, ...ps) => h('div', { class: 'prose', style: 'margin-bottom:20px' }, h('h2', {}, title), ps.map((p) => h('p', { html: rich(p) })));
+const headed = (title, ...ps) => h('div', { class: 'prose', style: 'margin-bottom:20px' }, h('h3', {}, title), ps.map((p) => h('p', { html: rich(p) })));
 const lead0 = (s) => s.replace(/^\+/, '');
 const DASH = [7, 6];
 
@@ -123,7 +123,7 @@ More.higher = { id: 'higher-order', level: 'Intermediate', name: 'Higher-order e
     return { stage: [plot.el, roots.el], ctl: [h('div', { style: 'font-size:.86em' }, eq.el), a1.el, b1.el, a2.el, b2.el, out.el],
       below: [st.el, tryIt([['Stack the pairs', () => setAll({ 'ho-a': 0, 'ho-b': 2, 'ho-c': 0, 'ho-d': 2 }), T`Two equal pairs on the imaginary axis give $t\cos2t$. The motion grows with no force at all, which a single spring cannot do.`], ['Four equal real roots', () => setAll({ 'ho-a': -1, 'ho-b': 0, 'ho-c': -1, 'ho-d': 0 }), T`The blocks are $e^{-t}$, $te^{-t}$, $t^2e^{-t}$ and $t^3e^{-t}$. The polynomial is $(r+1)^4$.`], ['Bend a beam', () => setAll({ 'ho-a': 0, 'ho-b': 0, 'ho-c': 0, 'ho-d': 0 }), T`All four roots at zero give $y^{(4)}=0$, the equation of an unloaded beam. Its solutions are the cubics $1,t,t^2,t^3$.`], ['Tip one pair over', () => setAll({ 'ho-a': -1, 'ho-b': 3, 'ho-c': .2, 'ho-d': 1 }), T`One pair in the right half is enough. However strongly the other decays, the growing pair wins.`]]),
         cols(prose('The theory in three lines', T`A linear equation of order $n$ is $$y^{(n)}+p_1(t)y^{(n-1)}+\dots+p_n(t)y=g(t)$$ With continuous coefficients, the $n$ starting values $y(0),y'(0),\dots,y^{(n-1)}(0)$ pick out exactly one solution.`, T`With $g=0$, the solutions are all the combinations of $n$ independent ones. Test independence with the Wronskian: if it is nonzero at one point, it is nonzero everywhere on the interval.`, T`With a force, add any one particular solution. Variation of parameters also carries over, with $n$ varying constants and an $n$ by $n$ determinant.`), prose('A table of annihilators', table(['Force', 'Annihilator'], [['$t^k$', '$D^{k+1}$'], ['$e^{at}$', '$D-a$'], ['$t^ke^{at}$', '$(D-a)^{k+1}$'], [T`$\cos\beta t$ or $\sin\beta t$`, T`$D^2+\beta^2$`], [T`$e^{\alpha t}\cos\beta t$ or $e^{\alpha t}\sin\beta t$`, T`$(D-\alpha)^2+\beta^2$`], [T`$t^ke^{\alpha t}\cos\beta t$`, T`$\left((D-\alpha)^2+\beta^2\right)^{k+1}$`]]))),
-        h('div', { class: 'prose', style: 'margin-bottom:20px' }, h('h2', {}, 'The annihilator method')), labBox(aplot.el, [aeq.el, r1_.el, r2_.el, s_.el, k_.el]), h('p', { style: 'margin-top:22px' }, ''), ast.el] };
+        h('div', { class: 'prose', style: 'margin-bottom:20px' }, h('h3', {}, 'The annihilator method')), labBox(aplot.el, [aeq.el, r1_.el, r2_.el, s_.el, k_.el]), h('p', { style: 'margin-top:22px' }, ''), ast.el] };
   } };
 
 /* ---------- matrix methods ---------- */
