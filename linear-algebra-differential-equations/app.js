@@ -12,7 +12,7 @@ function labHtml(lab, n) {
   const x = T.labs[lab.id], plots = plotsOf(lab), ctl = Object.entries(lab.ctl).map(([k, r]) => {
     const [sym, name, unit] = x.ctl[k], id = `${lab.id}-${k}`;
     if (typeof r[0] === "string") return `<fieldset class="switch" data-k="${k}"><legend>${name}</legend>${r.map((v) => `<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"><span>${x.which[v]}</span></label>`).join("")}</fieldset>`;
-    return `<div class="ctl${k === "t" ? " time" : ""}"><label for="${id}"><b>${sym}</b> ${name}</label><output for="${id}" id="${id}-o"></output><input type="range" id="${id}" data-k="${k}" min="${r[0]}" max="${r[1]}" step="${r[2]}" data-u="${unit}">${k === "t" ? `<button class="play" type="button">${U.play}</button>` : ""}</div>`;
+    return `<div class="ctl${k === "t" ? " time" : ""}"><label for="${id}"><b>${sym}</b> ${name}${unit ? ` (${unit})` : ""}</label><input type="number" id="${id}-o" data-n="${k}" min="${r[0]}" max="${r[1]}" step="any" inputmode="decimal" aria-label="${name}"><input type="range" id="${id}" data-k="${k}" min="${r[0]}" max="${r[1]}" step="${r[2]}">${k === "t" ? `<button class="play" type="button">${U.play}</button>` : ""}</div>`;
   }).join("");
   const opts = (list, name) => list.map(([t], i) => `<button type="button" data-${name}="${i}" aria-pressed="false">${rich(t)}</button>`).join("");
   const stepsBox = `<div class="steps"><h3>${U.steps}</h3><ol data-steps></ol></div>`;
@@ -24,10 +24,11 @@ function labHtml(lab, n) {
    <p class="cause" aria-live="polite">${U.start}</p><p class="model">${rich(x.model)}</p></div>
   <div class="data n${plots.length + !!lab.eigR}"><div class="tbl"><table><thead><tr><th scope="col">${U.quantity}</th><th scope="col">${U.now}</th><th scope="col">${U.book}</th></tr></thead><tbody>${lab.out.map((k) => `<tr data-o="${k}"><th scope="row" class="${(lab.cls && lab.cls[k]) || ""}">${rich(x.out[k])}</th><td></td><td></td></tr>`).join("")}</tbody></table></div>
    ${plots.map((p, i) => `<figure class="plot"><figcaption>${p.time ? U.timePlot : U.plots[p.title]}</figcaption><svg data-plot="${i}" class="${p.key ? "seek" : ""}" aria-hidden="true"></svg><p class="note">${[p.key === "t" ? U.figHelp : p.key ? U.legend.tapx : "", lab.exact ? T.labs.series.legend : lab.id === "euler" ? U.legend.exact : lab.id === "sumOf" ? U.legend.target : p.own ? "" : `${U.dashed}.`].filter(Boolean).join(" ")}</p></figure>`).join("")}
-   ${lab.eigR ? `<figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : lab.id === "conv" ? U.pole : lab.id === "crank" || lab.id === "bath" ? U.expo : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure>` : ""}${plots.length + !!lab.eigR ? "" : stepsBox}</div>
+   ${lab.eigR ? `<figure class="plot eig"><figcaption>${lab.eigTitle ? TR(lab.eigTitle) : lab.id === "conv" ? U.pole : lab.id === "tent" ? U.poles : lab.id === "map" || lab.id === "crank" || lab.id === "bath" ? U.expo : U.eigPlot}</figcaption><svg data-eig aria-hidden="true"></svg></figure>` : ""}${plots.length + !!lab.eigR ? "" : stepsBox}</div>
   <div class="learn"><div class="theory"><h3>${U.theory}</h3>${x.theory.map((s) => para(s)).join("")}</div>
    ${plots.length + !!lab.eigR ? stepsBox : ""}</div>
   <div class="ask check"><h3>${U.check}</h3><p>${rich(x.check.q)}</p><div class="opts">${opts(x.check.opts, "c")}</div><div class="fb" aria-live="polite" data-fb="c"></div></div>
+  <form class="ask prac" novalidate><h3>${U.prac}</h3><p data-pq></p><div class="prow"><label>${U.answer} <input type="text" inputmode="decimal" autocomplete="off" data-pa></label><button type="submit">${U.checkIt}</button><button type="button" data-pn>${U.newNums}</button><button type="button" data-ps>${U.showMe}</button></div><div class="fb" aria-live="polite" data-fb="n"></div></form>
   ${x.next ? `<p class="next">${rich(x.next)}</p>` : ""}</section>`;
 }
 
@@ -78,14 +79,13 @@ function mount(lab, keep = {}) {
     const bs = { ...lab.book, ...(lab.keep ? { [lab.keep]: s[lab.keep] } : {}), ...(lab.ctl.t ? { t: s.t } : {}) }, now = all(s), book = all(bs);
     for (const [g, l] of layers) if (typeof l === "function") g.innerHTML = l(s, now.m);
     labels(now.m);
-    for (const inp of $$("input[type=range]", el)) { const k = inp.dataset.k; if (k === "t") inp.max = tMax(); inp.value = s[k]; const u = inp.dataset.u; $("#" + inp.id + "-o").textContent = f(s[k]) + (u ? " " + u : ""); inp.style.setProperty("--p", `${100 * (s[k] - inp.min) / (inp.max - inp.min)}%`); }
+    for (const inp of $$("input[type=range]", el)) { const k = inp.dataset.k; if (k === "t") inp.max = tMax(); inp.value = s[k]; const box = $("#" + inp.id + "-o"); if (box !== document.activeElement) box.value = +s[k].toFixed(3); inp.style.setProperty("--p", `${100 * (s[k] - inp.min) / (inp.max - inp.min)}%`); }
     for (const inp of $$("input[type=radio]", el)) inp.checked = s[inp.closest("fieldset").dataset.k] === inp.value;
     for (const tr of $$("[data-o]", el)) { const k = tr.dataset.o; tr.cells[1].textContent = show(k, now.o[k]); tr.cells[2].textContent = show(k, book.o[k]); tr.classList.toggle("diff", tr.cells[1].textContent !== tr.cells[2].textContent); }
     $("[data-steps]", el).innerHTML = lab.steps(s, now.m, x.st).map(([h, lines]) => `<li><h4>${esc(h)}</h4>${lines.map(para).join("")}</li>`).join("");
     plots.forEach((p, i) => drawPlot(i, now.m, book.m, bs)); if (lab.eigR) eigPlot(now.m, book.m);
     return now;
   }
-  const word = (h) => h.replace(/^(.*)$/, "$1");
   function cause(from) {
     const A = all(from), B = all(s), moved = Object.keys(lab.ctl).filter((k) => from[k] !== s[k]);
     if (!moved.length) return;
@@ -108,9 +108,28 @@ function mount(lab, keep = {}) {
       if (s.t >= tMax()) { stop(); cause(versus ? { ...versus, t: s.t } : start); return; } playing = requestAnimationFrame(tick); };
     playing = requestAnimationFrame(tick);
   }
-  el.addEventListener("input", (e) => { const k = e.target.dataset.k; if (k) { stop(); set({ [k]: Number(e.target.value) }); } else if (e.target.type === "radio") { stop(); set({ [e.target.closest("fieldset").dataset.k]: e.target.value }, true); } });
+  /* Practice: numbers from the sliders' ranges, one result to work out by hand. Only the numbers that matter are listed. */
+  let task = null;
+  function newTask() {
+    const [outs, fixed] = PRAC[lab.id], pick = (a) => a[Math.floor(Math.random() * a.length)];
+    for (let tries = 0; tries < 200; tries++) {
+      const st = { ...lab.book }, key = pick(outs);
+      for (const [k, r] of Object.entries(lab.ctl)) { if (typeof r[0] === "string") { st[k] = pick(r); continue; } if (fixed[k]) { st[k] = pick(fixed[k]); continue; } const d = Math.max(r[2], niceStep(r[1] - r[0], 10)), n = Math.floor((r[1] - r[0]) / d + 1e-9); st[k] = +(Math.ceil(r[0] / d - 1e-9) * d + d * Math.floor(Math.random() * n)).toFixed(4); if (st[k] < r[0]) st[k] = r[0]; }
+      if (lab.tMaxOf && st.t >= lab.tMaxOf(st)) continue;
+      const v = all(st).o[key]; if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) > 1e5 || (Math.abs(v) < .02 && tries < 60)) continue;
+      task = { st, key, v }; break;
+    }
+    const given = Object.entries(lab.ctl).filter(([k, r]) => typeof r[0] === "string" || [r[0], r[0] + r[2] * Math.round((r[1] - r[0]) / 2 / r[2]), r[1], r[0] + r[2]].some((q) => { const w = all({ ...task.st, [k]: q }).o[task.key]; return typeof w === "number" && Math.abs(w - task.v) > 1e-6; })).map(([k]) => (typeof task.st[k] === "string" ? x.which[task.st[k]] : `${x.ctl[k][0] || x.ctl[k][1]} = ${f(task.st[k])}${x.ctl[k][2] ? " " + x.ctl[k][2] : ""}`));
+    const h = x.out[task.key], u = lab.unit && lab.unit[task.key];
+    $("[data-pq]", el).innerHTML = `${U.take} <b>${esc(given.join(", "))}</b>. ${U.find}: ${rich(h)}${u ? ` (${u})` : ""}.`; $("[data-pa]", el).value = ""; $('[data-fb="n"]', el).innerHTML = "";
+  }
+  el.addEventListener("submit", (e) => { e.preventDefault(); const raw = $("[data-pa]", el).value.trim().replace("−", "-").replace(",", "."), q = raw.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/), v = raw === "" ? NaN : q ? q[1] / q[2] : Number(raw), good = Math.abs(v - task.v) <= Math.max(.0101, Math.abs(task.v) * .005); $('[data-fb="n"]', el).innerHTML = `<p>${Number.isFinite(v) ? (good ? `<b>${U.pOk}</b> ${rich(x.out[task.key])}: ${show(task.key, task.v)}` : U.pNo) : U.pEmpty}</p>`; });
+  el.addEventListener("focusout", (e) => { const k = e.target.dataset.n; if (k) e.target.value = +s[k].toFixed(3); });
+  el.addEventListener("input", (e) => { const n = e.target.dataset.n; if (n) { const v = Number(e.target.value), r = lab.ctl[n]; if (e.target.value === "" || !Number.isFinite(v)) return; stop(); const w = Math.max(r[0], Math.min(r[1], v)); set({ [n]: r[2] >= 1 ? Math.round(w) : w }); return; } const k = e.target.dataset.k; if (k) { stop(); set({ [k]: Number(e.target.value) }); } else if (e.target.type === "radio") { stop(); set({ [e.target.closest("fieldset").dataset.k]: e.target.value }, true); } });
   el.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.pn !== undefined) { newTask(); return; }
+    if (b.dataset.ps !== undefined) { stop(); set({ ...task.st }, true); $(".bench", el).scrollIntoView({ block: "start", behavior: calmQ.matches ? "auto" : "smooth" }); return; }
     if (b.classList.contains("play")) { if (playing) stop(); else play(); return; }
     if (b.classList.contains("reset")) { stop(); set(lab.book, true); return; }
     if (b.dataset.preset !== undefined) { stop(); set({ ...lab.book, ...lab.presets[b.dataset.preset] }, true); return; }
@@ -128,8 +147,8 @@ function mount(lab, keep = {}) {
   }
   const io = new IntersectionObserver((en) => { visible = en[en.length - 1].isIntersecting; if (visible && dirty) { render(); dirty = false; } if (!visible && playing) stop(); }, { rootMargin: "300px 0px" }); io.observe(el);
   let w = 0; const ro = new ResizeObserver(() => { const n = el.clientWidth; if (n !== w) { w = n; svg.style.setProperty("--fs", `${(fig.w / Math.max(200, svg.clientWidth) * 13).toFixed(2)}px`); queue(); } }); ro.observe(el);
-  render(); dirty = false;
-  return { lab, end() { stop(); io.disconnect(); ro.disconnect(); }, get s() { return s; }, set: (p) => { set(p, true); render(); }, render };
+  render(); dirty = false; newTask();
+  return { lab, end() { stop(); io.disconnect(); ro.disconnect(); }, get s() { return s; }, get task() { return task; }, set: (p) => { set(p, true); render(); }, render };
 }
 
 /* Opening picture: every path bends, except on the two eigenvector lines. */
@@ -181,7 +200,7 @@ function start(next) {
   root.lang = menu.value = lang; if (flowPicture.end) flowPicture.end();
   for (const e of $$("[data-h]")) e.textContent = T.hero[e.dataset.h];
   $("#flow").setAttribute("aria-label", T.hero.pic); $("nav").setAttribute("aria-label", T.hero.nav);
-  $("#index").innerHTML = T.chapters.map((q, i) => `<li><a href="#ch${i + 1}"><b>${i + 1}</b> ${q.t}</a></li>`).join("");
+  $("#index").innerHTML = `<h2>${U.index}</h2><p>${U.indexNote}</p><ol>${T.chapters.map((q, i) => `<li><h3><a href="#ch${i + 1}">${i + 1}. ${q.t}</a></h3><div>${CHAPTERS[i].map((id) => `<a href="#${id}">${T.labs[id].nav}</a>`).join("")}</div></li>`).join("")}</ol>`;
   flowPicture(); const [c, h] = place(); openChapter(c); if (h) { const e = document.getElementById(h); if (e) e.scrollIntoView(); }
 }
 addEventListener("hashchange", () => { const [c, h] = place(); if (c !== chapter) openChapter(c); const e = document.getElementById(h); if (e) e.scrollIntoView(); });
