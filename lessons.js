@@ -50,4 +50,14 @@ export const LESSONS = [
       tl: "Ang walong kabanata ng aklat ni Strang sa 50 makina at 40 uri ng problemang pagsasanay, mula sa tumatagas na tangke at pendulum hanggang sa elimination, eigenvalue, best fit, init at mga wave. Magpalit ng numero at tingnan ang mangyayari.",
     },
   },
+  {
+    folder: "mental-math",
+    name: { en: "Mental math from the left", es: "Cálculo mental de izquierda a derecha", pt: "Cálculo mental da esquerda para a direita", tl: "Mental math mula sa kaliwa" },
+    about: {
+      en: "Six problems built as machines, from adding and subtracting three-digit numbers in your head to squaring two-digit ones, plus practice with new numbers. Change a number and see what follows.",
+      es: "Seis problemas convertidos en máquinas, de sumar y restar de cabeza números de tres cifras a elevar al cuadrado los de dos, y práctica con números nuevos. Cambia un número y mira qué ocurre.",
+      pt: "Seis problemas em forma de máquinas, de somar e subtrair de cabeça números de três algarismos a elevar ao quadrado os de dois, e prática com números novos. Mude um número e veja o que acontece.",
+      tl: "Anim na problemang ginawang makina, mula sa pagdaragdag at pagbabawas ng mga numerong may tatlong digit sa isip hanggang sa pag-square ng may dalawang digit, at pagsasanay na may bagong numero. Magpalit ng numero at tingnan ang epekto.",
+    },
+  },
 ];
